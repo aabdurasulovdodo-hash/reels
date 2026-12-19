@@ -2,7 +2,12 @@
  "channel": "@harkuni_birsahifa",
  "start": "",
  "end": "",
- "winners": 1,
+ "winners": 3,
  "min_to_qualify": 10,
- "admins": []
+ "admins": [],
+ "prizes": [
+  "1 000 000 so'm",
+  "700 000 so'm",
+  "500 000 so'm"
+ ]
 }

@@ -238,8 +238,10 @@ class Bot:
             parts = []
             for i, (ref, n) in enumerate(win, 1):
                 nm = self.s["participants"].get(ref, {}).get("name") or "Qatnashchi"
-                parts.append(f"{i}-o'rin: {nm} — {n} ta yangi obunachi")
-            text = ("🏆 Konkurs g'olibi aniqlandi!\n\n" + "\n".join(parts) +
+                prizes = self.cfg.get("prizes", [])
+                pz = f" — {prizes[i-1]}" if i <= len(prizes) else ""
+                parts.append(f"{i}-o'rin: {nm} — {n} ta yangi obunachi{pz}")
+            text = ("🏆 Konkurs g'oliblari aniqlandi!\n\n" + "\n".join(parts) +
                     "\n\nTabriklaymiz! Sovrin bo'yicha admin siz bilan bog'lanadi. "
                     "Qatnashgan hammaga rahmat 🤝")
             for ref, _ in win:
