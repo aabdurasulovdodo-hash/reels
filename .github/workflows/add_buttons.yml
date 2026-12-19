@@ -1,0 +1,16 @@
+name: Konkurs tugmalari
+on:
+  push:
+    branches: [main]
+    paths: ["telegram/tools/add_buttons.py", ".github/workflows/add_buttons.yml"]
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set +x
+          python3 telegram/tools/add_buttons.py
