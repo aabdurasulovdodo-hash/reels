@@ -4,7 +4,9 @@
  "end": "2026-12-24T23:59",
  "winners": 3,
  "min_to_qualify": 10,
- "admins": [],
+ "admins": [
+  7665363716
+ ],
  "prizes": [
   "1 000 000 so'm",
   "700 000 so'm",
