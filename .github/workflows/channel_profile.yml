@@ -1,0 +1,32 @@
+name: Channel profile
+on:
+  push:
+    branches: [main]
+    paths: ['telegram/assets/channel_description.txt']
+  workflow_dispatch:
+jobs:
+  set-description:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: setChatDescription
+        env:
+          TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set +x
+          python3 - <<'PY'
+          import json, os, sys, urllib.parse, urllib.request
+          tok = os.environ.get("TG_TOKEN", "")
+          if not tok:
+              sys.exit("TELEGRAM_BOT_TOKEN secret bo'sh yoki topilmadi")
+          desc = open("telegram/assets/channel_description.txt", encoding="utf-8").read().strip()
+          data = urllib.parse.urlencode({"chat_id": "@harkuni_birsahifa", "description": desc}).encode("utf-8")
+          try:
+              with urllib.request.urlopen("https://api.telegram.org/bot%s/setChatDescription" % tok, data=data, timeout=30) as r:
+                  res = json.load(r)
+          except urllib.error.HTTPError as e:
+              res = json.loads(e.read().decode("utf-8", "replace") or "{}")
+          if not res.get("ok"):
+              sys.exit("Telegram rad etdi: %s" % res.get("description", "noma'lum xato"))
+          print("Kanal tavsifi yangilandi")
+          PY
