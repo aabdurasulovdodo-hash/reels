@@ -30,10 +30,14 @@ def main():
         src = os.path.join(SCHED, name)
         if now - t > MAX_AGE:
             print(f"OGOHLANTIRISH: {name} 6 soatdan eski — yuborilmadi, sent/ ga 'skipped_' bilan o'tkazildi.")
-            shutil.move(src, os.path.join(SENT, "skipped_" + name))
+            dst_prefix = "skipped_"
         else:
             send.send_file(src)
-            shutil.move(src, os.path.join(SENT, name))
+            dst_prefix = ""
+        for ext in (".md", ".jpg"):
+            f = os.path.splitext(src)[0] + ext
+            if os.path.exists(f):
+                shutil.move(f, os.path.join(SENT, dst_prefix + os.path.basename(f)))
         moved += 1
     print(f"MOVED={moved}")
 

@@ -19,3 +19,11 @@ Bot kaliti faqat repo secret'ida: `TELEGRAM_BOT_TOKEN`. Bot kanalda «Публи
 ## Kunlik kontent vazifasi (har kuni 07:13)
 Kunning 4 ta postini `telegram/schedule/` ga shu vaqtlar bilan qo'yadi:
 `..._0740_...` (maslahat), `..._1230_...` (yangiliklar), `..._1730_...` (masal/tavsiya), `..._2110_...` (asosiy hikoya + xulosa).
+
+## Rasm qoidasi (egasi buyrug'i, 19.12.2026): quruq matn chiqmaydi
+- Har bir post rasm bilan chiqadi. `.md` yonida bir xil nomli `.jpg` bo'lsa, o'sha rasm yuboriladi (masalan `2026-12-20_0740_maslahat.md` + `2026-12-20_0740_maslahat.jpg`).
+- Rasm bo'lmasa, workflow `telegram/card.py` bilan brendli karta yasaydi: 1080x1350, rukn rangi, sarlavha, `@harkuni_birsahifa`.
+- Matn 1024 belgigacha bo'lsa, rasm ostiga caption qilib yuboriladi. Uzunroq bo'lsa, rasm sarlavha bilan chiqadi, to'liq matn esa unga javob (reply) bo'lib keladi. `_pin` bo'lsa, rasmli xabar qadaladi.
+- Rukn rangi fayl nomidagi so'zdan olinadi: `yangilik`, `maslahat`, `tavsiya`, `masal`, `hikoya`. Shuning uchun slugga rukn nomini yozing.
+- Kunlik 07:13 vazifasi har bir post uchun kartani o'zi yasab, `.md` yoniga qo'yishi kerak: `python telegram/card.py <post.md> <post.jpg>`. Yasalgan kartani ko'rib chiqing: matn sig'adimi, o'/g' to'g'rimi. Mavzuga mos o'z rasmimiz bo'lsa (Reels kadri, karusel slaydi), karta o'rniga o'shani qo'ying. Begona yoki mualliflik huquqi bilan himoyalangan rasm ishlatilmaydi.
+- Shriftlar: `telegram/assets/fonts` (Poppins, SIL OFL 1.1, `OFL.txt`).
