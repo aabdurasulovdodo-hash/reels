@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "harkuni-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add telegram/konkurs/state.json telegram/konkurs/natija_draft.md 2>/dev/null || true
+          for f in telegram/konkurs/state.json telegram/konkurs/natija_draft.md; do [ -f "$f" ] && git add "$f"; done
           if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
           git commit -m "konkurs: holat [skip ci]"
           for i in 1 2 3; do
