@@ -224,7 +224,7 @@ class Bot:
         rows = self.ranking(verify=True)
         winners = int(self.cfg.get("winners", 1))
         minimum = int(self.cfg.get("min_to_qualify", 1))
-        rows_ok = [r for r in rows if r[1] >= minimum]
+        rows_ok = [r for r in rows if r[1] >= minimum and str(r[0]) not in self.admins]
         lines = ["# Konkurs yakuniy natijasi (faqat kanalda qolganlar)", "",
                  self.ranking_text(limit=20, rows=rows) or "Natija yo'q."]
         with open(DRAFT, "w", encoding="utf-8") as f:
