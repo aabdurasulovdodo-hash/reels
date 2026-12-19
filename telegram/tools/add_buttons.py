@@ -9,7 +9,7 @@ chat = api("getChat", {"chat_id": CH})
 pin = chat.get("pinned_message")
 if not pin: raise SystemExit("Qadalgan xabar yo'q")
 kb = {"inline_keyboard": [
-    [{"text": "🎁 Konkursda qatnashish", "url": "https://t.me/harkuni_birsahifa_bot?start=konkurs"}],
-    [{"text": "📢 Kanalga obuna bo'lish", "url": "https://t.me/harkuni_birsahifa"}]]}
+    [{"text": "1️⃣ Kanalga a'zo bo'lish", "url": "https://t.me/harkuni_birsahifa"}],
+    [{"text": "2️⃣ Botga o'tish — konkursda qatnashish 🎁", "url": "https://t.me/harkuni_birsahifa_bot?start=konkurs"}]]}
 api("editMessageReplyMarkup", {"chat_id": CH, "message_id": pin["message_id"], "reply_markup": json.dumps(kb)})
 print("Tugmalar qo'shildi:", pin["message_id"])
