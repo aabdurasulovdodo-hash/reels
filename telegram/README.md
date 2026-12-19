@@ -37,4 +37,4 @@ Kunning 4 ta postini `telegram/schedule/` ga shu vaqtlar bilan qo'yadi:
   ```
 - Yalang'och havola qoldirilmaydi: `Manba: https://...` → «Manba» so'zi havola bo'ladi; matn ichidagi URL → «havola».
 - Harakatga chaqiradigan har bir post (konkurs, e'lon, bot) albatta tugmali. Oddiy postlarga tugma qo'yilmaydi.
-- Uslub qoidasi: post ≤500 belgi (eng ko'pi 700), 1-qator — ilgak, 2–4 qisqa qator, rasm kartasi doim.
+- Uslub qoidasi: telegram/qoidalar/uslub_qoidasi.md (post ≤500 belgi, 1-qator ilgak, rasm doim, tugmalar).
