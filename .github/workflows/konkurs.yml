@@ -1,0 +1,43 @@
+name: Konkurs bot
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: konkurs-bot
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Konkurs yoqilganmi?
+        id: chk
+        run: |
+          if [ -f telegram/konkurs/yoqilgan.txt ]; then echo "on=1" >> "$GITHUB_OUTPUT"; else echo "Konkurs hali yoqilmagan (telegram/konkurs/yoqilgan.txt yo'q)."; fi
+      - name: Yangilanishlarni olish
+        if: steps.chk.outputs.on == '1'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set +x
+          python3 telegram/konkurs/bot.py
+      - name: Holatni saqlash
+        if: steps.chk.outputs.on == '1'
+        run: |
+          git config user.name "harkuni-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add telegram/konkurs/state.json telegram/konkurs/natija_draft.md 2>/dev/null || true
+          if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
+          git commit -m "konkurs: holat [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "Push muvaffaqiyatsiz" && exit 1

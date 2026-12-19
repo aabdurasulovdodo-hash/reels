@@ -19,6 +19,7 @@ RUKN = {
     "tavsiya":  ("TAVSIYA",  (52, 30, 62), (16, 8, 22), (210, 140, 255)),
     "masal":    ("MASAL",    (58, 38, 18), (20, 12, 6), (255, 190, 90)),
     "hikoya":   ("HIKOYA",   (62, 34, 20), (18, 9, 5), (255, 170, 80)),
+    "konkurs":  ("KONKURS",  (64, 14, 30), (20, 4, 10), (255, 200, 60)),
 }
 
 KEYWORDS = {
@@ -26,6 +27,7 @@ KEYWORDS = {
     "maslahat": ["maslahat", "usul", "qanday", "tez", "oson"],
     "tavsiya": ["tavsiya", "kitob", "ilova", "film"],
     "masal": ["masal", "rivoyat", "ezop", "afandi", "cho'p"],
+    "konkurs": ["konkurs", "sovrin"],
 }
 
 
@@ -60,14 +62,14 @@ def parse(md_path):
         sub = sub[:147].rsplit(" ", 1)[0] + "…"
     base = os.path.basename(md_path).lower()
     rukn = "hikoya" if ("_pin" in base or "tanishtiruv" in base) else None
-    for key in ("yangilik", "maslahat", "tavsiya", "masal", "hikoya"):
+    for key in ("konkurs", "yangilik", "maslahat", "tavsiya", "masal", "hikoya"):
         if rukn:
             break
         if key in base:
             rukn = key
     if not rukn:
         head = (title + " " + sub).lower()
-        for key in ("yangilik", "tavsiya", "masal", "maslahat"):
+        for key in ("konkurs", "yangilik", "tavsiya", "masal", "maslahat"):
             if any(k in head for k in KEYWORDS[key]):
                 rukn = key
                 break
