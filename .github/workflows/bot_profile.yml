@@ -1,0 +1,21 @@
+name: Bot profile photo
+on:
+  push:
+    branches: [main]
+    paths: ['telegram/assets/bot_avatar.jpg', '.github/workflows/bot_profile.yml']
+  workflow_dispatch:
+jobs:
+  set-photo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: setMyProfilePhoto
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set +x
+          if [ -z "$TOKEN" ]; then echo "TELEGRAM_BOT_TOKEN secret yo'q"; exit 1; fi
+          RESP=$(curl -s -F 'photo={"type":"static","photo":"attach://pic"}' -F 'pic=@telegram/assets/bot_avatar.jpg' "https://api.telegram.org/bot${TOKEN}/setMyProfilePhoto")
+          OK=$(echo "$RESP" | python3 -c 'import sys,json;d=json.load(sys.stdin);print("1" if d.get("ok") else d.get("description","noma`lum xato"))')
+          if [ "$OK" != "1" ]; then echo "Telegram xatosi: $OK"; exit 1; fi
+          echo "Bot rasmi o'rnatildi"
