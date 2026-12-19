@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["telegram/konkurs/yoqilgan.txt", "telegram/konkurs/config.json", ".github/workflows/konkurs.yml"]
 
 permissions:
   contents: write
