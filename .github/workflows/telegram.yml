@@ -1,0 +1,27 @@
+name: Telegram post
+
+on:
+  push:
+    branches: [main]
+    paths: ['telegram/queue/**']
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Yuboriladigan fayl (masalan telegram/queue/xxx.md)'
+        required: false
+        default: ''
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Send to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: '@harkuni_birsahifa'
+          EVENT: ${{ github.event_name }}
+          INPUT_FILE: ${{ github.event.inputs.file }}
+        run: python3 telegram/send.py
