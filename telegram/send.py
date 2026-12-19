@@ -2,8 +2,10 @@ import json, os, re, subprocess, sys, urllib.request, urllib.parse, html
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT = os.environ.get("CHAT_ID", "@harkuni_birsahifa")
-if not TOKEN:
-    sys.exit("XATO: TELEGRAM_BOT_TOKEN secret topilmadi yoki bo'sh (Settings > Secrets and variables > Actions).")
+
+def require_token():
+    if not TOKEN:
+        sys.exit("XATO: TELEGRAM_BOT_TOKEN secret topilmadi yoki bo'sh (Settings > Secrets and variables > Actions).")
 
 def files_to_send():
     if os.environ.get("EVENT") == "workflow_dispatch":
@@ -44,10 +46,7 @@ def call(method, data):
         sys.exit(f"XATO: Telegram {method}: {res.get('description')}")
     return res["result"]
 
-files = files_to_send()
-if not files:
-    print("Yuboriladigan yangi fayl yo'q.")
-for path in files:
+def send_file(path):
     with open(path, encoding="utf-8") as fh:
         text = md_to_html(fh.read())
     msg = call("sendMessage", {"chat_id": CHAT, "text": text, "parse_mode": "HTML",
@@ -57,3 +56,12 @@ for path in files:
         call("pinChatMessage", {"chat_id": CHAT, "message_id": msg["message_id"],
                                 "disable_notification": "true"})
         print("Qadaldi.")
+    return msg
+
+if __name__ == "__main__":
+    require_token()
+    files = files_to_send()
+    if not files:
+        print("Yuboriladigan yangi fayl yo'q.")
+    for path in files:
+        send_file(path)
