@@ -17,10 +17,46 @@ def files_to_send():
         return []
     return sorted(p for p in out.splitlines() if p.startswith("telegram/queue/") and p.endswith(".md"))
 
+URL_RE = re.compile(r"(https?://\S+|(?<![\w/])t\.me/\S+)")
+
+
+def split_buttons(text):
+    """Matn oxiridagi [tugmalar] blokini ajratadi: 'Yozuv | URL' har qatorda."""
+    m = re.search(r"^\s*\[tugmalar\]\s*$", text, flags=re.M)
+    if not m:
+        return text, None
+    body, block = text[:m.start()], text[m.end():]
+    rows = []
+    for line in block.splitlines():
+        if "|" not in line:
+            continue
+        label, url = [x.strip() for x in line.split("|", 1)]
+        if label and url:
+            if not url.startswith("http"):
+                url = "https://" + url
+            rows.append([{"text": label, "url": url}])
+    return body.rstrip(), ({"inline_keyboard": rows} if rows else None)
+
+
+def _link_line(line):
+    """'Manba: https://..' -> <a href>Manba</a>; boshqa yalang'och URL -> qisqa havola."""
+    def repl(mo):
+        url = mo.group(1).rstrip(").,;")
+        tail = mo.group(1)[len(url):]
+        href = url if url.startswith("http") else "https://" + url
+        return f'<a href="{html.escape(href)}">havola</a>' + tail
+    m = re.match(r"^(\s*[-•]?\s*)([^:<>]{1,30}):\s*(\S+)\s*$", line)
+    if m and URL_RE.fullmatch(m.group(3)):
+        url = m.group(3)
+        href = url if url.startswith("http") else "https://" + url
+        return f'{m.group(1)}<a href="{html.escape(href)}">{m.group(2).strip()}</a>'
+    return URL_RE.sub(repl, line)
+
+
 def md_to_html(text):
     lines = []
     for line in text.splitlines():
-        line = html.escape(line, quote=False)
+        line = _link_line(html.escape(line, quote=False))
         m = re.match(r"^\s*#{1,6}\s+(.*)$", line)
         if m:
             line = "<b>" + m.group(1).replace("**", "") + "</b>"
@@ -96,10 +132,12 @@ def title_of(html_text):
 
 def send_file(path):
     with open(path, encoding="utf-8") as fh:
-        text = md_to_html(fh.read())
+        raw, kb = split_buttons(fh.read())
+    text = md_to_html(raw)
+    kbf = {"reply_markup": json.dumps(kb, ensure_ascii=False)} if kb else {}
     jpg = image_for(path)
     if jpg and len(text) <= 1024:
-        msg = call_multipart("sendPhoto", {"chat_id": CHAT, "caption": text, "parse_mode": "HTML"},
+        msg = call_multipart("sendPhoto", {"chat_id": CHAT, "caption": text, "parse_mode": "HTML", **kbf},
                              "photo", jpg)
         pin_id = msg["message_id"]
     elif jpg:
@@ -108,10 +146,10 @@ def send_file(path):
         pin_id = msg["message_id"]
         call("sendMessage", {"chat_id": CHAT, "text": text, "parse_mode": "HTML",
                              "disable_web_page_preview": "true",
-                             "reply_parameters": json.dumps({"message_id": pin_id})})
+                             "reply_parameters": json.dumps({"message_id": pin_id}), **kbf})
     else:
         msg = call("sendMessage", {"chat_id": CHAT, "text": text, "parse_mode": "HTML",
-                                   "disable_web_page_preview": "true"})
+                                   "disable_web_page_preview": "true", **kbf})
         pin_id = msg["message_id"]
     print(f"Yuborildi: {path} (message_id={pin_id}, rasm={'ha' if jpg else 'yoq'})")
     if "_pin" in os.path.basename(path):

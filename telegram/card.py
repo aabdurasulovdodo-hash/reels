@@ -51,6 +51,7 @@ def _clean_line(s):
 def parse(md_path):
     with open(md_path, encoding="utf-8") as fh:
         text = fh.read()
+    text = re.split(r"^\s*\[tugmalar\]\s*$", text, flags=re.M)[0]
     lines = [l for l in (_clean_line(x) for x in text.splitlines()) if l]
     title = lines[0] if lines else ""
     sub = ""
@@ -62,7 +63,7 @@ def parse(md_path):
     if len(sub) > 150:
         sub = sub[:147].rsplit(" ", 1)[0] + "…"
     base = os.path.basename(md_path).lower()
-    rukn = "hikoya" if ("_pin" in base or "tanishtiruv" in base) else None
+    rukn = "konkurs" if "konkurs" in base else ("hikoya" if ("_pin" in base or "tanishtiruv" in base) else None)
     for key in ("maqsad", "konkurs", "yangilik", "maslahat", "tavsiya", "masal", "hikoya"):
         if rukn:
             break

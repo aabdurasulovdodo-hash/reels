@@ -27,3 +27,14 @@ Kunning 4 ta postini `telegram/schedule/` ga shu vaqtlar bilan qo'yadi:
 - Rukn rangi fayl nomidagi so'zdan olinadi: `yangilik`, `maslahat`, `tavsiya`, `masal`, `hikoya`. Shuning uchun slugga rukn nomini yozing.
 - Kunlik 07:13 vazifasi har bir post uchun kartani o'zi yasab, `.md` yoniga qo'yishi kerak: `python telegram/card.py <post.md> <post.jpg>`. Yasalgan kartani ko'rib chiqing: matn sig'adimi, o'/g' to'g'rimi. Mavzuga mos o'z rasmimiz bo'lsa (Reels kadri, karusel slaydi), karta o'rniga o'shani qo'ying. Begona yoki mualliflik huquqi bilan himoyalangan rasm ishlatilmaydi.
 - Shriftlar: `telegram/assets/fonts` (Poppins, SIL OFL 1.1, `OFL.txt`).
+
+## Tugmalar va havolalar (2026-12-19)
+- Post `.md` faylining oxiriga blok qo'shsa bo'ladi — u matndan olib tashlanib, rasm ostidagi tugmalarga aylanadi (har qatorda bitta tugma):
+  ```
+  [tugmalar]
+  📢 Kanalga a'zo bo'lish | https://t.me/harkuni_birsahifa
+  🎁 Konkursda qatnashish | https://t.me/harkuni_birsahifa_bot?start=konkurs
+  ```
+- Yalang'och havola qoldirilmaydi: `Manba: https://...` → «Manba» so'zi havola bo'ladi; matn ichidagi URL → «havola».
+- Harakatga chaqiradigan har bir post (konkurs, e'lon, bot) albatta tugmali. Oddiy postlarga tugma qo'yilmaydi.
+- Uslub qoidasi: post ≤500 belgi (eng ko'pi 700), 1-qator — ilgak, 2–4 qisqa qator, rasm kartasi doim.
