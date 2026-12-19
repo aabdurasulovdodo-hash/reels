@@ -20,6 +20,7 @@ RUKN = {
     "masal":    ("MASAL",    (58, 38, 18), (20, 12, 6), (255, 190, 90)),
     "hikoya":   ("HIKOYA",   (62, 34, 20), (18, 9, 5), (255, 170, 80)),
     "konkurs":  ("KONKURS",  (64, 14, 30), (20, 4, 10), (255, 200, 60)),
+    "maqsad":   ("MAQSADIMIZ", (40, 30, 14), (12, 9, 4), (255, 205, 90)),
 }
 
 KEYWORDS = {
@@ -62,7 +63,7 @@ def parse(md_path):
         sub = sub[:147].rsplit(" ", 1)[0] + "…"
     base = os.path.basename(md_path).lower()
     rukn = "hikoya" if ("_pin" in base or "tanishtiruv" in base) else None
-    for key in ("konkurs", "yangilik", "maslahat", "tavsiya", "masal", "hikoya"):
+    for key in ("maqsad", "konkurs", "yangilik", "maslahat", "tavsiya", "masal", "hikoya"):
         if rukn:
             break
         if key in base:
