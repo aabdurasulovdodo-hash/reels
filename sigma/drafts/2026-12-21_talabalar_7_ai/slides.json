@@ -27,12 +27,12 @@
   {
     "type": "tool",
     "num": 3,
-    "title": "NotebookLM",
-    "url": "notebooklm.google.com",
+    "title": "Gemini Notebook",
+    "url": "notebooklm.google",
     "use": "Ma’ruza PDF’laridan xulosa, kartochka va test savollari",
     "free": "100 tagacha daftar, har birida 50 tagacha manba",
     "prompt": "Shu ma’ruzalar asosida imtihon uchun 15 ta test savoli va javoblarini tuzib ber.",
-    "note": "Audio sharh hozircha o‘zbekcha yo‘q, chat esa o‘zbekcha ishlaydi"
+    "note": "Sobiq NotebookLM. Audio sharh hozircha o‘zbekcha yo‘q, chat o‘zbekcha ishlaydi"
   },
   {
     "type": "tool",
@@ -77,7 +77,7 @@
   {
     "type": "cta",
     "title": "Saqlang va kursdoshingizga yuboring",
-    "subtitle": "AI — yordamchi. Uyga vazifani o‘rningizga yozdirish emas, tushunish uchun ishlating.",
+    "subtitle": "AI — yordamchi. Uy vazifasini o‘rningizga yozdirish emas, tushunish uchun ishlating.",
     "note": "Keyingi AI darsi qaysi mavzuda bo‘lsin? Izohda yozing"
   }
 ]
