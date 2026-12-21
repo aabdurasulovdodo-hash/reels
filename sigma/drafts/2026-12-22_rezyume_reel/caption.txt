@@ -1,0 +1,18 @@
+Rezyumeni 1 daqiqada yozdim — bepul, Gemini yordamida 👇
+
+Ish izlayapsizmi? gemini.google.com saytiga kiring (Google akkaunt bilan bepul) va shu promptni nusxalab yuboring. Qavs ichidagilarni o‘zingiz haqingizdagi rost ma’lumot bilan almashtiring:
+
+Menga [lavozim] lavozimi uchun rezyume kerak. Tajribam: [tajriba]. Ko‘nikmalarim: [ko‘nikmalar]. Ta’limim: [ta’lim]. Tillar: [tillar]. Vakansiya: [vakansiya matni]. Shunga mos 1 betlik oddiy rezyume tuzib ber. Jadval va rasm ishlatma. Bo‘limlar: Maqsad, Tajriba, Ko‘nikmalar, Ta’lim, Tillar. Hech narsani o‘ylab topma.
+
+3 ta muhim qoida:
+1. Tajribani o‘ylab topmang — faqat bor narsani yozing.
+2. Har bir vakansiyaga moslang — e’londagi talab va kalit so‘zlarni promptga qo‘shing.
+3. Format oddiy bo‘lsin — jadval va rasm yo‘q, sarlavhalar standart. Avtomatik saralash tizimlari (ATS) bunday rezyumeni osonroq o‘qiydi.
+
+Natijani albatta o‘qib chiqing va xatolarni tuzating — AI ham adashadi.
+
+📌 Saqlab qo‘ying — ish izlaganda kerak bo‘ladi
+📤 Ish izlayotgan do‘stingizga yuboring
+💬 Keyingi AI darsi qaysi mavzuda bo‘lsin? Izohda yozing
+
+#suniyintellekt #rezyume #ishqidirish #gemini #aiuz

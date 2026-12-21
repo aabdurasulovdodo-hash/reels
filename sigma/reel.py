@@ -1,0 +1,1063 @@
+#!/usr/bin/env python3
+"""Sigma Reel renderer for @har_kuni_ai_uz (faceless, "screen-recording" style).
+
+Usage:
+  python3 sigma/reel.py <draft_dir> [--dars 3] [--cover-only] [--stills 1,4,9 --out DIR]
+
+Reads <draft_dir>/script.json (+ cover.json) and writes
+  <draft_dir>/reel.mp4   1080x1920, 30 fps, H.264 crf20 yuv420p, AAC 128k 44.1 kHz, faststart
+  <draft_dir>/cover.jpg  1080x1920, q92 (title kept inside the central 4:5 grid crop)
+
+Scene types: hook, chat_prompt (prompt_text), chat_answer (answer_lines), tip, cta.
+Brand look (colours, Inter fonts, glow background, 2x supersampling) is reused from render.py.
+All text stays inside the Instagram safe zone x 90..990, y 250..1500.
+Music: original lo-fi pad + soft kick/hat synthesised with numpy (no samples).
+"""
+import argparse
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import wave
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import render as rd  # noqa: E402
+from render import (CARD_LINE, HANDLE, MINT, MUTED, NAVY_TOP, VIOLET, VIOLET_LIGHT,  # noqa: E402
+                    WHITE, TextBlock, font, p, strip_emoji, text_w, wrap_tokens)
+
+
+def tokenize(text, color, highlight=None, hcolor=MINT):
+    """render.tokenize + keep a lone dash glued to the previous word (no line starts with —)."""
+    out = []
+    for w, c in rd.tokenize(text, color, highlight, hcolor):
+        if out and w in ("—", "–", "-", "→", "·"):
+            out[-1] = (out[-1][0] + "\u00a0" + w, out[-1][1])
+        else:
+            out.append((w, c))
+    return out
+
+# ---------------------------------------------------------------- geometry
+W, H, FPS = 1080, 1920, 30
+SAFE_L, SAFE_R, SAFE_T, SAFE_B = 90, 990, 250, 1500
+CW = SAFE_R - SAFE_L                      # 900
+PROG_Y, PROG_H = 236, 6                   # progress bar
+PILL_Y, PILL_H = 266, 54                  # "AI darsi #N" pill row
+HEAD_TOP, HEAD_BOT = 350, 530             # headline zone (chat scenes)
+CARD_TOP, CARD_BOT = 562, 1322            # chat card
+CARD_HEAD = 96                            # card header height
+SUB_BOT, SUB_MIN_TOP = 1490, 1348         # subtitle box
+TR = 0.3                                  # transition length (s)
+TIP_BADGE_Y = 560                         # tip number badge top (fixed)
+PROMPT_NOTE = "To‘liq prompt — post matnida"
+CARD_FILL = (20, 28, 64)
+DARK = (8, 12, 30)
+
+
+# ---------------------------------------------------------------- easing
+def clamp(v, a=0.0, b=1.0):
+    return max(a, min(b, v))
+
+
+def e_out(k):
+    k = clamp(k)
+    return 1 - (1 - k) ** 3
+
+
+def e_inout(k):
+    k = clamp(k)
+    return k * k * (3 - 2 * k)
+
+
+def e_back(k, s=1.6):
+    k = clamp(k) - 1
+    return 1 + k * k * ((s + 1) * k + s)
+
+
+# ---------------------------------------------------------------- drawing primitives
+class Sprite:
+    def __init__(self, img, x, y):
+        self.img, self.x, self.y = img, x, y
+
+
+class Canvas:
+    """Transparent RGBA layer drawn at SSx, downsampled into a 1x Sprite."""
+
+    def __init__(self, w, h):
+        self.w, self.h = int(math.ceil(w)), int(math.ceil(h))
+        self.im = Image.new("RGBA", (p(self.w), p(self.h)), (0, 0, 0, 0))
+
+    def shape(self, fn, color, alpha=1.0, blur=0):
+        m = Image.new("L", self.im.size, 0)
+        fn(ImageDraw.Draw(m))
+        if blur:
+            m = m.filter(ImageFilter.GaussianBlur(p(blur)))
+        if alpha < 1:
+            m = m.point(lambda v: int(v * alpha + 0.5))
+        layer = Image.new("RGBA", self.im.size, tuple(color) + (0,))
+        layer.putalpha(m)
+        self.im = Image.alpha_composite(self.im, layer)
+
+    def rrect(self, box, r, color=None, alpha=1.0, outline=None, oalpha=1.0, width=1.5, blur=0):
+        bx = [p(v) for v in box]
+        if color is not None:
+            self.shape(lambda d: d.rounded_rectangle(bx, radius=p(r), fill=255), color, alpha, blur)
+        if outline is not None:
+            self.shape(lambda d: d.rounded_rectangle(bx, radius=p(r), outline=255, width=p(width)),
+                       outline, oalpha)
+
+    def ellipse(self, box, color, alpha=1.0, blur=0, outline_w=None):
+        bx = [p(v) for v in box]
+        if outline_w:
+            self.shape(lambda d: d.ellipse(bx, outline=255, width=p(outline_w)), color, alpha, blur)
+        else:
+            self.shape(lambda d: d.ellipse(bx, fill=255), color, alpha, blur)
+
+    def poly(self, pts, color, alpha=1.0):
+        self.shape(lambda d: d.polygon([(p(x), p(y)) for x, y in pts], fill=255), color, alpha)
+
+    def text(self, xy, s, f, color, anchor="la", alpha=1.0):
+        self.shape(lambda d: d.text((p(xy[0]), p(xy[1])), s, font=f, fill=255, anchor=anchor),
+                   color, alpha)
+
+    def spaced(self, x, y, s, f, color, track=2.2, anchor_center=False):
+        tw = sum(text_w(f, ch) + track for ch in s) - track
+        x0 = x - tw / 2 if anchor_center else x
+
+        def fn(d):
+            cx = x0
+            for ch in s:
+                d.text((p(cx), p(y)), ch, font=f, fill=255, anchor="la")
+                cx += text_w(f, ch) + track
+        self.shape(fn, color)
+        return tw
+
+    def block(self, tb, x, y, align="left"):
+        """Draw a (multi-colour) TextBlock; one mask pass per colour."""
+        cols = []
+        for ln in tb.lines:
+            for _, c in ln:
+                if c not in cols:
+                    cols.append(c)
+        sp = text_w(tb.font, " ")
+        for col in cols:
+            def fn(d, col=col):
+                for i, ln in enumerate(tb.lines):
+                    lw = sum(text_w(tb.font, w) for w, _ in ln) + sp * (len(ln) - 1)
+                    cx = x if align == "left" else x + (tb.maxw - lw) / 2
+                    cy = y + i * tb.line_h
+                    for w, c in ln:
+                        if c == col:
+                            d.text((p(cx), p(cy)), w, font=tb.font, fill=255, anchor="la")
+                        cx += text_w(tb.font, w) + sp
+            self.shape(fn, col)
+
+    def gradient_bar(self, x, y, w, h, c1=MINT, c2=VIOLET):
+        bw, bh = p(w), p(h)
+        g = np.linspace(0, 1, bw, dtype=np.float32)[None, :, None]
+        arr = np.repeat(np.array(c1, np.float32) * (1 - g) + np.array(c2, np.float32) * g, bh, 0)
+        bar = Image.fromarray(arr.astype(np.uint8), "RGB").convert("RGBA")
+        m = Image.new("L", (bw, bh), 0)
+        ImageDraw.Draw(m).rounded_rectangle([0, 0, bw - 1, bh - 1], radius=bh // 2, fill=255)
+        bar.putalpha(m)
+        self.im.alpha_composite(bar, (p(x), p(y)))
+
+    def sprite(self, x, y):
+        im = self.im.convert("RGBa").resize((self.w, self.h), Image.LANCZOS).convert("RGBA")
+        return Sprite(im, x, y)
+
+
+def paste(fr, spr, alpha=1.0, dx=0.0, dy=0.0, scale=1.0, crop_w=None):
+    if spr is None or alpha <= 0.004:
+        return
+    im, x, y = spr.img, spr.x + dx, spr.y + dy
+    if crop_w is not None:  # reveal from horizontal centre
+        w0 = im.size[0]
+        cw = int(clamp(crop_w) * w0)
+        if cw < 2:
+            return
+        l = (w0 - cw) // 2
+        im = im.crop((l, 0, l + cw, im.size[1]))
+        x += l
+    if abs(scale - 1) > 1e-3:
+        w0, h0 = im.size
+        nw, nh = max(1, round(w0 * scale)), max(1, round(h0 * scale))
+        im = im.convert("RGBa").resize((nw, nh), Image.BILINEAR).convert("RGBA")
+        x += (w0 - nw) / 2
+        y += (h0 - nh) / 2
+    a = im.getchannel("A")
+    if alpha < 0.996:
+        a = a.point(lambda v: int(v * alpha + 0.5))
+    fr.paste(im, (int(round(x)), int(round(y))), a)
+
+
+def fit_block(tokens, weight, size, maxw, maxh, lh=1.1, max_lines=None, min_size=None):
+    """Auto-shrink until the wrapped block fits maxw x maxh (never cut)."""
+    s = size
+    min_size = min_size or size * 0.45
+    while True:
+        tb = TextBlock(tokens, weight, s, maxw, lh=lh, max_lines=max_lines, min_size=s)
+        if (tb.height <= maxh and tb.width() <= maxw + 0.5
+                and (max_lines is None or len(tb.lines) <= max_lines)) or s <= min_size:
+            return tb
+        s -= 2
+
+
+def lead_number(s):
+    m = re.match(r"\s*(\d+)[.)]\s*(.*)", s)
+    return (m.group(1), m.group(2)) if m else (None, s)
+
+
+def bracket_colors(text, base=WHITE, hl=MINT):
+    cols, depth = [], 0
+    for ch in text:
+        if ch == "[":
+            depth += 1
+        cols.append(hl if depth > 0 else base)
+        if ch == "]":
+            depth = max(0, depth - 1)
+    return cols
+
+
+def bracket_tokens(text, base=WHITE, hl=MINT):
+    """Word tokens; a word is mint if it is (part of) a [placeholder]."""
+    out, depth = [], 0
+    for w in text.split():
+        inside = depth > 0 or "[" in w
+        depth += w.count("[") - w.count("]")
+        out.append((w, hl if inside else base))
+    return out
+
+
+# ---------------------------------------------------------------- shared pieces
+def make_background(seed=3):
+    old = rd.H
+    rd.H = H
+    try:
+        bg = rd.background(seed=seed, variant="tr")
+    finally:
+        rd.H = old
+    return bg.resize((W, H), Image.LANCZOS).convert("RGB")
+
+
+def make_chrome(dars):
+    c = Canvas(W, 80)
+    f = font("bold", 26)
+    label = f"AI darsi #{dars}"
+    tw = text_w(f, label)
+    px_ = 24
+    c.rrect((SAFE_L, 0, SAFE_L + tw + 2 * px_, PILL_H), PILL_H / 2, MINT)
+    c.text((SAFE_L + px_, PILL_H / 2), label, f, NAVY_TOP, anchor="lm")
+    c.text((SAFE_R, PILL_H / 2), HANDLE, font("semibold", 27), MUTED, anchor="rm")
+    return c.sprite(0, PILL_Y)
+
+
+def make_progress():
+    track = Canvas(CW, PROG_H)
+    track.rrect((0, 0, CW, PROG_H), PROG_H / 2, WHITE, alpha=0.13)
+    fill = Canvas(CW, PROG_H)
+    fill.gradient_bar(0, 0, CW, PROG_H)
+    return track.sprite(SAFE_L, PROG_Y), fill.sprite(SAFE_L, PROG_Y)
+
+
+def make_headline(text, highlight=None):
+    num, _ = lead_number(text)
+    hl = list(highlight or []) + ([num] if num else [])
+    toks = tokenize(strip_emoji(text), WHITE, hl)
+    tb = fit_block(toks, "extrabold", 72, CW, HEAD_BOT - HEAD_TOP, lh=1.08, max_lines=2,
+                   min_size=44)
+    c = Canvas(CW, HEAD_BOT - HEAD_TOP)
+    c.block(tb, 0, (c.h - tb.height) / 2)
+    return c.sprite(SAFE_L, HEAD_TOP)
+
+
+def make_subtitle(text):
+    if not text:
+        return None
+    padx, pady = 30, 22
+    maxh = SUB_BOT - SUB_MIN_TOP - 2 * pady
+    tb = fit_block(tokenize(strip_emoji(text), WHITE), "semibold", 36, CW - 2 * padx, maxh,
+                   lh=1.28, max_lines=2, min_size=26)
+    bw = min(CW, tb.width() + 2 * padx)
+    bh = tb.height + 2 * pady
+    c = Canvas(bw, bh)
+    c.rrect((0, 0, bw, bh), 26, DARK, alpha=0.78, outline=WHITE, oalpha=0.10)
+    c.block(tb, (bw - tb.maxw) / 2, pady, align="center")
+    return c.sprite((W - c.w) / 2, SUB_BOT - c.h)
+
+
+def card_frame(right="avatar"):
+    m = 40
+    c = Canvas(CW + 2 * m, CARD_BOT - CARD_TOP + 2 * m)
+    box = (m, m, m + CW, m + CARD_BOT - CARD_TOP)
+    c.rrect((box[0], box[1] + 14, box[2], box[3] + 14), 40, (0, 0, 0), alpha=0.45, blur=18)
+    c.rrect(box, 40, CARD_FILL, outline=CARD_LINE, width=1.5)
+    # header: menu lines, "Gemini" label (plain text), avatar dot
+    hx, hy = m + 34, m + CARD_HEAD / 2
+    for i in (-9, 0, 9):
+        c.rrect((hx, hy + i - 1.8, hx + 28, hy + i + 1.8), 1.8, MUTED)
+    c.text((hx + 52, hy), "Gemini", font("bold", 34), WHITE, anchor="lm")
+    if right == "avatar":
+        c.ellipse((m + CW - 34 - 44, hy - 22, m + CW - 34, hy + 22), VIOLET)
+        c.text((m + CW - 34 - 22, hy + 1), "A", font("bold", 22), WHITE, anchor="mm")
+    c.rrect((m + 2, m + CARD_HEAD - 1, m + CW - 2, m + CARD_HEAD + 0.5), 0, CARD_LINE)
+    return c.sprite(SAFE_L - m, CARD_TOP - m)
+
+
+# ---------------------------------------------------------------- scenes
+class Scene:
+    uses_card = False
+
+    def __init__(self, d, idx, ctx):
+        self.d, self.idx, self.ctx = d, idx, ctx
+        self.ts, self.te = float(d["t_start"]), float(d["t_end"])
+        self.head = None
+        self.sub = make_subtitle(d.get("subtitle", ""))
+        self.cont_in = self.cont_out = False       # card stays on screen across the cut
+
+    def draw_common(self, fr, alpha, enter, role):
+        dy = 0 if role == "prev" else (1 - e_out(enter)) * 26
+        paste(fr, self.head, alpha, dy=dy)
+        paste(fr, self.sub, alpha, dy=dy * 0.5)
+
+    def draw(self, fr, t, alpha, enter, role):
+        self.draw_common(fr, alpha, enter, role)
+
+
+class HookScene(Scene):
+    def __init__(self, d, idx, ctx):
+        super().__init__(d, idx, ctx)
+        text = strip_emoji(d["headline"])
+        hl = [w for w in re.findall(r"\w+", text) if w.isdigit()]
+        hl += [w for w in ("bepul", "daqiqada") if w in text.lower()]
+        top = SAFE_T + 90
+        bot = (self.sub.y if self.sub else SAFE_B) - 60
+        tb = fit_block(tokenize(text, WHITE, hl), "extrabold", 112, CW, (bot - top) - 90,
+                       lh=1.06, max_lines=5, min_size=60)
+        c = Canvas(CW, tb.height + 8)
+        c.block(tb, 0, 0, align="center")
+        block_h = tb.height + 44 + 12
+        y0 = top + (bot - top - block_h) / 2 - 20
+        self.title = c.sprite(SAFE_L, y0)
+        u = Canvas(240, 12)
+        u.gradient_bar(0, 0, 240, 12)
+        self.under = u.sprite((W - 240) / 2, y0 + tb.height + 44)
+
+    def draw(self, fr, t, alpha, enter, role):
+        lt = t - self.ts
+        a_in = e_out(lt / 0.35) if role == "cur" else 1
+        sc = 0.86 + 0.14 * e_back(lt / 0.5) if role == "cur" else 1
+        paste(fr, self.title, alpha * a_in, scale=sc)
+        paste(fr, self.under, alpha, crop_w=e_out((lt - 0.35) / 0.5))
+        paste(fr, self.sub, alpha * e_out((lt - 0.15) / 0.3))   # fully visible by ~0.45 s
+
+
+class ChatPromptScene(Scene):
+    uses_card = True
+    PAD_X, PAD_Y, BTN = 30, 24, 64
+
+    def __init__(self, d, idx, ctx):
+        super().__init__(d, idx, ctx)
+        self.head = make_headline(d["headline"])
+        self.prompt = strip_emoji(d.get("prompt_text", ""))
+        key = ("chatframe",)
+        if key not in ctx:
+            ctx[key] = card_frame("avatar")
+        self.frame = ctx[key]
+        g = Canvas(CW, 60)
+        g.text((CW / 2, 30), "Salom! Nimadan boshlaymiz?", font("semibold", 38), MUTED,
+               anchor="mm")
+        self.greet = g.sprite(SAFE_L, CARD_TOP + CARD_HEAD + 70)
+        # input bubble geometry + font fitted to the full prompt
+        self.bx0, self.bx1 = SAFE_L + 26, SAFE_R - 26
+        self.bub_bot = CARD_BOT - 26 - 46      # leaves a row for the mint note
+        nc = Canvas(CW, 40)
+        nc.text((CW / 2, 20), PROMPT_NOTE, font("semibold", 27), MINT, anchor="mm")
+        self.note = nc.sprite(SAFE_L, CARD_BOT - 26 - 40)
+        self.text_w = (self.bx1 - self.bx0) - self.PAD_X - (self.BTN + 30)
+        max_h = (CARD_BOT - 72) - (CARD_TOP + CARD_HEAD + 150) - 2 * self.PAD_Y
+        size = 34
+        while True:
+            f = font("medium", size)
+            lines = wrap_tokens([(w, WHITE) for w in self.prompt.split()], f, self.text_w)
+            asc, desc = f.getmetrics()
+            lh = size * 1.34
+            hh = lh * (len(lines) - 1) + (asc + desc) / SS_
+            if hh <= max_h or size <= 22:
+                break
+            size -= 1
+        self.f, self.lh, self.asc_desc = f, lh, (asc + desc) / SS_
+        # map wrapped lines back to char spans of the prompt
+        self.spans, pos = [], 0
+        for ln in lines:
+            st = self.prompt.index(ln[0][0], pos)
+            en = st
+            for w, _ in ln:
+                en = self.prompt.index(w, en) + len(w)
+            self.spans.append((st, en))
+            pos = en
+        self.cols = bracket_colors(self.prompt)
+        self.cache = {}
+        self.typing = None   # (t0, t1, n0, n1) set by link()
+        self.send_at = None
+        self.sent = None
+
+    # -- typing schedule ---------------------------------------------------
+    def link(self, prev, nxt):
+        N = len(self.prompt)
+        cont_prev = isinstance(prev, ChatPromptScene) and prev.prompt == self.prompt
+        cont_next = isinstance(nxt, ChatPromptScene) and nxt.prompt == self.prompt
+        self.prompt_cont_in, self.prompt_cont_out = cont_prev, cont_next
+        n0 = prev.typing[3] if cont_prev else 0
+        if cont_next:
+            words = list(re.finditer(r"\S+", self.prompt))
+            n1 = words[min(3, len(words) - 1)].end()
+        else:
+            n1 = N
+        t0 = self.ts + (0.15 if cont_prev else 0.8)
+        t1 = self.te - (0.3 if cont_next else 1.15)
+        self.typing = (t0, t1, n0, n1)
+        self.slow = None
+        if cont_prev and not cont_next and len(self.spans) > 2:
+            ns = max(n0, self.spans[1][1])          # end of wrapped line 2
+            ts_ = t0 + (ns - n0) / 20.0              # readable ~20 chars/s
+            if ts_ < t1 - 0.8:
+                self.slow = (ts_, ns)
+        if not cont_next:
+            self.send_at = self.te - 0.85
+            self.sent = self.make_sent()
+
+    def n_at(self, t):
+        t0, t1, n0, n1 = self.typing
+        if t <= t0:
+            return n0
+        if t >= t1:
+            return n1
+        if self.slow:
+            ts_, ns = self.slow
+            if t <= ts_:
+                return int(round(n0 + (ns - n0) * (t - t0) / (ts_ - t0)))
+            t0, n0 = ts_, ns
+        u = (t - t0) / (t1 - t0)
+        u = u + 0.012 * math.sin(u * 37)          # slightly uneven typing rhythm
+        return int(round(n0 + (n1 - n0) * clamp(u)))
+
+    def bubble(self, n, cursor):
+        key = (n, cursor)
+        if key in self.cache:
+            return self.cache[key]
+        nl = 1
+        for i, (st, en) in enumerate(self.spans):
+            if n > st:
+                nl = i + 1
+        bh = self.lh * (nl - 1) + self.asc_desc + 2 * self.PAD_Y
+        bh = max(bh, self.BTN + 2 * 14)
+        bw = self.bx1 - self.bx0
+        c = Canvas(bw, bh)
+        c.rrect((0, 0, bw, bh), min(36, bh / 2), (30, 40, 86), outline=(64, 78, 140), width=1.5)
+        tx, ty = self.PAD_X, self.PAD_Y
+        if n == 0:
+            c.text((tx, ty), "Gemini’ga yozing", self.f, MUTED, alpha=0.8)
+            cur_xy = (tx, ty)
+        else:
+            def fn_for(col):
+                def fn(d):
+                    for i, (st, en) in enumerate(self.spans):
+                        if n <= st:
+                            break
+                        seg = self.prompt[st:min(en, n)]
+                        y = ty + i * self.lh
+                        j = 0
+                        while j < len(seg):
+                            k = j
+                            while k < len(seg) and self.cols[st + k] == self.cols[st + j]:
+                                k += 1
+                            if self.cols[st + j] == col:
+                                x = tx + self.f.getlength(seg[:j]) / SS_
+                                d.text((p(x), p(y)), seg[j:k], font=self.f, fill=255, anchor="la")
+                            j = k
+                return fn
+            for col in (WHITE, MINT):
+                c.shape(fn_for(col), col)
+            li = nl - 1
+            st = self.spans[li][0]
+            seg = self.prompt[st:n]
+            cur_xy = (tx + self.f.getlength(seg) / SS_ + 3, ty + li * self.lh)
+        if cursor:
+            c.rrect((cur_xy[0], cur_xy[1] - 1, cur_xy[0] + 3.5, cur_xy[1] + self.asc_desc + 1),
+                    1.5, MINT)
+        # send button (bottom-right)
+        bx, by = bw - 14 - self.BTN, bh - 14 - self.BTN
+        active = n > 0
+        c.ellipse((bx, by, bx + self.BTN, by + self.BTN), MINT if active else (60, 72, 120))
+        cx, cy = bx + self.BTN / 2, by + self.BTN / 2
+        arrow_col = NAVY_TOP if active else MUTED
+        c.poly([(cx, cy - 16), (cx + 13, cy - 2), (cx + 4.5, cy - 2), (cx + 4.5, cy + 15),
+                (cx - 4.5, cy + 15), (cx - 4.5, cy - 2), (cx - 13, cy - 2)], arrow_col)
+        spr = c.sprite(self.bx0, self.bub_bot - c.h)
+        self.cache[key] = spr
+        return spr
+
+    def make_sent(self):
+        f = font("regular", 28)
+        maxw = 640
+        lines = wrap_tokens(bracket_tokens(self.prompt), f, maxw)
+        tb = TextBlock(bracket_tokens(self.prompt), "regular", 28, maxw, lh=1.32, min_size=28)
+        tb.lines = lines
+        bw, bh = tb.width() + 52, tb.height + 40
+        c = Canvas(bw, bh)
+        c.rrect((0, 0, bw, bh), 28, VIOLET, alpha=0.28, outline=VIOLET_LIGHT, oalpha=0.55)
+        c.block(tb, 26, 20)
+        return c.sprite(SAFE_R - 26 - bw, CARD_TOP + CARD_HEAD + 28)
+
+    def draw(self, fr, t, alpha, enter, role):
+        self.draw_common(fr, alpha, enter, role)
+        lt = t - self.ts
+        # card frame
+        if not (role == "prev" and self.cont_out):
+            if self.cont_in and role == "cur":
+                paste(fr, self.frame, 1.0)
+            elif role == "cur":
+                k = e_out(lt / 0.45)
+                paste(fr, self.frame, alpha * k, dy=(1 - k) * 60, scale=0.94 + 0.06 * k)
+            else:
+                paste(fr, self.frame, alpha)
+        if role == "prev" and self.prompt_cont_out:
+            return
+        a = 1.0 if (role == "cur" and self.prompt_cont_in) else alpha
+        if role == "cur" and not self.cont_in:
+            a *= e_out((lt - 0.25) / 0.3)
+        sent_k = 0.0 if self.send_at is None else e_out((t - self.send_at - 0.12) / 0.35)
+        greet_k = 0.0 if self.send_at is None else e_out((t - self.send_at) / 0.12)
+        n = self.n_at(t)
+        t0, t1, _, _ = self.typing
+        typing_now = t0 <= t <= t1 + 0.05
+        cursor = typing_now or (int(t * 2.2) % 2 == 0)
+        if sent_k > 0:
+            n, cursor = 0, False
+        paste(fr, self.greet, a * (1 - greet_k))
+        if not self.prompt_cont_out:   # final prompt scene: point to the caption
+            kn = e_out((lt - 0.4) / 0.4) if role == "cur" else 1
+            paste(fr, self.note, alpha * kn if role == "prev" else kn)
+        paste(fr, self.bubble(n, cursor and sent_k == 0), a)
+        if self.sent is not None and sent_k > 0:
+            paste(fr, self.sent, a * sent_k, dy=(1 - sent_k) * 260)
+        if self.send_at is not None:
+            dt = t - self.send_at
+            if -0.25 <= dt <= 0.5:
+                bub = self.bubble(self.typing[3], False) if sent_k == 0 else self.bubble(0, False)
+                bx = bub.x + bub.img.size[0] - 14 - self.BTN / 2
+                by = bub.y + bub.img.size[1] - 14 - self.BTN / 2
+                touch(fr, bx, by, dt, a)
+
+
+def touch(fr, cx, cy, dt, alpha):
+    """Screen-recording style tap indicator + ripple."""
+    ov = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    if dt < 0.2:
+        k = e_out((dt + 0.25) / 0.2)
+        r = 30
+        d.ellipse((100 - r, 100 - r, 100 + r, 100 + r), fill=(255, 255, 255, int(110 * k * alpha)))
+    if dt >= 0:
+        k = clamp(dt / 0.45)
+        r = 34 + 34 * e_out(k)
+        d.ellipse((100 - r, 100 - r, 100 + r, 100 + r), outline=(34, 224, 176, int(220 * (1 - k) * alpha)),
+                  width=4)
+    fr.paste(ov, (int(cx - 100), int(cy - 100)), ov)
+
+
+class ChatAnswerScene(Scene):
+    uses_card = True
+
+    def __init__(self, d, idx, ctx):
+        super().__init__(d, idx, ctx)
+        self.head = make_headline(d["headline"])
+        key = ("chatframe",)
+        if key not in ctx:
+            ctx[key] = card_frame("avatar")
+        self.frame = ctx[key]
+        chip = Canvas(170, 44)
+        fch = font("bold", 22)
+        lab = "NAMUNA"
+        tw = sum(text_w(fch, ch) + 2 for ch in lab) - 2
+        chip.rrect((170 - tw - 36, 0, 170, 44), 22, MINT, alpha=0.16, outline=MINT, oalpha=0.7)
+        chip.spaced(170 - tw - 18, 22 - 13, lab, fch, MINT, track=2)
+        self.chip = chip.sprite(SAFE_R - 34 - 44 - 20 - 170, CARD_TOP + CARD_HEAD / 2 - 22)
+        self.lines = [re.sub(r"(\d) (\d)", "\\1\u00a0\\2", strip_emoji(s))
+                      for s in d.get("answer_lines", [])]
+        self.build_lines()
+
+    def styled(self, i, s):
+        if i == 0:
+            return [(w, WHITE) for w in s.split()], "bold"
+        if s.startswith("•"):
+            toks = [(w, WHITE) for w in s.split()]
+            toks[0] = (toks[0][0], MINT)
+            return toks, "regular"
+        if "[" in s:
+            return [(w, MINT if c == MINT else MUTED) for w, c in bracket_tokens(s, MUTED)], "regular"
+        m = re.match(r"([^:]{2,16}):\s*(.*)", s)
+        if m:
+            lab = m.group(1).split()
+            return [(w, MINT) for w in lab[:-1]] + [(lab[-1] + ":", MINT)] + \
+                   [(w, WHITE) for w in m.group(2).split()], "regular"
+        return [(w, WHITE) for w in s.split()], "regular"
+
+    def build_lines(self):
+        x0 = SAFE_L + 44
+        maxw = CW - 88
+        top = CARD_TOP + CARD_HEAD + 36
+        avail = CARD_BOT - 36 - top
+        for scale in [s / 100 for s in range(100, 50, -4)]:
+            blocks = []
+            for i, s in enumerate(self.lines):
+                toks, wt = self.styled(i, s)
+                size = (42 if i == 0 else 33) * scale
+                indent = 26 if s.startswith("•") else 0
+                tb = TextBlock(toks, wt, size, maxw - indent, lh=1.28, min_size=size)
+                tb.lines = wrap_tokens(toks, tb.font, maxw - indent)   # natural wrap
+                asc, desc = tb.font.getmetrics()
+                tb.height = tb.line_h * (len(tb.lines) - 1) + (asc + desc) / SS_
+                gap = (34 if i == 1 else 20) * scale
+                blocks.append((tb, indent, gap))
+            total = sum(b[0].height for b in blocks) + sum(b[2] for b in blocks[:-1])
+            if total <= avail:
+                break
+        self.sprites, self.divider = [], None
+        y = top + max(0, (avail - total) / 2) * 0.35
+        for i, (tb, indent, gap) in enumerate(blocks):
+            c = Canvas(tb.maxw + 4, tb.height + 6)
+            c.block(tb, 0, 0)
+            self.sprites.append(c.sprite(x0 + indent, y))
+            y += tb.height
+            if i == 1 and len(blocks) > 2:
+                dv = Canvas(maxw, 3)
+                dv.gradient_bar(0, 0, maxw, 3, MINT, CARD_LINE)
+                self.divider = dv.sprite(x0, y + gap / 2 - 1)
+            y += gap
+        dots = Canvas(90, 24)
+        for j in range(3):
+            dots.ellipse((j * 32, 2, j * 32 + 20, 22), MUTED)
+        self.dots = dots.sprite(x0, top + 8)
+
+    def draw(self, fr, t, alpha, enter, role):
+        self.draw_common(fr, alpha, enter, role)
+        lt = t - self.ts
+        if not (role == "prev" and self.cont_out):
+            paste(fr, self.frame, 1.0 if (self.cont_in and role == "cur") else alpha)
+        paste(fr, self.chip, alpha * (e_out(lt / 0.4) if role == "cur" else 1))
+        start, step = 0.55, 0.5
+        if lt < start + 0.1:
+            paste(fr, self.dots, alpha * (0.55 + 0.45 * math.sin(lt * 12)) * clamp((start + 0.1 - lt) / 0.15))
+        for i, spr in enumerate(self.sprites):
+            k = e_out((lt - start - i * step) / 0.35)
+            paste(fr, spr, alpha * k, dy=(1 - k) * 22)
+            if i == 1 and self.divider is not None:
+                paste(fr, self.divider, alpha * k, crop_w=k)
+
+
+class TipScene(Scene):
+    def __init__(self, d, idx, ctx):
+        super().__init__(d, idx, ctx)
+        num, text = lead_number(strip_emoji(d["headline"]))
+        tips = ctx["tips"]
+        n_i = tips.index(idx) + 1
+        num = num or str(n_i)
+        top, bot = SAFE_T + 80, (self.sub.y if self.sub else SAFE_B) - 50
+        badge = 150
+        kick_f = font("bold", 26)
+        y0 = TIP_BADGE_Y                     # same badge position on every tip
+        tb = fit_block(tokenize(text, WHITE), "extrabold", 86, CW,
+                       bot - (y0 + badge + 46 + 30 + 34), lh=1.08, max_lines=4, min_size=54)
+        mg = 90
+        b = Canvas(badge + 2 * mg, badge + 2 * mg)
+        b.ellipse((mg - 16, mg - 8, mg + badge + 16, mg + badge + 24), MINT, alpha=0.30, blur=22)
+        b.ellipse((mg, mg, mg + badge, mg + badge), MINT)
+        b.text((mg + badge / 2, mg + badge / 2 + 2), num, font("extrabold", 84), NAVY_TOP,
+               anchor="mm")
+        self.badge = b.sprite((W - b.w) / 2, y0 - mg)
+        k = Canvas(CW, 34)
+        k.spaced(CW / 2, 0, f"MASLAHAT {n_i}/{len(tips)}", kick_f, MINT, track=3,
+                 anchor_center=True)
+        self.kick = k.sprite(SAFE_L, y0 + badge + 46)
+        c = Canvas(CW, tb.height + 8)
+        c.block(tb, 0, 0, align="center")
+        self.title = c.sprite(SAFE_L, y0 + badge + 46 + 30 + 34)
+
+    def draw(self, fr, t, alpha, enter, role):
+        lt = t - self.ts
+        cur = role == "cur"
+        kb = e_back(lt / 0.45) if cur else 1
+        paste(fr, self.badge, alpha * (e_out(lt / 0.25) if cur else 1), scale=0.6 + 0.4 * kb)
+        paste(fr, self.kick, alpha * (e_out((lt - 0.1) / 0.3) if cur else 1))
+        kt = e_out((lt - 0.08) / 0.45) if cur else 1
+        paste(fr, self.title, alpha * kt, dx=(1 - kt) * 160)
+        paste(fr, self.sub, alpha * (e_out((lt - 0.2) / 0.35) if cur else 1),
+              dy=(1 - (e_out((lt - 0.2) / 0.35) if cur else 1)) * 20)
+
+
+class CtaScene(Scene):
+    def __init__(self, d, idx, ctx):
+        super().__init__(d, idx, ctx)
+        text = strip_emoji(d["headline"])
+        top, bot = SAFE_T + 80, (self.sub.y if self.sub else SAFE_B) - 50
+        tile_w, tile_h, gap = 300, 270, 48
+        tb = fit_block(tokenize(text, WHITE, ["saqlang", "yuboring"]), "extrabold", 88, CW,
+                       (bot - top) - tile_h - 80, lh=1.08, max_lines=4, min_size=54)
+        block_h = tb.height + 80 + tile_h
+        y0 = top + (bot - top - block_h) / 2
+        c = Canvas(CW, tb.height + 8)
+        c.block(tb, 0, 0, align="center")
+        self.title = c.sprite(SAFE_L, y0)
+        ty = y0 + tb.height + 80
+        x1 = (W - 2 * tile_w - gap) / 2
+        self.tiles = [self.tile("bookmark", "Saqlang", tile_w, tile_h),
+                      self.tile("plane", "Yuboring", tile_w, tile_h)]
+        self.tiles[0].x, self.tiles[0].y = x1 - 30, ty - 30
+        self.tiles[1].x, self.tiles[1].y = x1 + tile_w + gap - 30, ty - 30
+
+    def tile(self, icon, label, tw, th):
+        m = 30
+        c = Canvas(tw + 2 * m, th + 2 * m)
+        c.rrect((m, m + 10, m + tw, m + th + 10), 36, (0, 0, 0), alpha=0.4, blur=14)
+        c.rrect((m, m, m + tw, m + th), 36, CARD_FILL, outline=CARD_LINE, width=1.5)
+        cx, cy = m + tw / 2, m + 104
+        c.ellipse((cx - 70, cy - 70, cx + 70, cy + 70), (34, 46, 96))
+        if icon == "bookmark":
+            w2, h2 = 30, 42
+            c.poly([(cx - w2, cy - h2), (cx + w2, cy - h2), (cx + w2, cy + h2), (cx, cy + h2 - 24),
+                    (cx - w2, cy + h2)], MINT)
+        else:
+            A, B, C, D = (cx - 46, cy + 2), (cx + 46, cy - 40), (cx + 14, cy + 44), (cx - 4, cy + 10)
+            c.poly([A, B, D], VIOLET_LIGHT)
+            c.poly([D, B, C], VIOLET)
+            c.poly([D, (cx - 2, cy + 36), (cx + 6, cy + 18)], (110, 70, 220))
+        c.text((cx, m + th - 52), label, font("bold", 38), WHITE, anchor="mm")
+        return c.sprite(0, 0)
+
+    def draw(self, fr, t, alpha, enter, role):
+        lt = t - self.ts
+        cur = role == "cur"
+        k = e_out(lt / 0.4) if cur else 1
+        paste(fr, self.title, alpha * k, dy=(1 - k) * 30)
+        for i, tl in enumerate(self.tiles):
+            kk = e_back((lt - 0.35 - i * 0.18) / 0.45) if cur else 1
+            ka = e_out((lt - 0.35 - i * 0.18) / 0.25) if cur else 1
+            bob = math.sin((lt - 1.2 - i * 0.5) * 2.6) * 6 if lt > 1.2 + i * 0.5 else 0
+            paste(fr, tl, alpha * ka, scale=0.7 + 0.3 * kk, dy=bob)
+        ks = e_out((lt - 0.6) / 0.35) if cur else 1
+        paste(fr, self.sub, alpha * ks, dy=(1 - ks) * 20)
+
+
+SCENE_TYPES = {"hook": HookScene, "chat_prompt": ChatPromptScene,
+               "chat_answer": ChatAnswerScene, "tip": TipScene, "cta": CtaScene}
+
+SS_ = rd.SS
+
+
+class Generic(Scene):
+    def __init__(self, d, idx, ctx):
+        super().__init__(d, idx, ctx)
+        self.head = make_headline(d.get("headline", ""))
+
+
+# ---------------------------------------------------------------- timeline
+class Reel:
+    def __init__(self, script, dars):
+        self.bg = make_background()
+        self.chrome = make_chrome(dars)
+        self.ptrack, self.pfill = make_progress()
+        ctx = {"tips": [i for i, s in enumerate(script) if s.get("type") == "tip"]}
+        self.scenes = [SCENE_TYPES.get(s.get("type"), Generic)(s, i, ctx)
+                       for i, s in enumerate(script)]
+        for i, sc in enumerate(self.scenes):
+            prev = self.scenes[i - 1] if i else None
+            nxt = self.scenes[i + 1] if i + 1 < len(self.scenes) else None
+            sc.cont_in = bool(prev and prev.uses_card and sc.uses_card)
+            sc.cont_out = bool(nxt and nxt.uses_card and sc.uses_card)
+        for i, sc in enumerate(self.scenes):
+            if isinstance(sc, ChatPromptScene):
+                prev = self.scenes[i - 1] if i else None
+                nxt = self.scenes[i + 1] if i + 1 < len(self.scenes) else None
+                sc.link(prev, nxt)
+        self.T = max(s.te for s in self.scenes)
+
+    def frame(self, t):
+        fr = self.bg.copy()
+        i = 0
+        for j, sc in enumerate(self.scenes):
+            if sc.ts <= t:
+                i = j
+        sc = self.scenes[i]
+        k = clamp((t - sc.ts) / TR) if i > 0 else 1.0
+        e = e_inout(k)
+        if k < 1:
+            self.scenes[i - 1].draw(fr, t, 1 - e, 1.0, "prev")
+        sc.draw(fr, t, e, k, "cur")
+        paste(fr, self.chrome)
+        paste(fr, self.ptrack)
+        w = int(round(CW * clamp(t / self.T)))
+        if w >= 2:
+            im = self.pfill.img.crop((0, 0, w, PROG_H))
+            fr.paste(im, (SAFE_L, PROG_Y), im.getchannel("A"))
+        return fr
+
+
+# ---------------------------------------------------------------- music
+def synth_music(dur, sr=44100, bpm=90, seed=11):
+    rng = np.random.default_rng(seed)
+    n = int(round(dur * sr))
+    out = np.zeros((n, 2), np.float64)
+    beat = 60.0 / bpm
+    bar = 4 * beat
+    mtof = lambda m: 440.0 * 2 ** ((m - 69) / 12)  # noqa: E731
+    chords = [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [48, 52, 55, 59, 62]]
+    roots = [41, 40, 38, 36]
+    seg = 2 * bar
+    rel = 0.9
+    for ci in range(int(math.ceil(dur / seg))):
+        s0 = ci * seg
+        i0 = int(s0 * sr)
+        i1 = min(n, int((s0 + seg + rel) * sr))
+        if i0 >= n:
+            break
+        tt = np.arange(i1 - i0) / sr
+        env = np.minimum(1, tt / 0.9) * np.where(tt > seg, np.exp(-(tt - seg) / 0.3), 1.0)
+        env *= 1 + 0.08 * np.sin(2 * np.pi * 0.35 * tt)
+        for vi, m in enumerate(chords[ci % 4]):
+            f = mtof(m)
+            for det, pan in ((-6, 0.25 + 0.1 * vi), (6, 0.75 - 0.1 * vi)):
+                ph = 2 * np.pi * f * 2 ** (det / 1200) * tt + rng.uniform(0, 6.28)
+                sig = np.sin(ph) + 0.30 * np.sin(2 * ph) + 0.10 * np.sin(3 * ph)
+                sig *= env * 0.055
+                out[i0:i1, 0] += sig * (1 - pan)
+                out[i0:i1, 1] += sig * pan
+        # soft bass: root on beats 1 and 3 of each bar
+        fb = mtof(roots[ci % 4])
+        for b in range(4):
+            bs = s0 + b * 2 * beat
+            j0 = int(bs * sr)
+            if j0 >= n:
+                break
+            j1 = min(n, int((bs + 2 * beat) * sr))
+            tb = np.arange(j1 - j0) / sr
+            eb = np.minimum(1, tb / 0.02) * np.exp(-tb / 0.7)
+            sb = (np.sin(2 * np.pi * fb * tb) + 0.2 * np.sin(4 * np.pi * fb * tb)) * eb * 0.16
+            out[j0:j1] += sb[:, None]
+    # gentle Rhodes-like arpeggio (sparse) for movement
+    for bi in range(int(dur / beat)):
+        if bi % 2:
+            continue
+        ch = chords[(bi // 8) % 4]
+        m = ch[(bi // 2) % len(ch)] + 12
+        j0 = int((bi * beat + beat * 0.5) * sr)
+        if j0 >= n:
+            break
+        j1 = min(n, j0 + int(1.4 * sr))
+        tb = np.arange(j1 - j0) / sr
+        f = mtof(m)
+        sig = (np.sin(2 * np.pi * f * tb) + 0.25 * np.sin(4 * np.pi * f * tb) * np.exp(-tb * 6))
+        sig *= np.exp(-tb * 3.2) * np.minimum(1, tb / 0.005) * 0.05
+        pan = 0.35 if (bi // 2) % 2 else 0.65
+        out[j0:j1, 0] += sig * (1 - pan)
+        out[j0:j1, 1] += sig * pan
+    # drums: soft kick (1, 3 and the "and" of 4 every other bar) + light hats on 8ths
+    nbeats = int(dur / beat) + 1
+    for bi in range(nbeats):
+        hits = []
+        if bi % 4 in (0, 2):
+            hits.append(bi * beat)
+        if bi % 8 == 7:
+            hits.append(bi * beat + beat * 0.5)
+        for ht in hits:
+            j0 = int(ht * sr)
+            if j0 >= n:
+                continue
+            j1 = min(n, j0 + int(0.45 * sr))
+            tk = np.arange(j1 - j0) / sr
+            fk = 48 + 70 * np.exp(-tk * 28)
+            ph = 2 * np.pi * np.cumsum(fk) / sr
+            k = np.sin(ph) * np.exp(-tk * 9) * np.minimum(1, tk / 0.002) * 0.34
+            out[j0:j1] += k[:, None]
+        for half in (0, 1):
+            ht = bi * beat + half * beat * 0.5 + (0.03 if half else 0)  # tiny swing
+            j0 = int(ht * sr)
+            if j0 >= n:
+                continue
+            j1 = min(n, j0 + int(0.09 * sr))
+            tk = np.arange(j1 - j0) / sr
+            nz = rng.standard_normal(j1 - j0)
+            nz = np.diff(np.concatenate([[0], nz]))          # crude high-pass
+            hv = nz * np.exp(-tk * (55 if half else 75)) * (0.020 if half else 0.012)
+            out[j0:j1, 0] += hv * 0.8
+            out[j0:j1, 1] += hv
+    # warm low-pass on the whole bed (FFT, 1-pole-ish response) + faint vinyl noise
+    spec = np.fft.rfft(out, axis=0)
+    fr_ = np.fft.rfftfreq(n, 1 / sr)
+    spec *= (1 / np.sqrt(1 + (fr_ / 5200.0) ** 2))[:, None]
+    out = np.fft.irfft(spec, n=n, axis=0)
+    out += rng.standard_normal((n, 2)) * 0.0012
+    # fades
+    t = np.arange(n) / sr
+    fade = np.minimum(1, t / 1.5) * np.minimum(1, (dur - t) / 2.0)
+    out *= np.clip(fade, 0, 1)[:, None]
+    return out
+
+
+def write_wav(path, x, sr=44100):
+    x = np.clip(x, -1, 1)
+    data = (x * 32767).astype("<i2")
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(data.tobytes())
+
+
+def measure_lufs(path):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    return float(m[-1]) if m else None
+
+
+def make_music(path, dur, target=-18.0):
+    x = synth_music(dur)
+    x *= 0.3 / max(1e-9, np.abs(x).max())
+    write_wav(path, x)
+    for _ in range(2):
+        lufs = measure_lufs(path)
+        if lufs is None:
+            break
+        x *= 10 ** ((target - lufs) / 20)
+        peak = np.abs(x).max()
+        if peak > 0.89:                     # keep true-ish peak under -1 dBFS
+            x *= 0.89 / peak
+        write_wav(path, x)
+    return measure_lufs(path)
+
+
+# ---------------------------------------------------------------- cover
+def render_cover(cover, dars, path):
+    old = rd.H
+    rd.H = H
+    try:
+        img = rd.background(seed=5, variant="tl")
+    finally:
+        rd.H = old
+    c = Canvas(W, H)
+    title = strip_emoji(cover.get("title", ""))
+    sub = strip_emoji(cover.get("subtitle", ""))
+    hl = [w for w in re.findall(r"\w+", title) if w.isdigit()]
+    hl += [w for w in ("bepul", "daqiqada") if w in title.lower()]
+    # 4:5 grid crop = y 285..1635; Reel safe zone = y 250..1500 -> keep block in 380..1400
+    top, bot = 400, 1390
+    icon_h = 210
+    for scale in [s / 100 for s in range(100, 50, -3)]:
+        tb = TextBlock(tokenize(title, WHITE, hl), "extrabold", 128 * scale, CW, lh=1.04,
+                       max_lines=4, min_size=72 * scale)
+        sb = TextBlock(tokenize(sub, MUTED, ["bepul", "prompt"]), "semibold", 46 * scale, CW,
+                       lh=1.3, max_lines=3, min_size=34)
+        total = icon_h + 56 + tb.height + 50 + 12 + 46 + sb.height
+        if total <= bot - top and tb.width() <= CW:
+            break
+    y = top + (bot - top - total) / 2
+    # CV document icon (shapes only) with mint check badge
+    dx, dw, dh = W / 2 - 75, 150, icon_h - 10
+    c.rrect((dx - 30, y + 10, dx + dw + 30, y + dh + 30), 40, VIOLET, alpha=0.30, blur=30)
+    c.rrect((dx, y, dx + dw, y + dh), 22, (30, 40, 86), outline=(90, 104, 170), width=2.5)
+    c.ellipse((dx + 24, y + 26, dx + 64, y + 66), VIOLET_LIGHT)
+    c.rrect((dx + 76, y + 32, dx + dw - 22, y + 42), 5, WHITE, alpha=0.9)
+    c.rrect((dx + 76, y + 52, dx + dw - 46, y + 60), 4, MUTED)
+    for i in range(4):
+        ly = y + 90 + i * 24
+        c.rrect((dx + 24, ly, dx + dw - 24 - (i % 2) * 30, ly + 8), 4,
+                MINT if i == 0 else MUTED, alpha=0.95 if i == 0 else 0.6)
+    bx, by = dx + dw - 10, y + dh - 18
+    c.ellipse((bx - 36, by - 36, bx + 36, by + 36), MINT)
+    c.shape(lambda d: d.line([(p(bx - 16), p(by + 1)), (p(bx - 4), p(by + 13)), (p(bx + 18), p(by - 12))],
+                             fill=255, width=p(8), joint="curve"), NAVY_TOP)
+    y += icon_h + 56
+    c.block(tb, SAFE_L, y, align="center")
+    y += tb.height + 50
+    c.gradient_bar((W - 240) / 2, y, 240, 12)
+    y += 12 + 46
+    c.block(sb, SAFE_L, y, align="center")
+    # pill + handle (inside both the safe zone and the 4:5 crop)
+    f = font("bold", 28)
+    label = f"AI darsi #{dars}"
+    tw = text_w(f, label)
+    c.rrect(((W - tw) / 2 - 26, 300, (W + tw) / 2 + 26, 358), 29, MINT)
+    c.text((W / 2, 329), label, f, NAVY_TOP, anchor="mm")
+    c.text((W / 2, 1462), HANDLE, font("semibold", 30), MUTED, anchor="mm")
+    img = img.convert("RGBA")
+    img.alpha_composite(c.im)
+    img.convert("RGB").resize((W, H), Image.LANCZOS).save(path, "JPEG", quality=92,
+                                                          optimize=True, subsampling=0)
+    return path
+
+
+# ---------------------------------------------------------------- main
+def render_video(draft, dars, out_name="reel.mp4"):
+    with open(os.path.join(draft, "script.json"), encoding="utf-8") as fh:
+        script = json.load(fh)
+    reel = Reel(script, dars)
+    T = reel.T
+    nframes = int(round(T * FPS))
+    out = os.path.join(draft, out_name)
+    with tempfile.TemporaryDirectory(dir=draft) as tmp:
+        wav = os.path.join(tmp, "music.wav")
+        lufs = make_music(wav, T)
+        print(f"music: {lufs} LUFS", flush=True)
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+               "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+               "-i", wav, "-map", "0:v", "-map", "1:a",
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+               "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
+               "-t", f"{T:.3f}", "-movflags", "+faststart", out]
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        for fi in range(nframes):
+            proc.stdin.write(reel.frame(fi / FPS).tobytes())
+            if fi % 150 == 0:
+                print(f"frame {fi}/{nframes}", flush=True)
+        proc.stdin.close()
+        if proc.wait() != 0:
+            raise SystemExit("ffmpeg failed")
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("draft_dir")
+    ap.add_argument("--dars", type=int, default=3)
+    ap.add_argument("--cover-only", action="store_true")
+    ap.add_argument("--stills", help="comma-separated times; write PNG previews only")
+    ap.add_argument("--out", help="directory for --stills previews")
+    a = ap.parse_args()
+    draft = os.path.abspath(a.draft_dir)
+    if a.stills:
+        with open(os.path.join(draft, "script.json"), encoding="utf-8") as fh:
+            reel = Reel(json.load(fh), a.dars)
+        od = a.out or draft
+        for s in a.stills.split(","):
+            pth = os.path.join(od, f"preview_{float(s):05.2f}.png")
+            reel.frame(float(s)).save(pth)
+            print(pth)
+        return
+    cov = os.path.join(draft, "cover.json")
+    if os.path.exists(cov):
+        with open(cov, encoding="utf-8") as fh:
+            print(render_cover(json.load(fh), a.dars, os.path.join(draft, "cover.jpg")))
+    if not a.cover_only:
+        print(render_video(draft, a.dars))
+
+
+if __name__ == "__main__":
+    main()

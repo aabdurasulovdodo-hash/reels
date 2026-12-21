@@ -1,0 +1,70 @@
+[
+  {
+    "t_start": 0,
+    "t_end": 3,
+    "type": "hook",
+    "headline": "Rezyumeni 1 daqiqada yozdim — bepul",
+    "subtitle": "Telefonda, Gemini bilan. Tayyor prompt post matnida"
+  },
+  {
+    "t_start": 3,
+    "t_end": 6,
+    "type": "chat_prompt",
+    "headline": "1. Gemini’ni oching",
+    "subtitle": "gemini.google.com — Google akkaunt bilan kirasiz, bepul",
+    "prompt_text": "Menga [lavozim] lavozimi uchun rezyume kerak. Tajribam: [tajriba]. Ko‘nikmalarim: [ko‘nikmalar]. Ta’limim: [ta’lim]. Tillar: [tillar]. Vakansiya: [vakansiya matni]. Shunga mos 1 betlik oddiy rezyume tuzib ber. Jadval va rasm ishlatma. Bo‘limlar: Maqsad, Tajriba, Ko‘nikmalar, Ta’lim, Tillar. Hech narsani o‘ylab topma."
+  },
+  {
+    "t_start": 6,
+    "t_end": 12,
+    "type": "chat_prompt",
+    "headline": "2. Shu promptni yozing",
+    "subtitle": "Qavs ichiga o‘zingiz haqingizdagi rost ma’lumotni yozing",
+    "prompt_text": "Menga [lavozim] lavozimi uchun rezyume kerak. Tajribam: [tajriba]. Ko‘nikmalarim: [ko‘nikmalar]. Ta’limim: [ta’lim]. Tillar: [tillar]. Vakansiya: [vakansiya matni]. Shunga mos 1 betlik oddiy rezyume tuzib ber. Jadval va rasm ishlatma. Bo‘limlar: Maqsad, Tajriba, Ko‘nikmalar, Ta’lim, Tillar. Hech narsani o‘ylab topma."
+  },
+  {
+    "t_start": 12,
+    "t_end": 19,
+    "type": "chat_answer",
+    "headline": "Tayyor rezyume qolipi",
+    "subtitle": "Bu — namuna. O‘z rost ma’lumotlaringizni qo‘yib, tekshiring",
+    "answer_lines": [
+      "Aziza Karimova — SMM mutaxassisi",
+      "Toshkent · [telefon] · [email]",
+      "Maqsad: brend auditoriyasini o‘stirish",
+      "Tajriba: «Namuna» kafesi, SMM menejer (2024–2026)",
+      "• Obunachilar: 1 200 → 5 000",
+      "Ko‘nikmalar: kontent-reja, Canva, Reels montaj",
+      "Ta’lim: Marketing, bakalavr (2024)",
+      "Tillar: o‘zbek, rus (B2), ingliz (B1)"
+    ]
+  },
+  {
+    "t_start": 19,
+    "t_end": 22,
+    "type": "tip",
+    "headline": "1. Tajribani o‘ylab topmang",
+    "subtitle": "Suhbatda yolg‘on tez bilinadi — faqat rost ma’lumot yozing"
+  },
+  {
+    "t_start": 22,
+    "t_end": 25,
+    "type": "tip",
+    "headline": "2. Har vakansiyaga moslang",
+    "subtitle": "E’londagi talab va kalit so‘zlarni promptga qo‘shing"
+  },
+  {
+    "t_start": 25,
+    "t_end": 28,
+    "type": "tip",
+    "headline": "3. Format oddiy bo‘lsin",
+    "subtitle": "Jadval, rasm qo‘ymang: avtomatik saralash tizimi (ATS) oson o‘qisin"
+  },
+  {
+    "t_start": 28,
+    "t_end": 32,
+    "type": "cta",
+    "headline": "Saqlang va do‘stingizga yuboring",
+    "subtitle": "Keyingi mavzuni izohda yozing — davomi bor"
+  }
+]
