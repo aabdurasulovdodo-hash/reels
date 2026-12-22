@@ -1,0 +1,486 @@
+{
+ "duration": 35.4,
+ "fade_out": 0.3,
+ "shots": [
+  {
+   "set": "C",
+   "start": 0.0,
+   "xf": 0,
+   "lines": [
+    {
+     "text": "Mart: pul keldi.",
+     "row": 1,
+     "page": 0,
+     "t0": -2,
+     "t1": -1,
+     "size": 0.305,
+     "x": 0.34
+    },
+    {
+     "text": "Ovozi kelmadi.",
+     "row": 3,
+     "page": 0,
+     "t0": -0.35,
+     "t1": 1.8,
+     "size": 0.318,
+     "x": 0.34
+    },
+    {
+     "text": "Aprel: pul keldi.",
+     "row": 1,
+     "page": 1,
+     "t0": 3.0,
+     "t1": 3.1,
+     "size": 0.305,
+     "x": 0.34
+    },
+    {
+     "text": "Ovozi kelmadi.",
+     "row": 3,
+     "page": 1,
+     "t0": 4.3,
+     "t1": 5.0,
+     "size": 0.318,
+     "x": 0.34
+    }
+   ],
+   "flips": [
+    3.3
+   ],
+   "tracks": {
+    "follow": 0.35,
+    "zoom": 1.04,
+    "x": -0.065
+   }
+  },
+  {
+   "set": "A",
+   "start": 5.4,
+   "tracks": {
+    "down": 1,
+    "push": [
+     [
+      0,
+      0
+     ],
+     [
+      2.3,
+      0.5
+     ]
+    ]
+   },
+   "notebook": [
+    "Ovozi kelmadi."
+   ],
+   "notebook_size": 0.35
+  },
+  {
+   "set": "B",
+   "start": 7.7,
+   "frame": "wide",
+   "cars": [
+    0.6,
+    2.4
+   ]
+  },
+  {
+   "set": "B",
+   "start": 11.2,
+   "frame": "close",
+   "xf": 0,
+   "cars": [
+    1.4
+   ],
+   "tracks": {
+    "pitch": 0.22,
+    "sad": [
+     [
+      0,
+      0.4
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "read": 1
+   },
+   "glow_phone": true
+  },
+  {
+   "set": "C",
+   "start": 13.9,
+   "lines": [
+    {
+     "text": "Iyun: qo‘ng‘iroq",
+     "row": 0,
+     "page": 0,
+     "t0": -3,
+     "t1": -2,
+     "size": 0.291,
+     "x": 0.34
+    },
+    {
+     "text": "qildi. 2 daqiqa.",
+     "row": 2,
+     "page": 0,
+     "t0": -0.3,
+     "t1": 0.7,
+     "size": 0.329,
+     "x": 0.34
+    },
+    {
+     "text": "Yaxshi kun",
+     "row": 4,
+     "page": 0,
+     "t0": 1.1,
+     "t1": 1.6,
+     "size": 0.376,
+     "x": 0.34
+    },
+    {
+     "text": "bo‘ldi.",
+     "row": 6,
+     "page": 0,
+     "t0": 1.95,
+     "t1": 2.35,
+     "size": 0.376,
+     "x": 0.34
+    }
+   ],
+   "tracks": {
+    "follow": 0.15,
+    "zoom": 1.144,
+    "x": -0.07
+   }
+  },
+  {
+   "set": "B",
+   "start": 17.3,
+   "frame": "close",
+   "tracks": {
+    "sad": 1,
+    "pitch": [
+     [
+      0.2,
+      0.26
+     ],
+     [
+      1.2,
+      0.02
+     ]
+    ],
+    "read": [
+     [
+      0.2,
+      1
+     ],
+     [
+      1.1,
+      0
+     ]
+    ],
+    "lower": [
+     [
+      0.5,
+      0
+     ],
+     [
+      1.5,
+      1
+     ]
+    ],
+    "gx": -0.1
+   },
+   "still": true,
+   "glow_phone": true,
+   "phase": 9,
+   "cars": [
+    0.3,
+    1.5
+   ]
+  },
+  {
+   "set": "D",
+   "start": 19.5,
+   "xf": 0.15,
+   "caller": "O‘g‘lim"
+  },
+  {
+   "set": "E",
+   "start": 21.9,
+   "tracks": {
+    "mouth": [
+     [
+      0.62,
+      0
+     ],
+     [
+      0.85,
+      0.5
+     ],
+     [
+      1.4,
+      0.15
+     ],
+     [
+      1.7,
+      0.5
+     ],
+     [
+      2.0,
+      0.15
+     ],
+     [
+      2.3,
+      0.4
+     ],
+     [
+      2.6,
+      0
+     ]
+    ],
+    "brow": [
+     [
+      0.35,
+      0
+     ],
+     [
+      0.85,
+      1
+     ],
+     [
+      3.0,
+      1
+     ],
+     [
+      4.2,
+      0.5
+     ]
+    ],
+    "smile": [
+     [
+      3.0,
+      0
+     ],
+     [
+      4.1,
+      1
+     ]
+    ],
+    "warm": [
+     [
+      2.8,
+      1
+     ],
+     [
+      4.6,
+      1.5
+     ]
+    ],
+    "lift": [
+     [
+      -0.2,
+      0
+     ],
+     [
+      0.68,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "set": "C",
+   "start": 26.9,
+   "lines": [
+    {
+     "text": "Dekabr:",
+     "row": 1,
+     "page": 0,
+     "t0": -3,
+     "t1": -2,
+     "size": 0.376,
+     "x": 0.34
+    },
+    {
+     "text": "ovozi keldi.",
+     "row": 3,
+     "page": 0,
+     "t0": 0.2,
+     "t1": 0.9,
+     "size": 0.395,
+     "x": 0.34
+    },
+    {
+     "text": "41 daqiqa.",
+     "row": 5,
+     "page": 0,
+     "t0": 1.25,
+     "t1": 1.8,
+     "size": 0.395,
+     "x": 0.34
+    }
+   ],
+   "tracks": {
+    "warm": 1.15,
+    "follow": 0.15,
+    "zoom": 1.082,
+    "x": -0.1
+   }
+  },
+  {
+   "set": "A",
+   "start": 29.6,
+   "end": 32.5,
+   "tracks": {
+    "smile": 1,
+    "brow": 0.3,
+    "down": 0.1,
+    "warm": 1.3,
+    "call": 1,
+    "push": [
+     [
+      0,
+      -0.1
+     ],
+     [
+      2.9,
+      0.2
+     ]
+    ]
+   },
+   "notebook": [
+    "41 daqiqa."
+   ],
+   "notebook_left": [
+    "Dekabr:",
+    "ovozi keldi."
+   ],
+   "notebook_size": 0.44
+  },
+  {
+   "set": "A",
+   "frame": "mid",
+   "start": 32.5,
+   "end": 35.4,
+   "xf": 0.3,
+   "notebook": [
+    "41 daqiqa."
+   ],
+   "tracks": {
+    "smile": 1,
+    "brow": 0.3,
+    "down": 0.1,
+    "warm": 1.4,
+    "call": 1
+   },
+   "notebook_left": [
+    "Dekabr:",
+    "ovozi keldi."
+   ],
+   "notebook_size": 0.44
+  }
+ ],
+ "texts": [
+  {
+   "text": "Otam daftariga\n*men haqimda*\nyozibdi.",
+   "start": 0,
+   "end": 2.4,
+   "y": 1190,
+   "size": 84,
+   "color": "white",
+   "plate": true
+  },
+  {
+   "text": "Otam buni menga\n*hech* aytmagan.",
+   "start": 5.45,
+   "end": 7.7,
+   "y": 250,
+   "size": 76,
+   "color": "white",
+   "plate": false
+  },
+  {
+   "text": "Chet eldan har oy\npul yuborardim.\n*Qo‘ng‘iroqqa*\nvaqt topmasdim.",
+   "start": 7.75,
+   "end": 11.2,
+   "y": 200,
+   "size": 64,
+   "color": "white",
+   "plate": false
+  },
+  {
+   "text": "Bugun ukam\nshu daftarni *suratga*\nolib yubordi.",
+   "start": 11.15,
+   "end": 13.9,
+   "y": 1200,
+   "size": 70,
+   "color": "white",
+   "plate": true
+  },
+  {
+   "text": "Men esa o‘sha kuni\n*shoshayotgandim.*",
+   "start": 17.4,
+   "end": 19.5,
+   "y": 1230,
+   "size": 76,
+   "color": "white",
+   "plate": true
+  },
+  {
+   "text": "O‘qidim-u, darrov\n*otamga qo‘ng‘iroq*\n*qildim.*",
+   "start": 19.55,
+   "end": 21.9,
+   "y": 1240,
+   "size": 70,
+   "color": "white",
+   "plate": true
+  },
+  {
+   "text": "— Tinchlikmi, o‘g‘lim?\nPul yetib keldi-ku.",
+   "start": 22.35,
+   "end": 24.6,
+   "y": 1260,
+   "size": 72,
+   "color": "warm",
+   "plate": true
+  },
+  {
+   "text": "— Ota, *ovozingizni*\neshitgim keldi, xolos.",
+   "start": 24.7,
+   "end": 26.9,
+   "y": 1260,
+   "size": 72,
+   "color": "white",
+   "plate": true
+  },
+  {
+   "text": "Ota-onangizga oxirgi\nmarta qachon *shunchaki*\nqo‘ng‘iroq qildingiz?",
+   "start": 29.7,
+   "end": 32.5,
+   "y": 185,
+   "size": 66,
+   "color": "white",
+   "plate": false
+  },
+  {
+   "text": "Saqlab qo‘ying\nYaqiningizga yuboring\nObuna bo‘ling\n*@harkuni_birsahifa*",
+   "start": 32.55,
+   "end": 35.4,
+   "y": 1090,
+   "size": 70,
+   "color": "white",
+   "plate": true
+  }
+ ],
+ "notes": [
+  "YANGI IMKONIYAT 1 (muhim): B close uchun 'glow_phone' — yigit qo‘lida yonib turgan telefon, yuzida ko‘k yorug‘lik (11.2–13.9). Bo‘lmasa hozirgi sahna ham ishlaydi.",
+  "YANGI IMKONIYAT 2: A to‘plamida telefon quloqda va jilmayish (29.6–35.4). Bo‘lmasa smile=1 yetadi.",
+  "YANGI IMKONIYAT 3: B 'still' (yurmasdan turish), 17.3–19.5. Bo‘lmasa yurish 'shoshayotgandim'ga mos.",
+  "C: t0/t1 manfiy bo‘lsa satr kadr boshida tayyor turadi — dvigatel buni hozir ham qo‘llaydi. Hozir 0-kadrda qo‘l 'Mart: pul keldi.' satrini qisman to‘sadi, ~1.9 s da to‘liq ochiladi; imkon bo‘lsa qo‘lni 0-kadrda pastroqqa oling.",
+  "C (0–5.4): sahifa 3.3 s da varaqlanadi; 1-sahifa satrlari 'Aprel' uchun oldindan yozilgan.",
+  "E: ota 'warm' rangda, o‘g‘il oq rangda gapiradi; jilmayish faqat o‘g‘il javobidan keyin (shot ichida 3.0 s).",
+  "D: jiringlash ovozi 19.5 dan; E boshida telefon 1.1 s da ko‘tariladi."
+ ]
+}
