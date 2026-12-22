@@ -1,13 +1,14 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-22 12:05, Delta (11:37 ishi); 12:04 dan keyin jadvalni Alfa yangiladi.
+Yangilangan: 2026-12-22 19:18, Delta (18:37 ishi).
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
-- Joylangan Shorts: 1.
+- Joylangan Shorts: 2.
   - 2026-12-22 10:34: "Qishda Yer Quyoshga eng yaqin keladi", video id ozmL94ZBHQI, ochiq. Egasi so'rovi bilan Alfa joyladi.
+  - 2026-12-22 19:00: "Soat mili nega aynan o‘ngga yuradi?", video id eyiEzg0C53s, ochiq (19:15 da tekshirildi). Alfa joyladi.
 - **BUGUN (22.12) 18:37 DA HECH NARSA JOYLANMASIN: kunlik Shorts allaqachon chiqqan.** Faqat raqamlar va izohlar olinadi.
 - Brend yopiq: egasi kanal nomini Ajabo / @ajabo_tv qilib, rasmini o'zi qo'ygan. Logotip va banner yasash shart emas.
-- Windsor'ning YouTube kvotasi 22.12 ertalab tugagan edi, taxminan 13:00 da (Toshkent) tiklanadi. Raqamlar shundan keyin olinadi. 10:25 da ham tugagan holda edi: obunachilar, ko‘rishlar, izohlar o‘qilmadi (0 qator qaytsa ham "video yo‘q" degani emas).
+- Windsor'ning YouTube kvotasi 22.12 da 18:38 ga kelib tiklangan edi, xato bo'lmadi.
 
 ## 22.12 Shorts: JOYLANGAN (ozmL94ZBHQI), qayta joylanmasin
 
@@ -15,7 +16,7 @@ Yangilangan: 2026-12-22 12:05, Delta (11:37 ishi); 12:04 dan keyin jadvalni Alfa
 
 | Kun | Shorts | Kim joylaydi |
 |---|---|---|
-| 22.12, 19:00 | Soat nega o‘ngga yuradi (3D) | Alfa (YouTube o‘zi ochadi, rejalashtirilgan) |
+| 22.12, 19:00 | Soat nega o‘ngga yuradi (3D) | Alfa: CHIQDI (eyiEzg0C53s) |
 | 24.12 | Eshik effekti (3D) | Alfa |
 | 25.12, 18:37 | Chaqmoq Quyosh sirtidan issiqroq | Delta |
 | 26.12, 18:37 | Bola va qo'shnining chirog'i | Delta |
@@ -32,7 +33,9 @@ Yangilangan: 2026-12-22 12:05, Delta (11:37 ishi); 12:04 dan keyin jadvalni Alfa
 
 ## Undan keyin: 26.12 (18:37 da joylanadi) — Bola va qo‘shnining chirog‘i (28 s, birinchi hikoya formati)
 
-- Papka: `youtube/drafts/2026-12-24_chiroq/`: ssenariy.md (iboralar tahrirlangan) va meta.json tayyor. Video hali chizilmagan: 23.12–26.12 dagi 11:37 ishlaridan birida chiziladi, keyin YT-Nazoratchi tekshiradi.
+- VIDEO TAYYOR (22.12 kechqurun chizildi). Papka: `youtube/drafts/2026-12-24_chiroq/` (mp4, render.py, ssenariy.md, meta.json).
+- YT-Nazoratchi birinchi nusxani to‘xtatdi (qo‘shnining qo‘li noto‘g‘ri ko‘rinardi), tuzatilgan nusxani o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
+- Mayda, qoldirildi: 26,1 s da qo‘shni o‘tirishga juda tez buriladi.
 
 ## G‘oyalar navbati
 
@@ -56,12 +59,20 @@ Yangilangan: 2026-12-22 12:05, Delta (11:37 ishi); 12:04 dan keyin jadvalni Alfa
 - "Yanvarda ... og‘adi" o‘rniga "og‘gan bo‘ladi" aniqroq.
 
 - Trendchi yana qidirdi: o‘zbek/MDH Shorts bo‘yicha ko‘rish raqamlari ochiq manbada yo‘q. Tanlov o‘z raqamlarimizga tayanadi.
+- Odam qatnashgan sahnalarda ikkala qo‘l ham har kadrda tekshirilsin: berkitilgan qo‘lning uchi chiqib qolishi mumkin.
+- Hikoya videosining renderi ~4,5 daqiqa; `opencv-python-headless` ham kerak (pycairo kabi repodan tashqariga).
 - Quyosh diskini qoraytirmaslik: tutilishga o‘xshab qoladi.
 - Render uchun `pycairo` muhitda yo‘q: `pip install --target` bilan repodan tashqariga o‘rnatiladi. render.py da avval `audio`, keyin `video`.
 
-## YT-Analitik uchun (22.12)
+## Raqamlar (22.12, 19:15)
 
-- 11:38 da kvota hali tugagan edi: raqam ham, izoh ham olinmadi. 13:00 dan keyingi (18:37) ishda qayta o‘qiladi.
+- 78 obunachi. ozmL94ZBHQI: 13 ko‘rish (18:38 da 4 edi), 0 layk. eyiEzg0C53s: 4 ko‘rish, 1 layk; bular video hali yopiq paytda yig‘ilgan, tomoshabin deb sanalmasin. Izoh yo‘q.
+- Kanal bo‘yicha 23.11–19.12: 8 ko‘rish, 0 yangi obunachi. Xulosa chiqarishga raqam hali kam.
+
+## YT-Analitik uchun
+
+- Har video bo‘yicha davr hisoboti (engaged_views, average_view_percentage va h.k.) kechikadi: 22.12 da qatorlar 19.12 da tugagan. 24–25.12 da qayta o‘qilsin.
+- Jami raqamlar uchun: videourl, video_title, published_at, privacy_status, video_view_count, video_like_count, video_comment_count. Bunga `video` maydoni qo‘shilsa 0 qator qaytadi.
 - Tekshirilgan maydonlar. Kanal: channel_title, subscriber_count, view_count, video_count. Video (davr): video, video_title, views, engaged_views, average_view_percentage, likes, shares, subscribers_gained. Video (jami): video_view_count, video_like_count, video_comment_count, published_at. Izoh: comment_id, comment_text, comment_author, comment_published_at, comment_video_id, comment_reply_count.
 
 ## YPP
@@ -75,8 +86,8 @@ Yangilangan: 2026-12-22 12:05, Delta (11:37 ishi); 12:04 dan keyin jadvalni Alfa
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
 | Trendchi | 3 | 0 | 3 yangi g‘oya, manbalari bilan |
-| YT-Analitik | 3 | 0 | kvota tiklanishini kutmoqda |
+| YT-Analitik | 4 | 0 | 22.12 raqamlari olindi |
 | Ssenariynavis-YT | 3 | 0 | 24.12 hikoyasi yozildi |
-| Montajchi-YT | 3 | 0 | 23.12 videosi chizildi va tuzatildi |
+| Montajchi-YT | 4 | 1 | 26.12 hikoyasi chizildi, qo‘l xatosi tuzatildi |
 | Sarlavhachi | 2 | 0 | 24.12 sarlavhasi va ibora tahriri |
-| YT-Nazoratchi | 3 | 0 | 23.12 birinchi nusxasi o‘tdi |
+| YT-Nazoratchi | 4 | 0 | 26.12 videosini to‘xtatdi, tuzatilgach o‘tkazdi |
