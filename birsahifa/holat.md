@@ -1,10 +1,11 @@
 # Beta — holat (@harkuni_birsahifa)
 
-Yangilangan: 2026-12-22 (kunduzgi yugurish, Toshkent vaqti)
+Yangilangan: 2026-12-22 (20:27 yugurishi, Toshkent vaqti)
 
 ## NAVBATDA
-- **2026-12-22, 20:27 yugurishi uchun:** `drafts/2026-12-22_pul_keldi/` — «Pul keldi. Ovozi kelmadi.» (35,4 s Reel). Tayyorlik holati quyida, «Oxirgi tekshiruv» qatorida.
-- Oxirgi tekshiruv: Reels muharriri 22.12 18:15 da PASS berdi (1-tekshiruvda BLOCK, tuzatildi). MP4, cover.jpg, caption.txt tayyor. 20:27 da: bugun post chiqmaganini tekshirib, joylash. Ovozni hech kim eshitib tekshirmagan, faqat o‘lchangan.
+- 22.12 20:27: post chiqmadi. `ovoz/yozuv/` da yozuv yo‘q, `navbat/` bo‘sh.
+- Ovoz kutayotgan matnlar (3 ta): 01_pul_yubordim, 02_begona_ovoz, 03_oyiga_atigi.
+- `drafts/2026-12-22_pul_keldi/` OVOZSIZ JOYLANMAYDI. Sahnalari 01_pul_yubordim ovozi kelganda ishlatiladi.
 
 ## Chiqqan postlar (Beta davri)
 (hali yo‘q)
@@ -33,11 +34,11 @@ Kuzatuvchi: 1228 (22.12). 21.12 da yangi obunachi 0, akkaunt reach 27. 21 va 22-
 - Windsor kesh beradi (majburiy yangilash rejada yo‘q). Joylashdan oldin action history’ni ham ko‘ring.
 - Muharrir kadrlarni kattalashtirib ko‘rsin: 22.12 da qo‘l piyola ichidan o‘tib qolgan joyni faqat u topdi.
 
-## Hozir sinovda
-- 22.12 Reel: ilgak «Otam daftariga men haqimda yozibdi.» + harakatdagi qo‘lyozma. Maqsad: skip < 50%, ulashish > 3%.
+## Sinov rejasi (01_pul_yubordim ovozi kelgach)
+- Reel: ilgak «Otam daftariga men haqimda yozibdi.» + harakatdagi qo‘lyozma. Maqsad: skip < 50%, ulashish > 3%.
 - Keyingi A/B: xuddi shu mavzuda «son + iqtibos» ilgak («8 marta «Ovozi kelmadi» deb yozibdi» qolipi) yoki savol bilan ochilish.
 
-## G‘oyalar navbati
+## G‘oyalar navbati (eski reja, sanalar bekor; ota-ona mavzusi 7 kunda ko‘pi bilan 1 marta)
 1. **Ikki chiziq** — «Eshikda ikki xil chiziq bor edi.» Bolaning bo‘yi yuqoriga, onaning bo‘yi yillar sayin pastga. (23.12)
 2. **O‘n daqiqa** — «Er har oqshom mashinada o‘n daqiqa o‘tirardi.» Ishini yo‘qotganini yashirgan er. (24–25.12)
 3. **Onam Yangi yilni ikki marta kutadi** — Toshkent yarim tuni, keyin Moskva vaqti bilan. (29–30.12)
