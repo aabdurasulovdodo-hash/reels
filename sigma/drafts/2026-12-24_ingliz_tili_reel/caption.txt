@@ -1,0 +1,18 @@
+AI ingliz tili o‘qituvchingiz bo‘lsa-chi? Bitta prompt yetarli 👇
+
+gemini.google.com saytiga kiring (Google akkaunt bilan bepul), shu promptni nusxalab yuboring:
+
+Sen mening ingliz tili o‘qituvchimsan. Avval darajamni (A1, A2, B1 yoki B2) va vaziyatni so‘ra: ish suhbati, sayohat yoki boshqa. Keyin shu vaziyatda men bilan inglizcha rolli suhbat o‘tkaz: har safar faqat bitta savol ber va javobimni kut. Har javobimdagi xatoni tuzat va o‘zbekcha qisqa tushuntir. “Tamom” deb yozsam, xatolarim ro‘yxatini va 5 ta foydali so‘zni tarjimasi bilan ber.
+
+Gemini darajangiz va vaziyatni so‘raydi, keyin inglizcha yozishma boshlanadi. Mashqni tugatmoqchi bo‘lsangiz, “Tamom” deb yozing.
+
+3 ta maslahat:
+1. Javobni o‘zingiz yozing — tarjimondan ko‘chirmang.
+2. Vaziyatni aniq ayting — masalan: “Mehmonxonada xona band qilyapman”.
+3. AI ham xato qiladi — shubhali so‘z va qoidalarni lug‘at yoki darslikdan tekshiring.
+
+📌 Saqlab qo‘ying — mashq qilganda kerak bo‘ladi
+📤 Ingliz tilini o‘rganayotgan do‘stingizga yuboring
+💬 Keyingi AI darsi qaysi mavzuda bo‘lsin? Izohda yozing
+
+#suniyintellekt #ingliztili #inglizcha #gemini #aiuz

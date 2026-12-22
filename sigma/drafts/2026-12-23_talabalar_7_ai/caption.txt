@@ -6,7 +6,7 @@ Imtihon yaqin, vaqt kam? Mana talabalar uchun 7 ta bepul AI vosita 👇
 4. Perplexity — referat uchun havolali manbalar
 5. Claude — inshoingizga fikr va maslahat beradi
 6. Gamma — bir necha daqiqada taqdimot
-7. Google Lens — masalani suratga olib, yechim qadamlarini ko‘rsatadi
+7. Google Lens — masalani suratga oling, yechim qadamlarini ko‘rsatadi
 
 Har bir vosita slaydida tayyor prompt bor — ko‘chirib yozing va darhol sinab ko‘ring.
 

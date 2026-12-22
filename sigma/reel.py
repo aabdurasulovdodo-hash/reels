@@ -8,6 +8,14 @@ Reads <draft_dir>/script.json (+ cover.json) and writes
   <draft_dir>/reel.mp4   1080x1920, 30 fps, H.264 crf20 yuv420p, AAC 128k 44.1 kHz, faststart
   <draft_dir>/cover.jpg  1080x1920, q92 (title kept inside the central 4:5 grid crop)
 
+Optional per-scene keys in script.json (defaults = current look):
+  chat_prompt: "prompt_note" (mint line under the input, "" hides it), "greeting"
+  chat_answer: "answer_chip" (default "NAMUNA", "" hides it),
+               "answer_style": "document" (default: bold 1st line + divider after the 2nd)
+                               or "chat" (all lines equal, no divider)
+Optional cover.json keys: "icon": "doc" (default, CV sheet) | "chat" (speech bubbles),
+  "sub_highlight": [words coloured mint in the subtitle] (default ["bepul", "prompt"]).
+
 Scene types: hook, chat_prompt (prompt_text), chat_answer (answer_lines), tip, cta.
 Brand look (colours, Inter fonts, glow background, 2x supersampling) is reused from render.py.
 All text stays inside the Instagram safe zone x 90..990, y 250..1500.
@@ -351,6 +359,12 @@ class HookScene(Scene):
 
     def draw(self, fr, t, alpha, enter, role):
         lt = t - self.ts
+        if self.idx == 0:     # opening frame: title at full opacity from t=0, small settle only
+            sc = 0.96 + 0.04 * e_out(lt / 0.4) if role == "cur" else 1
+            paste(fr, self.title, alpha, scale=sc)
+            paste(fr, self.under, alpha, crop_w=0.35 + 0.65 * e_out(lt / 0.4))
+            paste(fr, self.sub, alpha * e_out((lt - 0.05) / 0.3))   # fully visible by 0.35 s
+            return
         a_in = e_out(lt / 0.35) if role == "cur" else 1
         sc = 0.86 + 0.14 * e_back(lt / 0.5) if role == "cur" else 1
         paste(fr, self.title, alpha * a_in, scale=sc)
@@ -371,14 +385,14 @@ class ChatPromptScene(Scene):
             ctx[key] = card_frame("avatar")
         self.frame = ctx[key]
         g = Canvas(CW, 60)
-        g.text((CW / 2, 30), "Salom! Nimadan boshlaymiz?", font("semibold", 38), MUTED,
+        g.text((CW / 2, 30), d.get("greeting", "Salom! Nimadan boshlaymiz?"), font("semibold", 38), MUTED,
                anchor="mm")
         self.greet = g.sprite(SAFE_L, CARD_TOP + CARD_HEAD + 70)
         # input bubble geometry + font fitted to the full prompt
         self.bx0, self.bx1 = SAFE_L + 26, SAFE_R - 26
         self.bub_bot = CARD_BOT - 26 - 46      # leaves a row for the mint note
         nc = Canvas(CW, 40)
-        nc.text((CW / 2, 20), PROMPT_NOTE, font("semibold", 27), MINT, anchor="mm")
+        nc.text((CW / 2, 20), d.get("prompt_note", PROMPT_NOTE), font("semibold", 27), MINT, anchor="mm")
         self.note = nc.sprite(SAFE_L, CARD_BOT - 26 - 40)
         self.text_w = (self.bx1 - self.bx0) - self.PAD_X - (self.BTN + 30)
         max_h = (CARD_BOT - 72) - (CARD_TOP + CARD_HEAD + 150) - 2 * self.PAD_Y
@@ -583,19 +597,23 @@ class ChatAnswerScene(Scene):
         if key not in ctx:
             ctx[key] = card_frame("avatar")
         self.frame = ctx[key]
-        chip = Canvas(170, 44)
         fch = font("bold", 22)
-        lab = "NAMUNA"
+        lab = strip_emoji(d.get("answer_chip", "NAMUNA"))
         tw = sum(text_w(fch, ch) + 2 for ch in lab) - 2
-        chip.rrect((170 - tw - 36, 0, 170, 44), 22, MINT, alpha=0.16, outline=MINT, oalpha=0.7)
-        chip.spaced(170 - tw - 18, 22 - 13, lab, fch, MINT, track=2)
-        self.chip = chip.sprite(SAFE_R - 34 - 44 - 20 - 170, CARD_TOP + CARD_HEAD / 2 - 22)
+        self.chip = None
+        if lab:
+            cw = max(170, math.ceil(tw + 36))
+            chip = Canvas(cw, 44)
+            chip.rrect((cw - tw - 36, 0, cw, 44), 22, MINT, alpha=0.16, outline=MINT, oalpha=0.7)
+            chip.spaced(cw - tw - 18, 22 - 13, lab, fch, MINT, track=2)
+            self.chip = chip.sprite(SAFE_R - 34 - 44 - 20 - cw, CARD_TOP + CARD_HEAD / 2 - 22)
+        self.document = d.get("answer_style", "document") != "chat"
         self.lines = [re.sub(r"(\d) (\d)", "\\1\u00a0\\2", strip_emoji(s))
                       for s in d.get("answer_lines", [])]
         self.build_lines()
 
     def styled(self, i, s):
-        if i == 0:
+        if i == 0 and self.document:
             return [(w, WHITE) for w in s.split()], "bold"
         if s.startswith("•"):
             toks = [(w, WHITE) for w in s.split()]
@@ -619,13 +637,13 @@ class ChatAnswerScene(Scene):
             blocks = []
             for i, s in enumerate(self.lines):
                 toks, wt = self.styled(i, s)
-                size = (42 if i == 0 else 33) * scale
+                size = (42 if i == 0 and self.document else 33) * scale
                 indent = 26 if s.startswith("•") else 0
                 tb = TextBlock(toks, wt, size, maxw - indent, lh=1.28, min_size=size)
                 tb.lines = wrap_tokens(toks, tb.font, maxw - indent)   # natural wrap
                 asc, desc = tb.font.getmetrics()
                 tb.height = tb.line_h * (len(tb.lines) - 1) + (asc + desc) / SS_
-                gap = (34 if i == 1 else 20) * scale
+                gap = (34 if i == 1 and self.document else 20) * scale
                 blocks.append((tb, indent, gap))
             total = sum(b[0].height for b in blocks) + sum(b[2] for b in blocks[:-1])
             if total <= avail:
@@ -637,7 +655,7 @@ class ChatAnswerScene(Scene):
             c.block(tb, 0, 0)
             self.sprites.append(c.sprite(x0 + indent, y))
             y += tb.height
-            if i == 1 and len(blocks) > 2:
+            if i == 1 and self.document and len(blocks) > 2:
                 dv = Canvas(maxw, 3)
                 dv.gradient_bar(0, 0, maxw, 3, MINT, CARD_LINE)
                 self.divider = dv.sprite(x0, y + gap / 2 - 1)
@@ -697,7 +715,7 @@ class TipScene(Scene):
         kb = e_back(lt / 0.45) if cur else 1
         paste(fr, self.badge, alpha * (e_out(lt / 0.25) if cur else 1), scale=0.6 + 0.4 * kb)
         paste(fr, self.kick, alpha * (e_out((lt - 0.1) / 0.3) if cur else 1))
-        kt = e_out((lt - 0.08) / 0.45) if cur else 1
+        kt = e_out((lt - 0.08) / 0.45) if cur and self.idx else 1
         paste(fr, self.title, alpha * kt, dx=(1 - kt) * 160)
         paste(fr, self.sub, alpha * (e_out((lt - 0.2) / 0.35) if cur else 1),
               dy=(1 - (e_out((lt - 0.2) / 0.35) if cur else 1)) * 20)
@@ -745,7 +763,7 @@ class CtaScene(Scene):
     def draw(self, fr, t, alpha, enter, role):
         lt = t - self.ts
         cur = role == "cur"
-        k = e_out(lt / 0.4) if cur else 1
+        k = e_out(lt / 0.4) if cur and self.idx else 1
         paste(fr, self.title, alpha * k, dy=(1 - k) * 30)
         for i, tl in enumerate(self.tiles):
             kk = e_back((lt - 0.35 - i * 0.18) / 0.45) if cur else 1
@@ -945,6 +963,38 @@ def make_music(path, dur, target=-18.0):
 
 
 # ---------------------------------------------------------------- cover
+def doc_icon(c, y, icon_h):
+    # CV document icon (shapes only) with mint check badge
+    dx, dw, dh = W / 2 - 75, 150, icon_h - 10
+    c.rrect((dx - 30, y + 10, dx + dw + 30, y + dh + 30), 40, VIOLET, alpha=0.30, blur=30)
+    c.rrect((dx, y, dx + dw, y + dh), 22, (30, 40, 86), outline=(90, 104, 170), width=2.5)
+    c.ellipse((dx + 24, y + 26, dx + 64, y + 66), VIOLET_LIGHT)
+    c.rrect((dx + 76, y + 32, dx + dw - 22, y + 42), 5, WHITE, alpha=0.9)
+    c.rrect((dx + 76, y + 52, dx + dw - 46, y + 60), 4, MUTED)
+    for i in range(4):
+        ly = y + 90 + i * 24
+        c.rrect((dx + 24, ly, dx + dw - 24 - (i % 2) * 30, ly + 8), 4,
+                MINT if i == 0 else MUTED, alpha=0.95 if i == 0 else 0.6)
+    bx, by = dx + dw - 10, y + dh - 18
+    c.ellipse((bx - 36, by - 36, bx + 36, by + 36), MINT)
+    c.shape(lambda d: d.line([(p(bx - 16), p(by + 1)), (p(bx - 4), p(by + 13)), (p(bx + 18), p(by - 12))],
+                             fill=255, width=p(8), joint="curve"), NAVY_TOP)
+
+
+def chat_icon(c, y, icon_h):
+    """Two speech bubbles (question in violet, answer in mint)."""
+    x, b = W / 2 - 130, y + icon_h
+    c.rrect((x - 10, y + 20, x + 270, b), 50, VIOLET, alpha=0.30, blur=30)
+    c.poly([(x + 26, y + 90), (x + 70, y + 90), (x + 22, y + 134)], VIOLET)
+    c.rrect((x, y, x + 180, y + 104), 30, VIOLET)
+    for i in range(3):
+        c.ellipse((x + 45 + i * 36, y + 43, x + 63 + i * 36, y + 61), WHITE)
+    c.rrect((x + 80, b - 118, x + 260, b - 18), 30, MINT, outline=NAVY_TOP, width=5)
+    c.poly([(x + 190, b - 34), (x + 234, b - 34), (x + 238, b + 6)], MINT)
+    c.rrect((x + 110, b - 90, x + 230, b - 78), 6, NAVY_TOP)
+    c.rrect((x + 110, b - 62, x + 192, b - 50), 6, NAVY_TOP)
+
+
 def render_cover(cover, dars, path):
     old = rd.H
     rd.H = H
@@ -964,27 +1014,13 @@ def render_cover(cover, dars, path):
     for scale in [s / 100 for s in range(100, 50, -3)]:
         tb = TextBlock(tokenize(title, WHITE, hl), "extrabold", 128 * scale, CW, lh=1.04,
                        max_lines=4, min_size=72 * scale)
-        sb = TextBlock(tokenize(sub, MUTED, ["bepul", "prompt"]), "semibold", 46 * scale, CW,
+        sb = TextBlock(tokenize(sub, MUTED, cover.get("sub_highlight", ["bepul", "prompt"])), "semibold", 46 * scale, CW,
                        lh=1.3, max_lines=3, min_size=34)
         total = icon_h + 56 + tb.height + 50 + 12 + 46 + sb.height
         if total <= bot - top and tb.width() <= CW:
             break
     y = top + (bot - top - total) / 2
-    # CV document icon (shapes only) with mint check badge
-    dx, dw, dh = W / 2 - 75, 150, icon_h - 10
-    c.rrect((dx - 30, y + 10, dx + dw + 30, y + dh + 30), 40, VIOLET, alpha=0.30, blur=30)
-    c.rrect((dx, y, dx + dw, y + dh), 22, (30, 40, 86), outline=(90, 104, 170), width=2.5)
-    c.ellipse((dx + 24, y + 26, dx + 64, y + 66), VIOLET_LIGHT)
-    c.rrect((dx + 76, y + 32, dx + dw - 22, y + 42), 5, WHITE, alpha=0.9)
-    c.rrect((dx + 76, y + 52, dx + dw - 46, y + 60), 4, MUTED)
-    for i in range(4):
-        ly = y + 90 + i * 24
-        c.rrect((dx + 24, ly, dx + dw - 24 - (i % 2) * 30, ly + 8), 4,
-                MINT if i == 0 else MUTED, alpha=0.95 if i == 0 else 0.6)
-    bx, by = dx + dw - 10, y + dh - 18
-    c.ellipse((bx - 36, by - 36, bx + 36, by + 36), MINT)
-    c.shape(lambda d: d.line([(p(bx - 16), p(by + 1)), (p(bx - 4), p(by + 13)), (p(bx + 18), p(by - 12))],
-                             fill=255, width=p(8), joint="curve"), NAVY_TOP)
+    (chat_icon if cover.get("icon", "doc") == "chat" else doc_icon)(c, y, icon_h)
     y += icon_h + 56
     c.block(tb, SAFE_L, y, align="center")
     y += tb.height + 50
@@ -1015,6 +1051,7 @@ def render_video(draft, dars, out_name="reel.mp4"):
     out = os.path.join(draft, out_name)
     with tempfile.TemporaryDirectory(dir=draft) as tmp:
         wav = os.path.join(tmp, "music.wav")
+        tmp_out = os.path.join(tmp, "out.mp4")       # swapped in only when finished
         lufs = make_music(wav, T)
         print(f"music: {lufs} LUFS", flush=True)
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
@@ -1025,7 +1062,7 @@ def render_video(draft, dars, out_name="reel.mp4"):
                "-vf", "scale=out_color_matrix=bt709:out_range=tv",
                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
-               "-t", f"{T:.3f}", "-movflags", "+faststart", out]
+               "-t", f"{T:.3f}", "-movflags", "+faststart", tmp_out]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         for fi in range(nframes):
             proc.stdin.write(reel.frame(fi / FPS).tobytes())
@@ -1034,6 +1071,7 @@ def render_video(draft, dars, out_name="reel.mp4"):
         proc.stdin.close()
         if proc.wait() != 0:
             raise SystemExit("ffmpeg failed")
+        os.replace(tmp_out, out)
     return out
 
 

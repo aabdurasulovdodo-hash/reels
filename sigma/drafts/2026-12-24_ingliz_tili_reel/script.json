@@ -1,0 +1,72 @@
+[
+  {
+    "t_start": 0,
+    "t_end": 3,
+    "type": "hook",
+    "headline": "AI ingliz tili o‘qituvchingiz bo‘lsa-chi?",
+    "highlight": [
+      "o‘qituvchingiz"
+    ],
+    "subtitle": "Xatolaringizni o‘zbekcha tushuntiradi. Bepul: Gemini va 1 ta tayyor prompt"
+  },
+  {
+    "t_start": 3,
+    "t_end": 6,
+    "type": "chat_prompt",
+    "headline": "1. Gemini’ni oching",
+    "subtitle": "gemini.google.com — Google akkaunt bilan kirasiz, bepul",
+    "prompt_text": "Sen mening ingliz tili o‘qituvchimsan. Avval darajamni (A1, A2, B1 yoki B2) va vaziyatni so‘ra: ish suhbati, sayohat yoki boshqa. Keyin shu vaziyatda men bilan inglizcha rolli suhbat o‘tkaz: har safar faqat bitta savol ber va javobimni kut. Har javobimdagi xatoni tuzat va o‘zbekcha qisqa tushuntir. “Tamom” deb yozsam, xatolarim ro‘yxatini va 5 ta foydali so‘zni tarjimasi bilan ber."
+  },
+  {
+    "t_start": 6,
+    "t_end": 12,
+    "type": "chat_prompt",
+    "headline": "2. Shu promptni yuboring",
+    "subtitle": "Gemini darajangiz va vaziyatni so‘raydi — javob yozasiz",
+    "prompt_text": "Sen mening ingliz tili o‘qituvchimsan. Avval darajamni (A1, A2, B1 yoki B2) va vaziyatni so‘ra: ish suhbati, sayohat yoki boshqa. Keyin shu vaziyatda men bilan inglizcha rolli suhbat o‘tkaz: har safar faqat bitta savol ber va javobimni kut. Har javobimdagi xatoni tuzat va o‘zbekcha qisqa tushuntir. “Tamom” deb yozsam, xatolarim ro‘yxatini va 5 ta foydali so‘zni tarjimasi bilan ber."
+  },
+  {
+    "t_start": 12,
+    "t_end": 20,
+    "type": "chat_answer",
+    "answer_style": "chat",
+    "headline": "Xatoni shunday tuzatadi",
+    "subtitle": "Bu — namuna. Sizdagi savol va javoblar boshqacha bo‘ladi",
+    "answer_lines": [
+      "Ish suhbati mashqi · A2 daraja",
+      "Savol: Where do you work?",
+      "Siz: I am work in a shop.",
+      "To‘g‘risi: I work in a shop.",
+      "Izoh: “work” — fe’l. Oddiy hozirgi zamonda uning oldiga “am” qo‘yilmaydi.",
+      "Keyingi savol: What do you like about your job?"
+    ]
+  },
+  {
+    "t_start": 20,
+    "t_end": 23,
+    "type": "tip",
+    "headline": "1. Javobni o‘zingiz yozing",
+    "subtitle": "Tarjimondan ko‘chirmang: xato qilsangiz, o‘sha joyni o‘rganasiz"
+  },
+  {
+    "t_start": 23,
+    "t_end": 26,
+    "type": "tip",
+    "headline": "2. Vaziyatni aniq ayting",
+    "subtitle": "Masalan: “Mehmonxonada xona band qilyapman”"
+  },
+  {
+    "t_start": 26,
+    "t_end": 29,
+    "type": "tip",
+    "headline": "3. AI ham xato qiladi",
+    "subtitle": "Shubhali so‘z va qoidalarni lug‘at yoki darslikdan tekshiring"
+  },
+  {
+    "t_start": 29,
+    "t_end": 32,
+    "type": "cta",
+    "headline": "Saqlang va do‘stingizga yuboring",
+    "subtitle": "Ingliz tilini kim o‘rganyapti? Keyingi mavzuni izohda yozing"
+  }
+]

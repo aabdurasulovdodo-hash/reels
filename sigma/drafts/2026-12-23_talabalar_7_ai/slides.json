@@ -32,7 +32,7 @@
     "use": "Ma’ruza PDF’laridan xulosa, kartochka va test savollari",
     "free": "100 tagacha daftar, har birida 50 tagacha manba",
     "prompt": "Shu ma’ruzalar asosida imtihon uchun 15 ta test savoli va javoblarini tuzib ber.",
-    "note": "Sobiq NotebookLM. Audio sharh hozircha o‘zbekcha yo‘q, chat o‘zbekcha ishlaydi"
+    "note": "Sobiq NotebookLM. Audio sharh hozircha o‘zbekcha yo‘q, chatda o‘zbekcha so‘rab ko‘ring"
   },
   {
     "type": "tool",
@@ -71,8 +71,8 @@
     "url": "Google ilovasi ichida",
     "use": "Masalani suratga oling va yechim qadamlarini ko‘ring",
     "free": "Google ilovasida bepul",
-    "prompt": "Yechimni ChatGPT yoki Gemini’ga bering va yozing: “Har bir qadamni o‘zbekcha tushuntir”",
-    "note": "Tushuntirishlar ko‘proq ingliz yoki rus tilida"
+    "prompt": "Mana masala va uning yechimi: [matn yoki rasm]. Har bir qadamni o‘zbekcha, sodda tilda tushuntirib ber.",
+    "note": "Lens ko‘proq inglizcha yoki ruscha tushuntiradi. Promptni ChatGPT yoki Gemini’ga yozing"
   },
   {
     "type": "cta",

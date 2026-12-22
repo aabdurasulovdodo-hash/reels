@@ -5,7 +5,7 @@
     "type": "hook",
     "headline": "Rezyumeni noldan yozmang",
     "highlight": ["noldan"],
-    "subtitle": "Bepul: Gemini va 1 ta tayyor prompt. Prompt post matnida"
+    "subtitle": "Bepul: Gemini va tayyor prompt (post matnida)"
   },
   {
     "t_start": 3,
