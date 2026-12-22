@@ -15,6 +15,10 @@ concurrency:
   group: konkurs-bot
   cancel-in-progress: false
 
+# Qatnashchilar ro'yxati (Telegram id, ism, havola) ochiq omborda faqat shifrlangan
+# holda turadi: telegram/konkurs/state.enc. Kalit - TELEGRAM_BOT_TOKEN secret'i.
+# DIQQAT: bot tokeni almashtirilsa, state.enc eski token bilan ochiladi.
+# state.json va natija_draft.md hech qachon commit qilinmaydi.
 jobs:
   poll:
     runs-on: ubuntu-latest
@@ -24,6 +28,21 @@ jobs:
         id: chk
         run: |
           if [ -f telegram/konkurs/yoqilgan.txt ]; then echo "on=1" >> "$GITHUB_OUTPUT"; else echo "Konkurs hali yoqilmagan (telegram/konkurs/yoqilgan.txt yo'q)."; fi
+      - name: Holatni ochish
+        if: steps.chk.outputs.on == '1'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set +x
+          cd telegram/konkurs
+          [ -n "$TELEGRAM_BOT_TOKEN" ] || { echo "XATO: TELEGRAM_BOT_TOKEN yo'q"; exit 1; }
+          if [ -f state.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in state.enc -out state.json -pass env:TELEGRAM_BOT_TOKEN
+          elif [ ! -f state.json ]; then
+            echo "XATO: holat fayli topilmadi, bot ishga tushirilmaydi"; exit 1
+          fi
+          python3 -c "import json; json.load(open('state.json'))['participants']"
+          cp state.json "$RUNNER_TEMP/oldin.json"
       - name: Yangilanishlarni olish
         if: steps.chk.outputs.on == '1'
         env:
@@ -31,14 +50,24 @@ jobs:
         run: |
           set +x
           python3 telegram/konkurs/bot.py
-      - name: Holatni saqlash
+      - name: Holatni shifrlab saqlash
         if: steps.chk.outputs.on == '1'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
+          set +x
+          cd telegram/konkurs
+          mv state.json "$RUNNER_TEMP/yangi.json"
+          rm -f natija_draft.md
+          if [ -f state.enc ] && cmp -s "$RUNNER_TEMP/oldin.json" "$RUNNER_TEMP/yangi.json"; then echo "O'zgarish yo'q"; exit 0; fi
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in "$RUNNER_TEMP/yangi.json" -out state.enc -pass env:TELEGRAM_BOT_TOKEN
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in state.enc -out "$RUNNER_TEMP/tekshir.json" -pass env:TELEGRAM_BOT_TOKEN
+          cmp "$RUNNER_TEMP/yangi.json" "$RUNNER_TEMP/tekshir.json"
           git config user.name "harkuni-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in telegram/konkurs/state.json telegram/konkurs/natija_draft.md; do [ -f "$f" ] && git add "$f"; done
-          if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
-          git commit -m "konkurs: holat [skip ci]"
+          git rm -q --cached --ignore-unmatch state.json natija_draft.md
+          git add state.enc
+          git commit -q -m "konkurs: holat (shifrlangan) [skip ci]"
           for i in 1 2 3; do
             git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
             sleep 5
