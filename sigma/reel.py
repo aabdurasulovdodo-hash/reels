@@ -2,7 +2,7 @@
 """Sigma Reel renderer for @har_kuni_ai_uz (faceless, "screen-recording" style).
 
 Usage:
-  python3 sigma/reel.py <draft_dir> [--dars 3] [--cover-only] [--stills 1,4,9 --out DIR]
+  python3 sigma/reel.py <draft_dir> --dars N [--cover-only] [--stills 1,4,9 --out DIR]
 
 Reads <draft_dir>/script.json (+ cover.json) and writes
   <draft_dir>/reel.mp4   1080x1920, 30 fps, H.264 crf20 yuv420p, AAC 128k 44.1 kHz, faststart
@@ -227,7 +227,7 @@ def bracket_colors(text, base=WHITE, hl=MINT):
 def bracket_tokens(text, base=WHITE, hl=MINT):
     """Word tokens; a word is mint if it is (part of) a [placeholder]."""
     out, depth = [], 0
-    for w in text.split():
+    for w in re.split(r"[ \t\n]+", text.strip()):   # keep U+00A0 unbroken
         inside = depth > 0 or "[" in w
         depth += w.count("[") - w.count("]")
         out.append((w, hl if inside else base))
@@ -335,6 +335,7 @@ class HookScene(Scene):
         text = strip_emoji(d["headline"])
         hl = [w for w in re.findall(r"\w+", text) if w.isdigit()]
         hl += [w for w in ("bepul", "daqiqada") if w in text.lower()]
+        hl += d.get("highlight", [])
         top = SAFE_T + 90
         bot = (self.sub.y if self.sub else SAFE_B) - 60
         tb = fit_block(tokenize(text, WHITE, hl), "extrabold", 112, CW, (bot - top) - 90,
@@ -384,7 +385,7 @@ class ChatPromptScene(Scene):
         size = 34
         while True:
             f = font("medium", size)
-            lines = wrap_tokens([(w, WHITE) for w in self.prompt.split()], f, self.text_w)
+            lines = wrap_tokens([(w, WHITE) for w in re.split(r"[ \t\n]+", self.prompt.strip())], f, self.text_w)
             asc, desc = f.getmetrics()
             lh = size * 1.34
             hh = lh * (len(lines) - 1) + (asc + desc) / SS_
@@ -956,6 +957,7 @@ def render_cover(cover, dars, path):
     sub = strip_emoji(cover.get("subtitle", ""))
     hl = [w for w in re.findall(r"\w+", title) if w.isdigit()]
     hl += [w for w in ("bepul", "daqiqada") if w in title.lower()]
+    hl += cover.get("highlight", [])
     # 4:5 grid crop = y 285..1635; Reel safe zone = y 250..1500 -> keep block in 380..1400
     top, bot = 400, 1390
     icon_h = 210
@@ -1019,6 +1021,8 @@ def render_video(draft, dars, out_name="reel.mp4"):
                "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                "-i", wav, "-map", "0:v", "-map", "1:a",
                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+               # convert RGB with the same matrix the stream is tagged with (default is bt601)
+               "-vf", "scale=out_color_matrix=bt709:out_range=tv",
                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2",
                "-t", f"{T:.3f}", "-movflags", "+faststart", out]
@@ -1036,7 +1040,7 @@ def render_video(draft, dars, out_name="reel.mp4"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("draft_dir")
-    ap.add_argument("--dars", type=int, default=3)
+    ap.add_argument("--dars", type=int, required=True, help="lesson number shown in the pill")
     ap.add_argument("--cover-only", action="store_true")
     ap.add_argument("--stills", help="comma-separated times; write PNG previews only")
     ap.add_argument("--out", help="directory for --stills previews")

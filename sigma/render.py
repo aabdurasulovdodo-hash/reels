@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Sigma carousel renderer for @har_kuni_ai_uz.
 
-Usage:  python3 sigma/render.py <draft_dir> [--dars 2]
+Usage:  python3 sigma/render.py <draft_dir> --dars N
 Reads <draft_dir>/slides.json, writes <draft_dir>/slide_01.jpg ... (1080x1350, RGB, q92).
 
 Slide types: cover {title, subtitle, highlight?}, tool {num,title,url,use,free,prompt,note?},
-cta {title, subtitle, note?, highlight?}. Anything else is rendered as a generic text slide.
+cta {title, subtitle, note?, highlight?}, prompts {title, items: [{num,title,prompt} x2]}
+([bracketed] placeholders are coloured mint; text that cannot fit raises ValueError).
+Anything else is rendered as a generic text slide.
 """
 import argparse
 import json
@@ -100,9 +102,13 @@ def wrap_tokens(tokens, f, maxw):
 def tokenize(text, color, highlight=None, hcolor=MINT):
     highlight = [h.lower() for h in (highlight or [])]
     out = []
-    for w in text.split():
-        core = re.sub(r"[^\w’‘ʻ'-]", "", w).lower()
-        hit = core in highlight or (highlight == [] and False)
+    # split on ordinary whitespace only: a no-break space (U+00A0) keeps words on one line
+    for w in re.split(r"[^\S\u00a0]+", text.strip()):
+        if not w:
+            continue
+        # "10\u00a0ta" is highlighted as a unit when any of its words is highlighted
+        hit = any(re.sub(r"[^\w’‘ʻ'-]", "", part).lower() in highlight
+                  for part in w.split("\u00a0"))
         out.append((w, hcolor if hit else color))
     # keep a bare number glued to the next word ("15 ta") when same colour
     merged = []
@@ -500,6 +506,93 @@ def render_cta(img, d, s):
     stack(blocks, max_extra=24)
 
 
+class PromptBlock(TextBlock):
+    """TextBlock that paints [bracketed] placeholders (also multi-word ones) in hcolor."""
+
+    def __init__(self, text, weight, size, maxw, color=WHITE, hcolor=MINT, **kw):
+        self.hcolor = hcolor
+        super().__init__(tokenize(text, color), weight, size, maxw, **kw)
+
+    def draw(self, d, x, y, align="left"):
+        sp = text_w(self.font, " ")
+        inside = False
+        for i, ln in enumerate(self.lines):
+            cx, cy = x, y + i * self.line_h
+            for w, col in ln:
+                wx = cx
+                for seg in re.findall(r"\[[^\]]*\]?|[^\[\]]+\]?|\]", w):
+                    if seg.startswith("["):
+                        inside = True
+                    d.text((p(wx), p(cy)), seg, font=self.font,
+                           fill=self.hcolor if inside else col, anchor="la")
+                    wx += text_w(self.font, seg)
+                    if seg.endswith("]"):
+                        inside = False
+                cx += text_w(self.font, w) + sp
+
+
+def render_prompts(img, d, s):
+    """Slide title + stacked prompt cards (designed for two items, ~190 chars each)."""
+    from PIL import ImageChops
+    items = s.get("items") or []
+    if not items:
+        raise ValueError("prompts slide: 'items' is empty")
+    title = strip_emoji(s.get("title", ""))
+    border, gap, badge_gap = 8, 30, 22
+    ok = False
+    for scale in [i / 100 for i in range(100, 74, -2)]:
+        pad = 36 * max(scale, 0.8)
+        badge = 72 * max(scale, 0.85)
+        inner_w = CW - border - 2 * pad
+        tb = simple(title, "extrabold", 68 * scale, CW, lh=1.1, max_lines=2,
+                    min_size=48) if title else None
+        cards = []
+        for it in items:
+            hb = simple(strip_emoji(it["title"]), "bold", 42 * scale,
+                        inner_w - badge - badge_gap, lh=1.15, max_lines=2, min_size=34)
+            pb = PromptBlock(strip_emoji(it["prompt"]), "medium", max(30, 38 * scale),
+                             inner_w, lh=1.36, min_size=30)
+            head_h = max(badge, hb.height)
+            cards.append((it, hb, pb, head_h, pad + head_h + 22 + pb.height + pad))
+        # equal card heights when there is room for it
+        used = (tb.height + 44 if tb else 0) + gap * (len(cards) - 1)
+        room = CONTENT_BOT - CONTENT_TOP - used
+        tallest = max(c[4] for c in cards)
+        equal = tallest * len(cards) <= room
+        ok = (sum(c[4] for c in cards) <= room
+              and (tb is None or len(tb.lines) <= 2)
+              and all(len(c[1].lines) <= 2 for c in cards))
+        if ok:
+            break
+    if not ok:
+        raise ValueError(f"prompts slide {title!r}: text does not fit even at 30px, shorten it")
+
+    def draw_card(y, i, card, h):
+        it, hb, pb, head_h, _ = card
+        accent, on_accent = (MINT, NAVY_TOP) if i % 2 == 0 else (VIOLET, WHITE)
+        rrect(d, (M, y, W - M, y + h), 28, fill=CARD, outline=CARD_LINE, width=1.5)
+        m = Image.new("L", img.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle([p(M), p(y), p(W - M), p(y + h)],
+                                            radius=p(28), fill=255)
+        strip = Image.new("L", img.size, 0)
+        ImageDraw.Draw(strip).rectangle([p(M), p(y), p(M + border), p(y + h)], fill=255)
+        img.paste(Image.new("RGB", img.size, accent), (0, 0), ImageChops.multiply(m, strip))
+        x, cy = M + border + pad, y + pad + head_h / 2
+        d.ellipse([p(x), p(cy - badge / 2), p(x + badge), p(cy + badge / 2)], fill=accent)
+        num = str(it.get("num", i + 1))
+        d.text((p(x + badge / 2), p(cy + 1)), num,
+               font=font("extrabold", badge * (0.52 if len(num) < 2 else 0.46)),
+               fill=on_accent, anchor="mm")
+        hb.draw(d, x + badge + badge_gap, cy - hb.height / 2)
+        pb.draw(d, x, y + pad + head_h + 22)
+
+    blocks = [(tb.height, lambda y: tb.draw(d, M, y), 44)] if tb else []
+    for i, c in enumerate(cards):
+        h = tallest if equal else c[4]
+        blocks.append((h, lambda y, i=i, c=c, h=h: draw_card(y, i, c, h), gap))
+    stack(blocks, max_extra=20)
+
+
 def render_generic(img, d, s):
     tb = simple(strip_emoji(s.get("title", "")), "extrabold", 88, CW, lh=1.1, max_lines=4)
     bb = simple(strip_emoji(s.get("subtitle", s.get("text", ""))), "regular", 40, CW, MUTED,
@@ -509,7 +602,7 @@ def render_generic(img, d, s):
 
 
 # ---------------------------------------------------------------- main
-def render(draft_dir, dars=2):
+def render(draft_dir, dars):
     with open(os.path.join(draft_dir, "slides.json"), encoding="utf-8") as fh:
         slides = json.load(fh)
     tools = [s for s in slides if s.get("type") == "tool"]
@@ -525,6 +618,8 @@ def render(draft_dir, dars=2):
             render_tool(img, d, s)
         elif t == "cta":
             render_cta(img, d, s)
+        elif t == "prompts":
+            render_prompts(img, d, s)
         else:
             render_generic(img, d, s)
         draw_chrome(img, d, i, total, dars, show_hint=(t == "cover"))
@@ -538,7 +633,7 @@ def render(draft_dir, dars=2):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("draft_dir")
-    ap.add_argument("--dars", type=int, default=2)
+    ap.add_argument("--dars", type=int, required=True, help="lesson number shown in the pill")
     a = ap.parse_args()
     for pth in render(a.draft_dir, a.dars):
         print(pth)

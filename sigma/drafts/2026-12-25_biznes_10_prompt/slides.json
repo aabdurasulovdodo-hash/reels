@@ -1,0 +1,93 @@
+[
+  {
+    "type": "cover",
+    "title": "Mijoz “qimmat” dedimi? Biznes egalari uchun 10\u00a0ta tayyor prompt",
+    "subtitle": "Do‘kon, kafe, salon va Instagram sotuvchilari uchun. [Qavs] ichini to‘ldiring va AI’ga yuboring."
+  },
+  {
+    "type": "prompts",
+    "title": "Sotadigan matnlar",
+    "items": [
+      {
+        "num": 1,
+        "title": "Mahsulot tavsifi",
+        "prompt": "[Mahsulot] uchun 3 xil qisqa tavsif yoz. Ma’lumotlar: [tarkibi, o‘lchami, narxi]. Faqat shularga tayan, o‘zingdan fakt qo‘shma. Ma’lumot yetishmasa, mendan so‘ra."
+      },
+      {
+        "num": 2,
+        "title": "Reklama matni",
+        "prompt": "[Mahsulot yoki xizmat] uchun 3 xil uslubda reklama matni yoz. Mijozim: [kim]. Afzalligi: [nima]. Har biri 40 so‘zdan oshmasin va bitta aniq chaqiriq bilan tugasin."
+      }
+    ]
+  },
+  {
+    "type": "prompts",
+    "title": "Mijoz bilan muloqot",
+    "items": [
+      {
+        "num": 3,
+        "title": "“Qimmat” degan mijozga",
+        "prompt": "Mijoz “qimmat” dedi. Mahsulot: [nomi, narxi, afzalliklari]. Xushmuomala, majburlamasdan 3 ta qisqa javob yoz. Men aytmagan chegirma yoki kafolatni va’da qilma."
+      },
+      {
+        "num": 4,
+        "title": "Norozi mijozga javob",
+        "prompt": "Mijoz shikoyati: [ismsiz matn]. Taklif qila oladigan yechimim: [yechim]. 4 gapli samimiy javob yoz: uzr, yechim, keyingi qadam. Bahslashma, ortiqcha va’da berma."
+      }
+    ]
+  },
+  {
+    "type": "prompts",
+    "title": "Kontent va aksiya",
+    "items": [
+      {
+        "num": 5,
+        "title": "Haftalik kontent-reja",
+        "prompt": "[Biznes turi] uchun 7 kunlik Instagram kontent-reja tuz. Maqsadim: [maqsad]. Jadval ustunlari: kun, mavzu, format, birinchi gap. Hammasini telefonda suratga olish mumkin bo‘lsin."
+      },
+      {
+        "num": 6,
+        "title": "Yangi yil aksiyasi",
+        "prompt": "[Biznes turi] uchun 1 haftada o‘tkazsa bo‘ladigan 3 ta Yangi yil aksiyasini taklif qil. Narx: [so‘m], tannarx: [so‘m], byudjet: [so‘m]. Zarar keltirmasin. Sharti va hisobini ko‘rsat."
+      }
+    ]
+  },
+  {
+    "type": "prompts",
+    "title": "Hamkor va jamoa",
+    "items": [
+      {
+        "num": 7,
+        "title": "Yetkazib beruvchi bilan savdolashish",
+        "prompt": "Yetkazib beruvchiga xushmuomala xabar yoz. Mahsulot: [nomi, hajmi]. Hozirgi narx: [narx], so‘raydigan narxim: [narx]. Evaziga taklifim: [taklif]. Rad etsa, aytish uchun 2 ta murosali yechim ham yoz."
+      },
+      {
+        "num": 8,
+        "title": "Ish e’loni",
+        "prompt": "[Lavozim] uchun qisqa ish e’loni yoz. Vazifalar: [ro‘yxat], talablar: [ro‘yxat], ish vaqti: [soat], maosh: [so‘m], aloqa: [ish raqami]. Bandlarga bo‘l, men aytmagan shartni qo‘shma."
+      }
+    ]
+  },
+  {
+    "type": "prompts",
+    "title": "Hisob va tahlil",
+    "items": [
+      {
+        "num": 9,
+        "title": "Narx va foyda hisobi",
+        "prompt": "1 dona foydasini hisobla. Formula: narx − tannarx − boshqa xarajatlar. Narx: [so‘m], tannarx: [so‘m], xarajatlar: [so‘m]. Qadamlab ko‘rsat. Raqam yetishmasa, taxmin qilma, mendan so‘ra."
+      },
+      {
+        "num": 10,
+        "title": "Sharhlar tahlili",
+        "prompt": "Sharhlar (ismlar olib tashlangan): [matnlar]. Jadval tuz: mavzu, maqtov yoki shikoyat, nechta sharhda uchraydi. Oxirida birinchi navbatda tuzatishim kerak bo‘lgan 3 ta ishni yoz."
+      }
+    ]
+  },
+  {
+    "type": "cta",
+    "title": "Saqlang va hamkasbingizga yuboring",
+    "subtitle": "Mijozning ismi, telefoni, manzili va karta raqamini AI’ga yozmang. Hisob-kitobni kalkulyatorda qayta tekshiring.",
+    "note": "Keyingi mavzu qanday bo‘lsin? Izohda yozing"
+  }
+]

@@ -2,7 +2,7 @@
   {
     "type": "cover",
     "title": "Talabalar uchun 7 ta bepul AI vosita",
-    "subtitle": "O‘qishda soatlab vaqtingizni tejaydi. Saqlab qo‘ying — imtihon oldidan kerak bo‘ladi."
+    "subtitle": "O‘qishda vaqtingizni tejashga yordam beradi. Saqlab qo‘ying — imtihon oldidan kerak bo‘ladi."
   },
   {
     "type": "tool",
@@ -10,7 +10,7 @@
     "title": "ChatGPT",
     "url": "chatgpt.com",
     "use": "Murakkab mavzuni bosqichma-bosqich tushuntiradi",
-    "free": "Kundalik matnli suhbat; fayl va rasm limitlari cheklangan",
+    "free": "Kundalik matnli suhbat; fayl va rasm yuklash cheklangan",
     "prompt": "Menga fotosintezni 10 yoshli bolaga tushuntirgandek, 5 ta qisqa bandda tushuntirib ber.",
     "note": "O‘zbekistonda ishlaydi"
   },
@@ -20,8 +20,8 @@
     "title": "Google Gemini",
     "url": "gemini.google.com",
     "use": "Haftalik o‘qish rejasi, sahifa rasmi bo‘yicha savol-javob",
-    "free": "Google akkaunt bilan bepul, limitlar cheklangan",
-    "prompt": "Imtihonimga 14 kun qoldi. Kuniga 2 soatlik o‘qish rejasini jadval ko‘rinishida tuzib ber.",
+    "free": "Google akkaunt bilan bepul, foydalanish limiti bor",
+    "prompt": "[Fan] imtihonimga 14 kun qoldi. Mavzular: [ro‘yxat]. Kuniga 2 soatlik o‘qish rejasini jadvalda tuzib ber.",
     "note": "O‘zbek tilini tushunadi"
   },
   {
@@ -40,7 +40,7 @@
     "title": "Perplexity",
     "url": "perplexity.ai",
     "use": "Referat va kurs ishi uchun manbali qidiruv, havolalar bilan",
-    "free": "Oddiy qidiruv deyarli cheksiz, Pro qidiruv kuniga 3 ta",
+    "free": "Oddiy qidiruv bepul, Pro qidiruv soni cheklangan",
     "prompt": "O‘zbekistonda suv tanqisligi bo‘yicha 2025–2026 yillardagi ishonchli manbalarni havolalari bilan ko‘rsat.",
     "note": "Havolalarni ochib, manbani o‘zingiz tekshiring"
   },
