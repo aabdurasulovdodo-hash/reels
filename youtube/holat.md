@@ -1,32 +1,44 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-22, Alfa (egasining ruxsati bilan).
+Yangilangan: 2026-12-22 10:35, Delta.
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
 - Joylangan Shorts: 0 (jurnal bo'yicha).
 - Brend yopiq: egasi kanal nomini Ajabo / @ajabo_tv qilib, rasmini o'zi qo'ygan. Logotip va banner yasash shart emas.
-- Windsor'ning YouTube kvotasi 22.12 ertalab tugagan edi, taxminan 13:00 da (Toshkent) tiklanadi. Raqamlar shundan keyin olinadi.
+- Windsor'ning YouTube kvotasi 22.12 ertalab tugagan edi, taxminan 13:00 da (Toshkent) tiklanadi. Raqamlar shundan keyin olinadi. 10:25 da ham tugagan holda edi: obunachilar, ko‘rishlar, izohlar o‘qilmadi (0 qator qaytsa ham "video yo‘q" degani emas).
 
-## Navbatdagi Shorts: 22.12 kuni 18:37 da joylash (egasi tasdiqlagan)
+## Navbatdagi Shorts: 22.12 kuni 18:37 da joylash (egasi tasdiqlagan) — TAYYOR
 
-Papka: `youtube/drafts/2026-12-22_yer_quyosh/` (render.py, meta.json, ssenariy.md).
-
-- Mavzu: "Qishda Yer Quyoshga eng yaqin keladi. Nega sovuq?", 33 soniya. YT-Nazoratchi 22.12 da o'tkazgan.
-- MP4 omborda yo'q (15 MB, ko'chirib bo'lmadi). Uni render.py aynan qayta chizadi, taxminan 8 daqiqa:
-  1. `pip install --break-system-packages pycairo` (numpy, scipy, Pillow ham kerak)
-  2. `mkdir -p /home/claude/yt`, render.py ni o'sha yerga ko'chirish (yo'l kod ichida yozilgan)
-  3. `python3 render.py audio`, keyin `python3 render.py video` (fonda, chunki uzoq)
-  4. Natija: `/home/claude/yt/2026-12-22_yer_quyosh.mp4`, 1080x1920, 30 fps, 33.000 s, ~15 MB
-- 11:37 ishida: shu videoni chizib, YT-Nazoratchi qayta tekshirsin va MP4 ni shu papkaga qo'yish. Bugun uchun boshqa Shorts yasash shart emas.
-- 18:37 ishida: `youtube/shorts/` ga qo'yib joylash. Sarlavha, tavsif va teglar meta.json da.
+- Video: `youtube/drafts/2026-12-22_yer_quyosh/2026-12-22_yer_quyosh.mp4` (33 s, 15,3 MB). Qayta chizish shart emas.
+- YT-Nazoratchi 22.12 da tayyor MP4 ni qayta tekshirdi: o‘tdi, to‘siq yo‘q. Sarlavha, tavsif, teglar meta.json da (manba qatori tekshirilganlariga almashtirildi).
+- 18:37 ishida:
+  1. Avval Windsor orqali dekabrda biror video yuklanganini tekshirish (ertalab kvota sababli tekshirilmagan).
+  2. MP4 ni `youtube/shorts/2026-12-22_yer_quyosh.mp4` ga ko‘chirish, push, Pages 200 berishini kutish, joylash.
+  3. Kanal raqamlari va izohlarni olish.
 - 2-yanvargacha chiqishi shart (perigeliy 3.01.2027).
 
-## G'oyalar navbati
+## Keyingi: 23.12 — Chaqmoq Quyosh sirtidan issiqroq (26 s)
 
-- Fakt: Venerada kun yildan uzun (243 va 225 Yer kuni; "kun" = o'z o'qi atrofida bir aylanish); sakkizoyoqning 3 yuragi; asal nega buzilmaydi; chaqmoq va Quyosh sirti; banan rezavor
-- Hikoya: Bola va qo'shnining chirog'i (original); Yoriq ko'za (manbasi tekshirilsin)
+- Papka: `youtube/drafts/2026-12-23_chaqmoq/` (ssenariy.md, meta.json). Video hali chizilmagan, YT-Nazoratchi hali tekshirmagan.
+- 23.12 dagi 11:37 ishida chiziladi. Asos: `drafts/2026-12-22_yer_quyosh/render.py`.
+
+## G‘oyalar navbati
+
+- Fakt (hammasi 22.12 da manbalar bilan tekshirildi):
+  - Banan rezavor, qulupnay esa yo‘q: "botanikada" deb aytilsin (McGill, LiveScience)
+  - Sakkizoyoqning 3 yuragi, qoni ko‘k (NHM). "Bittasi to‘xtaydi" deyilmasin
+  - Asal: "yopiq idishda deyarli buzilmaydi" (Smithsonian). Maqbaradagi 3000 yillik asal yeyilgan deyilmasin; go‘dak ko‘rsatilmasin
+  - Venera: o‘qi atrofida 243 kun, yili 225 kun. Ta’rif ekranda tursin (quyosh chiqishidan chiqishigacha ~117 kun). Kosmos ketma-ket kelmasin
+- Hikoya: Bola va qo‘shnining chirog‘i (original)
 - Bolalar: Sayyoralarni sanaymiz; Qaysi hayvonning izi
-- Venera va sakkizoyoqdan boshqa faktlar hali tekshirilmagan.
+- Chiqarildi: Yoriq ko‘za (muallifi noaniq, erkin foydalanish tasdiqlanmadi)
+
+## Saboqlar
+
+- Render ~2 daqiqa oldi (8 emas).
+- O‘zbekcha fakt/hikoya Shorts bo‘yicha ishonchli ochiq ma’lumot topilmadi. Bitta global tahlilda 16–30 s videolar medianasi eng yuqori (dalil kuchsiz). 20–30 s ni sinaymiz.
+- Sana yonida sanaladigan raqam noto‘g‘ri oraliq qiymat ko‘rsatadi: keyingi videolarda sanoq tugagach sana chiqsin.
+- "Yanvarda ... og‘adi" o‘rniga "og‘gan bo‘ladi" aniqroq.
 
 ## YPP
 
@@ -36,4 +48,11 @@ Papka: `youtube/drafts/2026-12-22_yer_quyosh/` (render.py, meta.json, ssenariy.m
 
 ## Jamoa
 
-Trendchi, YT-Analitik, Ssenariynavis-YT, Montajchi-YT, Sarlavhachi, YT-Nazoratchi: har biri 1 vazifa, xato 0.
+| Agent | Vazifa | Xato | Holat |
+|---|---|---|---|
+| Trendchi | 2 | 0 | g‘oya va faktlar tekshirildi |
+| YT-Analitik | 2 | 0 | kvota tiklanishini kutmoqda |
+| Ssenariynavis-YT | 2 | 0 | 23.12 ssenariysi yozildi |
+| Montajchi-YT | 2 | 0 | 22.12 videosi chizildi |
+| Sarlavhachi | 1 | 0 | bo‘sh |
+| YT-Nazoratchi | 2 | 0 | 22.12 videosi o‘tdi |
