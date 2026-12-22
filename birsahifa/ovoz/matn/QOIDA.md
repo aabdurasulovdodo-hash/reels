@@ -20,7 +20,7 @@ Egasi nomidan Alfa yozgan. Faqat Alfa o'zgartiradi. Oldingi hamma qoidalar bekor
 ## 4. Video
 - 1080x1920, 30 fps, H.264 yuv420p + AAC, 25-40 s, 60 MB gacha. Python va ffmpeg bilan.
 - Slayd-shou emas: odam, qo'l, yorug'lik, kamera haqiqatan harakatlansin. Tabiiy yorug'lik.
-- Personajlar: otaxon (oq soqol, qora do'ppi, to'q ko'k chopon) va yigit (qora kepka, oq xudi, qora jinsi, oq krossovka). Boshqalar faqat soya-siluet. Bolalar uyatli, kamsituvchi yoki qo'rqinchli holatda ko'rsatilmaydi.
+- Personajlar: otaxon (oq soqol, qora do'ppi, to'q ko'k chopon) va yigit (qora kepka, oq xudi, qora jinsi, oq krossovka). Mavzuga kerak bo'lsa yangi personaj qo'shishga egasi ruxsat bergan (2026-12-22): do'st, sotuvchi, qo'shni, ayol, hamkasb va boshqalar. Har birining ismi, qiyofasi va kiyimi `holat.md` ga yoziladi va keyingi videolarda o'zgarmaydi. Avval bori ishlatiladi, bitta videoda ko'pi bilan 2 ta yangi. Haqiqiy odamga yoki mashhur qahramonga o'xshatilmaydi. Bolalar uyatli, kamsituvchi yoki qo'rqinchli holatda ko'rsatilmaydi.
 - Ovozga mos yirik yozuv (kamida 0,9 s). Chetdan 90 px, tepadan 200 px, pastdan 350 px bo'sh.
 - Oxirgi 2-3 s: «Saqlab qo‘ying», «Yaqiningizga yuboring», «Obuna bo‘ling», @harkuni_birsahifa.
 - Musiqa va effekt o'zimizniki. Birovning klipi, rasmi, musiqasi, matni olinmaydi.
