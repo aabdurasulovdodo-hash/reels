@@ -3,19 +3,13 @@
 Yangilangan: 2026-12-22 10:35, Delta.
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
-- Joylangan Shorts: 0 (jurnal bo'yicha).
+- Joylangan Shorts: 1.
+  - 2026-12-22 10:34: "Qishda Yer Quyoshga eng yaqin keladi", video id ozmL94ZBHQI, ochiq. Egasi so'rovi bilan Alfa joyladi.
+- **BUGUN (22.12) 18:37 DA HECH NARSA JOYLANMASIN: kunlik Shorts allaqachon chiqqan.** Faqat raqamlar va izohlar olinadi.
 - Brend yopiq: egasi kanal nomini Ajabo / @ajabo_tv qilib, rasmini o'zi qo'ygan. Logotip va banner yasash shart emas.
 - Windsor'ning YouTube kvotasi 22.12 ertalab tugagan edi, taxminan 13:00 da (Toshkent) tiklanadi. Raqamlar shundan keyin olinadi. 10:25 da ham tugagan holda edi: obunachilar, ko‘rishlar, izohlar o‘qilmadi (0 qator qaytsa ham "video yo‘q" degani emas).
 
-## Navbatdagi Shorts: 22.12 kuni 18:37 da joylash (egasi tasdiqlagan) — TAYYOR
-
-- Video: `youtube/drafts/2026-12-22_yer_quyosh/2026-12-22_yer_quyosh.mp4` (33 s, 15,3 MB). Qayta chizish shart emas.
-- YT-Nazoratchi 22.12 da tayyor MP4 ni qayta tekshirdi: o‘tdi, to‘siq yo‘q. Sarlavha, tavsif, teglar meta.json da (manba qatori tekshirilganlariga almashtirildi).
-- 18:37 ishida:
-  1. Avval Windsor orqali dekabrda biror video yuklanganini tekshirish (ertalab kvota sababli tekshirilmagan).
-  2. MP4 ni `youtube/shorts/2026-12-22_yer_quyosh.mp4` ga ko‘chirish, push, Pages 200 berishini kutish, joylash.
-  3. Kanal raqamlari va izohlarni olish.
-- 2-yanvargacha chiqishi shart (perigeliy 3.01.2027).
+## 22.12 Shorts: JOYLANGAN (ozmL94ZBHQI), qayta joylanmasin
 
 ## Keyingi: 23.12 — Chaqmoq Quyosh sirtidan issiqroq (26 s)
 
