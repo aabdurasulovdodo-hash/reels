@@ -1,6 +1,6 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-22 12:05, Delta (11:37 ishi).
+Yangilangan: 2026-12-22 12:05, Delta (11:37 ishi); 12:04 dan keyin jadvalni Alfa yangiladi.
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
 - Joylangan Shorts: 1.
@@ -11,15 +11,28 @@ Yangilangan: 2026-12-22 12:05, Delta (11:37 ishi).
 
 ## 22.12 Shorts: JOYLANGAN (ozmL94ZBHQI), qayta joylanmasin
 
-## Keyingi: 23.12 (18:37 da joylanadi) — Chaqmoq Quyosh sirtidan issiqroq (26 s): VIDEO TAYYOR
+## JADVAL (egasi 22.12 da tasdiqladi, 11:37 ishidan ustun)
+
+| Kun | Shorts | Kim joylaydi |
+|---|---|---|
+| 23.12 | Soat nega o'ngga yuradi (3D) | Alfa |
+| 24.12 | Eshik effekti (3D) | Alfa |
+| 25.12, 18:37 | Chaqmoq Quyosh sirtidan issiqroq | Delta |
+| 26.12, 18:37 | Bola va qo'shnining chirog'i | Delta |
+
+- **23.12 va 24.12 kunlari Delta HECH NARSA JOYLAMASIN**, Alfa'ning videosi hali chiqmagan bo'lsa ham. Faqat raqamlar, izohlar va tayyorgarlik.
+- Papka nomidagi sana (2026-12-23_chaqmoq, 2026-12-24_chiroq) eski rejadan qolgan; joylash kuni faqat shu jadvaldan olinadi.
+- Alfa videolarining mavzusi takrorlanmasin: soat yo'nalishi, eshik effekti.
+
+## 25.12 (18:37 da joylanadi) — Chaqmoq Quyosh sirtidan issiqroq (26 s): VIDEO TAYYOR
 
 - Papka: `youtube/drafts/2026-12-23_chaqmoq/` (mp4, render.py, ssenariy.md, meta.json).
 - YT-Nazoratchi birinchi nusxani o‘tkazdi. Keyin 2-sahnadagi qoraygan Quyosh va yorliqlar tuzatilib qayta chizildi; yangi nusxani Delta 8 ta kadr bo‘yicha ko‘rdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
 - Manba: NWS sahifasi ochildi (50 000 °F, Quyosh sirtidan 5 baravar). NASA sahifasi ham ochildi (sirti 5 500 °C, markazi 15 million °C).
 
-## Undan keyin: 24.12 — Bola va qo‘shnining chirog‘i (28 s, birinchi hikoya formati)
+## Undan keyin: 26.12 (18:37 da joylanadi) — Bola va qo‘shnining chirog‘i (28 s, birinchi hikoya formati)
 
-- Papka: `youtube/drafts/2026-12-24_chiroq/`: ssenariy.md (iboralar tahrirlangan) va meta.json tayyor. Video hali chizilmagan: 23.12 dagi yoki 24.12 dagi 11:37 ishida chiziladi, keyin YT-Nazoratchi tekshiradi.
+- Papka: `youtube/drafts/2026-12-24_chiroq/`: ssenariy.md (iboralar tahrirlangan) va meta.json tayyor. Video hali chizilmagan: 23.12–26.12 dagi 11:37 ishlaridan birida chiziladi, keyin YT-Nazoratchi tekshiradi.
 
 ## G‘oyalar navbati
 
