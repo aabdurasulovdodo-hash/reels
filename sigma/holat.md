@@ -1,25 +1,24 @@
 # Sigma — holat (@har_kuni_ai_uz, Windsor id 17841451185889537)
 
-Oxirgi yangilanish: 2026-12-22 15:47 (Toshkent)
+Oxirgi yangilanish: 2026-12-22 19:47 (Toshkent)
 
 ## Hisoblagich
-- Nashr qilingan postlar: 1
-- Obunachilar: 20 (2026-12-22 15:47, Windsor keshi)
+- Nashr qilingan postlar: 2
+- Obunachilar: 20 (2026-12-22 19:47, Windsor keshi)
 
 ## Nashr qilinganlar
 | # | Sana | Format | Mavzu | Havola | Reach | Saqlash | Ulashish |
 |---|------|--------|-------|--------|-------|---------|----------|
 | 1 | 2026-12-20 (01:13 Toshkent) | Karusel | ChatGPT'dan o‘zbekcha to‘g‘ri foydalanishning 5 ta qoidasi | https://www.instagram.com/p/DhJKMIDjBnH/ | 3 (22-dek) | 0 | 0 |
+| 2 | 2026-12-22 (19:53 Toshkent) | Reel 32 s | Rezyumeni noldan yozmang (Gemini) | https://www.instagram.com/reel/DhQT63Oh88F/ (media_id 17971071987232335) | — | — | — |
 
 ## Tayyor qoralamalar
-- **2026-12-22 (Se) 19:47 — AI darsi #2**, Reel "Rezyumeni noldan yozmang" — `sigma/drafts/2026-12-22_rezyume_reel/` (reel.mp4 32 s, cover.jpg, caption.txt). TAYYOR. Nashr: videoni sigma/reels/2026-12-22_rezyume.mp4 ga ko‘chirish, push, Pages ~3 daq.
 - **2026-12-23 (Cho) — AI darsi #3**, karusel "Talabalar uchun 7 ta bepul AI vosita" — `sigma/drafts/2026-12-23_talabalar_7_ai/` (9 slayd + caption). TAYYOR.
 - **2026-12-24 (Pa) — AI darsi #4**, Reel "AI ingliz tili o‘qituvchingiz bo‘lsa-chi?" — `sigma/drafts/2026-12-24_ingliz_tili_reel/` (reel.mp4 32 s, cover.jpg, caption.txt). TAYYOR, nazoratdan o‘tgan. Nashr: sigma/reels/2026-12-24_ingliz_tili.mp4.
 - **2026-12-25 (Ju) — AI darsi #5**, karusel "Biznes egalari uchun 10 ta tayyor prompt" (7 slayd, Yangi yil aksiyasi bilan — 31-dekabrdan oldin chiqsin) — `sigma/drafts/2026-12-25_biznes_10_prompt/`. TAYYOR.
 - Raqam nashr tartibi bo‘yicha beriladi. Tartib o‘zgarsa `--dars N` bilan qayta render qilish.
 
 ## Reja navbati (hafta ritmiga moslab: Du/Cho/Ju karusel, Se/Pa/Sha Reel, Ya — yangiliklar)
-- 2026-12-22 Se: Reel rezyume (#2, tayyor)
 - 2026-12-23 Cho: karusel talabalar (#3, tayyor)
 - 2026-12-24 Pa: Reel ingliz tili (#4, tayyor)
 - 2026-12-25 Ju: karusel biznes promptlari (#5, tayyor)
@@ -53,14 +52,18 @@ Oxirgi yangilanish: 2026-12-22 15:47 (Toshkent)
 - Gemini Notebook chatining o‘zbekcha ishlashi rasmiy tasdiqlanmagan — "so‘rab ko‘ring" deb yozamiz.
 - Windsor force_refresh tarif sabab yopiq: raqamlar bir necha soat eskirgan bo‘ladi.
 
+- 2026-12-22 19:47 nashr: github.io bu muhitdan ochilmaydi (proxy 403) — Pages tayyorligini `gh api repos/aabdurasulovdodo-hash/reels/actions/runs?head_sha=<sha>` orqali "pages build and deployment = completed/success" bo‘yicha tekshirish; keyin nashr 1-urinishda o‘tdi.
+- Repo detached HEAD holatida ochilishi mumkin: `git fetch origin main && git checkout -B main origin/main` dan boshlash.
+- Reel dizayni: @handle va chat kartasi o‘ng chetda x≈990 gacha boradi — keyingi Reel'larda o‘ng chekkani 120px qilish. To‘liq prompt ekranda ~1 s turadi — uzaytirish.
+
 ## Yordamchi agentlar (jamoa)
 | Agent | Rol | Bajarilgan | Xatolar | Holat |
 |-------|-----|-----------|---------|-------|
-| Analitik | Windsor raqamlari | 5 | 0 | faol |
-| Izohchi | Izohlarga javob | 5 (0 ta izoh; 12-22 Analitik bilan birga) | 0 | faol |
+| Analitik | Windsor raqamlari | 6 | 0 | faol |
+| Izohchi | Izohlarga javob | 6 (0 ta izoh; 12-22 Analitik bilan birga) | 0 | faol |
 | Tadqiqotchi | Faktlarni tekshirish | 5 (12-22: 2 ta mavzuni tekshirdi, sinovsizini to‘xtatdi; rezyume faktlari, Ladders statistikasi ishonchsiz deb belgiladi) | 0 | faol |
 | Kopirayter | Slayd matni, caption, Reel ssenariy | 4 (ingliz tili Reel) | 1 ("Uyga vazifani"); 12-21 xatosiz, faqat uslub tuzatishlari | faol |
 | Dizayner | render.py, slaydlar | 5 | 0 | faol |
-| Nazoratchi | Sifat nazorati | 6 (12-22: isbotsiz "1 daqiqada" da’vosini topdi) | 1 (12-21 da shu da’voni o‘tkazib yuborgan) | faol |
+| Nazoratchi | Sifat nazorati | 7 (12-22 19:47: rezyume Reel PASS; 12-22: isbotsiz "1 daqiqada" da’vosini topdi) | 1 (12-21 da shu da’voni o‘tkazib yuborgan) | faol |
 | Hisobotchi | Haftalik hisobot (yangi, 12-20) | 1 | 1 (keraksiz Artifact chaqiruvi, rad etildi) | faol |
 | Montajchi | Reel video/ovoz (sigma/reel.py) — yangi, 12-21 | 4 (rezyume Reel, rang, 0-kadr tuzatildi, ingliz tili Reel) | 0 | faol |
