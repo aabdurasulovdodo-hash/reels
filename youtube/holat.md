@@ -15,7 +15,7 @@ Yangilangan: 2026-12-22 12:05, Delta (11:37 ishi); 12:04 dan keyin jadvalni Alfa
 
 | Kun | Shorts | Kim joylaydi |
 |---|---|---|
-| 23.12 | Soat nega o'ngga yuradi (3D) | Alfa |
+| 22.12, 19:00 | Soat nega o‘ngga yuradi (3D) | Alfa (YouTube o‘zi ochadi, rejalashtirilgan) |
 | 24.12 | Eshik effekti (3D) | Alfa |
 | 25.12, 18:37 | Chaqmoq Quyosh sirtidan issiqroq | Delta |
 | 26.12, 18:37 | Bola va qo'shnining chirog'i | Delta |
