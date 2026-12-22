@@ -53,6 +53,8 @@ Kuzatuvchi: 1228 (22.12). 21.12 da yangi obunachi 0, akkaunt reach 27. 21 va 22-
 - `render/sound_pul_keldi.py script.json out.wav` — musiqa va tovushlar (script vaqtlariga bog‘langan).
 - Ovozni agentlar eshita olmaydi, faqat o‘lchaydi.
 
+- Joylash kuni commitida «[skip ci]» yozmang: GitHub Pages yangilanmay qolishi mumkin.
+
 ## Jamoa
 | Agent | Holat | Xatolar |
 |---|---|---|
