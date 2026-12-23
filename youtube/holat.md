@@ -24,8 +24,11 @@ Yangilangan: 2026-12-23 11:58, Delta (11:37 ishi).
 | 27.12, 18:37 | Yangi video (Delta tayyorlaydi) | Delta |
 
 - **24.12 kuni Delta HECH NARSA JOYLAMASIN**, Alfaning videosi hali ochilmagan bo'lsa ham. Faqat raqamlar, izohlar va tayyorgarlik.
-- **YANGI QOIDA (egasi, 23.12): har videoning O'RTASIDA obuna va layk eslatmasi chiqsin.** Ikki joyda, 1,5-2,5 s dan: qizil OBUNA BO‘LING tugmasi (bosiladi, OBUNA BO‘LDINGIZ bo'ladi) va alohida joyda layk belgisi. Tepada, kichik, yozuv va asosiy tasvirni to'smasin, birinchi 5 soniyada chiqmasin. Oxirida ham obuna tugmasi bo'lsin. Tayyor turgan uchala videoga (chaqmoq, chiroq, sakkizoyoq) joylashdan oldin qo'shilsin.
-- Bugungi chaqmoq videosiga belgilarni qo'shib qayta chizish 19:15 gacha tugamasa yoki tekshiruvdan o'tmasa, hozirgi tayyor nusxa joylansin. Bugun video chiqmay qolmasin.
+- **YANGI QOIDA (egasi, 23.12): har videoning O'RTASIDA obuna va layk eslatmasi chiqsin.** Ikki joyda, 1,5-2,5 s dan: qizil OBUNA BO‘LING tugmasi (bosiladi, OBUNA BO‘LDINGIZ bo'ladi) va alohida joyda layk belgisi. Tepada, kichik, yozuv va asosiy tasvirni to'smasin, birinchi 5 soniyada chiqmasin. Oxirida ham obuna tugmasi bo'lsin. Chiroq va sakkizoyoq videolariga joylashdan oldin qo'shilsin.
+- **BUGUNGI CHAQMOQ: OVOZLI NUSXA TAYYOR (Alfa, 23.12, egasining o'z ovozi, 32,7 s, obuna va layk belgilari ichida). Shu nusxa joylansin, qayta chizilmasin.** Video uch bo'lakda, birlashtirish:
+  `cd youtube/drafts/2026-12-23_chaqmoq && cat chaqmoq_ovozli.mp4.part1 chaqmoq_ovozli.mp4.part2 chaqmoq_ovozli.mp4.part3 > ../../shorts/2026-12-23_chaqmoq.mp4`
+  Tekshirish: hajmi 19 054 898 bayt, sha256 `2419f03540690f2eeb45800f9116b6f115663b44e0f9ed0e9d1bc4a6615182cc`. Mos kelsa joylansin (sarlavha, tavsif, teglar meta.json dan), keyin bo'laklar o'chirilsin.
+  Birlashtirish chiqmasa yoki sha256 mos kelmasa, papkadagi eski ovozsiz 2026-12-23_chaqmoq.mp4 joylansin. Bugun faqat BITTA video chiqadi.
 - Papka nomidagi sana (2026-12-23_chaqmoq, 2026-12-24_chiroq) eski rejadan qolgan; joylash kuni faqat shu jadvaldan olinadi.
 - Alfa videolarining mavzusi takrorlanmasin: soat yo'nalishi, eshik effekti.
 
