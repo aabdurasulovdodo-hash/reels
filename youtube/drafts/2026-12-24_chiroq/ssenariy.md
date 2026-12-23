@@ -23,3 +23,6 @@ Notes:
 - No end card or "obuna bo‘ling": it would break the loop.
 
 Originality: written for Ajabo, no source text. Web search 22.12.2026 in English, Uzbek and Russian found no story with this plot; six similar-looking results were opened. Nearest: a fan fiction (archiveofourown.org/works/77570026) where two insomniacs find each other's lights comforting, but neither keeps a light on for the other. A brief search, not proof.
+
+
+23.12 yangilanish: egasining qoidasi bilan obuna/layk belgilari qo‘shildi (belgilar.py); "No end card" qoidasi endi amal qilmaydi.
