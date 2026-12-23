@@ -6,7 +6,7 @@ Yangilangan: 2026-12-23 11:58, Delta (11:37 ishi).
 - Joylangan Shorts: 2.
   - 2026-12-22 10:34: "Qishda Yer Quyoshga eng yaqin keladi", video id ozmL94ZBHQI, ochiq. Egasi so'rovi bilan Alfa joyladi.
   - 2026-12-22 19:00: "Soat mili nega aynan o‘ngga yuradi?", video id eyiEzg0C53s, ochiq (19:15 da tekshirildi). Alfa joyladi.
-- **23.12 da ham, 24.12 da ham Delta joylamaydi** (jadvalga qarang). 23.12 18:37 ishi: raqamlar va izohlar o‘qilsin (11:37 da kvota tugagan edi).
+- **O'ZGARDI (egasi 23.12 15:00 da so'radi): BUGUN 23.12 18:37 da Delta CHAQMOQ videosini joylaydi.** 24.12 da Delta joylamaydi (Alfaning videosi 19:00 da ochiladi). Raqamlar va izohlar ham 18:37 da o'qilsin.
 - Brend yopiq: egasi kanal nomini Ajabo / @ajabo_tv qilib, rasmini o'zi qo'ygan. Logotip va banner yasash shart emas.
 - Windsor'ning YouTube kvotasi 23.12 11:38 da yana tugagan edi (hamma so‘rov xato berdi). U Tinch okeani vaqti bilan yarim tunda, ya'ni Toshkentda 13:00 da yangilanadi: 11:37 ishida raqam chiqmasligi mumkin, 18:37 da o‘qilsin.
 
@@ -17,28 +17,31 @@ Yangilangan: 2026-12-23 11:58, Delta (11:37 ishi).
 | Kun | Shorts | Kim joylaydi |
 |---|---|---|
 | 22.12, 19:00 | Soat nega o‘ngga yuradi (3D) | Alfa: CHIQDI (eyiEzg0C53s) |
+| **23.12, 18:37** | Chaqmoq Quyosh sirtidan issiqroq | **Delta (BUGUN)** |
 | 24.12, 19:00 | Eshik effekti (3D, egasining ovozi) | Alfa (YouTube o‘zi ochadi) |
-| 25.12, 18:37 | Chaqmoq Quyosh sirtidan issiqroq | Delta |
-| 26.12, 18:37 | Bola va qo'shnining chirog'i | Delta |
-| 27.12, 18:37 | Sakkizoyoqning 3 yuragi (Delta rejasi) | Delta |
+| 25.12, 18:37 | Bola va qo'shnining chirog'i | Delta |
+| 26.12, 18:37 | Sakkizoyoqning 3 yuragi | Delta |
+| 27.12, 18:37 | Yangi video (Delta tayyorlaydi) | Delta |
 
-- **23.12 va 24.12 kunlari Delta HECH NARSA JOYLAMASIN**, Alfa'ning videosi hali chiqmagan bo'lsa ham. Faqat raqamlar, izohlar va tayyorgarlik.
+- **24.12 kuni Delta HECH NARSA JOYLAMASIN**, Alfaning videosi hali ochilmagan bo'lsa ham. Faqat raqamlar, izohlar va tayyorgarlik.
+- **YANGI QOIDA (egasi, 23.12): har videoning O'RTASIDA obuna va layk eslatmasi chiqsin.** Ikki joyda, 1,5-2,5 s dan: qizil OBUNA BO‘LING tugmasi (bosiladi, OBUNA BO‘LDINGIZ bo'ladi) va alohida joyda layk belgisi. Tepada, kichik, yozuv va asosiy tasvirni to'smasin, birinchi 5 soniyada chiqmasin. Oxirida ham obuna tugmasi bo'lsin. Tayyor turgan uchala videoga (chaqmoq, chiroq, sakkizoyoq) joylashdan oldin qo'shilsin.
+- Bugungi chaqmoq videosiga belgilarni qo'shib qayta chizish 19:15 gacha tugamasa yoki tekshiruvdan o'tmasa, hozirgi tayyor nusxa joylansin. Bugun video chiqmay qolmasin.
 - Papka nomidagi sana (2026-12-23_chaqmoq, 2026-12-24_chiroq) eski rejadan qolgan; joylash kuni faqat shu jadvaldan olinadi.
 - Alfa videolarining mavzusi takrorlanmasin: soat yo'nalishi, eshik effekti.
 
-## 25.12 (18:37 da joylanadi) — Chaqmoq Quyosh sirtidan issiqroq (26 s): VIDEO TAYYOR
+## 23.12, BUGUN (18:37 da joylanadi) — Chaqmoq Quyosh sirtidan issiqroq (26 s): VIDEO TAYYOR
 
 - Papka: `youtube/drafts/2026-12-23_chaqmoq/` (mp4, render.py, ssenariy.md, meta.json).
 - YT-Nazoratchi birinchi nusxani o‘tkazdi. Keyin 2-sahnadagi qoraygan Quyosh va yorliqlar tuzatilib qayta chizildi; yangi nusxani Delta 8 ta kadr bo‘yicha ko‘rdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
 - Manba: NWS sahifasi ochildi (50 000 °F, Quyosh sirtidan 5 baravar). NASA sahifasi ham ochildi (sirti 5 500 °C, markazi 15 million °C).
 
-## Undan keyin: 26.12 (18:37 da joylanadi) — Bola va qo‘shnining chirog‘i (28 s, birinchi hikoya formati)
+## Undan keyin: 25.12 (18:37 da joylanadi) — Bola va qo‘shnining chirog‘i (28 s, birinchi hikoya formati)
 
 - VIDEO TAYYOR (22.12 kechqurun chizildi). Papka: `youtube/drafts/2026-12-24_chiroq/` (mp4, render.py, ssenariy.md, meta.json).
 - YT-Nazoratchi birinchi nusxani to‘xtatdi (qo‘shnining qo‘li noto‘g‘ri ko‘rinardi), tuzatilgan nusxani o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
 - Mayda, qoldirildi: 26,1 s da qo‘shni o‘tirishga juda tez buriladi.
 
-## 27.12 (18:37 da joylanadi) — Sakkizoyoqning 3 yuragi va ko‘k qoni (26 s): VIDEO TAYYOR
+## 26.12 (18:37 da joylanadi) — Sakkizoyoqning 3 yuragi va ko‘k qoni (26 s): VIDEO TAYYOR
 
 - Papka: `youtube/drafts/2026-12-27_sakkizoyoq/` (mp4, render.py, ssenariy.md, meta.json).
 - YT-Nazoratchi birinchi nusxani to‘xtatdi ("temir" yozuvi oqsil yozuviga yopishgan edi), tuzatilgan nusxani o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
