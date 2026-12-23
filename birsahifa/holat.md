@@ -1,16 +1,16 @@
 # Beta — holat (@harkuni_birsahifa)
 
-Yangilangan: 2026-12-23 (13:27 yugurishi, Toshkent vaqti)
+Yangilangan: 2026-12-23 (20:27 yugurishi, Toshkent vaqti)
 
 ## NAVBATDA
-- **23.12 20:27 da joylanadi:** `drafts/2026-12-23_pul_yubordim/` (video 37,8 s, 43 MB, cover.jpg, caption.txt), egasining 01 ovozi bilan. Bu haftaning yagona ota-ona videosi.
-  - Ovoz: -16,0 LUFS, true peak -1,8 dB, musiqa gap paytida ovozdan ~11,8 dB past. Gaplar ovoz vaqtidan yozilgan (`ovoz.py`), kadrlar varag‘i ko‘rilgan. Joylashdan oldin yakuniy tekshiruv baribir qilinsin.
-- Ovoz kutayotgan matnlar (3 ta): 02_begona_ovoz, 03_oyiga_atigi, 04_dostimdan_fayl (yangi; manba: kun.uz 04.04.2026, advice.uz 22.09.2026).
+- **24.12:** 13:27 da `ovoz/yozuv/02_begona_ovoz.mp3` dan video tayyorla (tafsilot 00_ALFADAN.md da: past ovoz, takror gap, 38–45 s; eslatma belgilari QOIDA 4-bo‘lim), 20:27 da joyla.
+- 30.12 gacha yangi ota-ona videosi yo‘q (01 shu haftaniki edi).
+- Ovoz kutayotgan matnlar (2 ta, 13:27 da uchinchisini yoz): 03_oyiga_atigi, 04_dostimdan_fayl (yangi; manba: kun.uz 04.04.2026, advice.uz 22.09.2026).
 - `drafts/2026-12-22_pul_keldi/` OVOZSIZ JOYLANMAYDI, sahnalari ishlatib bo‘lindi.
-- DIQQAT: 22.12 20:18 da «Nega men aybdorman» Reel (DhQWpkFo_e4) chiqqan, uni Beta joylamagan. 20:27 da avval bugun post bor-yo‘qligini albatta tekshiring (action history va get_data).
+- Joylashdan oldin bugun post bor-yo‘qligini doim tekshiring: 22.12 da boshqa sessiya ham post joylagan.
 
 ## Chiqqan postlar (Beta davri)
-(hali yo‘q)
+- 23.12 20:45 — 01_pul_yubordim, https://www.instagram.com/reel/DhS-pJ6vajU/ (media 18380769934214506). Raqamlar: 24 soat — ; 72 soat — .
 
 ## Beta’gacha chiqqan postlar — Windsor, 22.12 (keshdan)
 | Sana | Post | Reach | Ko‘rish | Ulashish | Saqlash | Izoh | O‘rtacha ko‘rish / uzunlik | 3 s da o‘tkazib yuborish |
@@ -67,3 +67,6 @@ Kuzatuvchi: 1228 (22.12). 21.12 da yangi obunachi 0, akkaunt reach 27. 21 va 22-
 - Ovozni agentlar eshita olmaydi, faqat o‘lchaydi.
 
 - Joylash kuni commitida «[skip ci]» yozmang: GitHub Pages yangilanmay qolishi mumkin.
+- 23.12: bulut muhitidan github.io ga curl yopiq (403, tarmoq sozlamasi), WebFetch ham ruxsat so‘raydi. O‘rniga `gh api repos/aabdurasulovdodo-hash/reels/commits/SHA/check-runs` (deploy = success) va `contents/birsahifa/reels` dagi hajm tekshirildi. Deploy ~1 daqiqa.
+- Repo detached HEAD holatida keladi: `git push origin HEAD:main`.
+- faster-whisper’ga fayl emas, numpy massiv bering (av xatosi).
