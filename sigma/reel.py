@@ -16,7 +16,15 @@ Optional per-scene keys in script.json (defaults = current look):
   chat_prompt: "prompt_mode": "type" (default, typed letter by letter) or "full" (whole prompt
                large and visible from the first frame, held for the scene, no typing),
                "prompt_highlight": [phrases marked one after another; "full" mode only]
-Optional cover.json keys: "icon": "doc" (default, CV sheet) | "chat" (speech bubbles),
+  hook: "stamp_text" (text card under the headline) + "stamp" (short verdict, e.g. "AI", slammed
+        onto that card as a red rubber stamp), "highlight_tone": "error" (red instead of mint);
+        "stamp_title" instead of "stamp_text": generic document (title + blank placeholder lines)
+  puzzle: "sentence_stat" / "fixed_stat": number 0..100 -> that card becomes a big count-up "N%"
+          with a 10-dot bar (1 dot = 10%) and the text beside it; "sentence_tone" / "fixed_tone":
+          "error" (red), "ok" (mint, default for fixed) or "neutral" (violet, default for sentence);
+          "fixed_at": seconds after the cut when the solution card appears (default 0.27)
+Optional cover.json keys: "icon": "doc" (default, CV sheet) | "chat" (speech bubbles) |
+  "question" (text sheet with a "?" badge),
   "sub_highlight": [words coloured mint in the subtitle] (default ["bepul", "prompt"]).
 
 Scene types: hook, chat_prompt (prompt_text), chat_answer (answer_lines), tip, cta,
@@ -345,15 +353,22 @@ class Scene:
 
 
 class HookScene(Scene):
+    STAMP_AT = 0.75                           # the stamp lands here (s after the cut)
+
     def __init__(self, d, idx, ctx):
         super().__init__(d, idx, ctx)
+        self.hcolor = RED if d.get("highlight_tone") == "error" else MINT
+        self.stamp = None
+        if d.get("stamp") and (d.get("stamp_text") or d.get("stamp_title")):
+            self.build_stamp(d)
+            return
         text = strip_emoji(d["headline"])
         hl = [w for w in re.findall(r"\w+", text) if w.isdigit()]
         hl += [w for w in ("bepul", "daqiqada") if w in text.lower()]
         hl += d.get("highlight", [])
         top = SAFE_T + 90
         bot = (self.sub.y if self.sub else SAFE_B) - 60
-        tb = fit_block(tokenize(text, WHITE, hl), "extrabold", 112, CW, (bot - top) - 90,
+        tb = fit_block(tokenize(text, WHITE, hl, self.hcolor), "extrabold", 112, CW, (bot - top) - 90,
                        lh=1.06, max_lines=5, min_size=60)
         c = Canvas(CW, tb.height + 8)
         c.block(tb, 0, 0, align="center")
@@ -364,7 +379,79 @@ class HookScene(Scene):
         u.gradient_bar(0, 0, 240, 12)
         self.under = u.sprite((W - 240) / 2, y0 + tb.height + 44)
 
+    # -- verdict stamp over a text card ----------------------------------------
+    def build_stamp(self, d):
+        tb = fit_block(tokenize(strip_emoji(d["headline"]), WHITE, d.get("highlight"), self.hcolor),
+                       "extrabold", 84, CW, 300, lh=1.08, max_lines=4, min_size=54)
+        c = Canvas(CW, 300)
+        c.block(tb, 0, (300 - tb.height) / 2, align="center")
+        self.title = c.sprite(SAFE_L, 350)
+        y, m = 690, 40
+        h = (self.sub.y if self.sub else SAFE_B) - 50 - y
+        c = Canvas(CW + 2 * m, h + 2 * m)
+        c.rrect((m, m + 12, m + CW, m + h + 12), 40, (0, 0, 0), alpha=0.45, blur=16)
+        c.rrect((m, m, m + CW, m + h), 40, CARD_FILL, outline=CARD_LINE)
+        self.sheet = c.sprite(SAFE_L - m, y - m)
+        c = Canvas(CW, h)
+        self.doc_title = None
+        if d.get("stamp_title"):              # title stays readable, the rest are blank lines
+            ttb = fit_block(tokenize(strip_emoji(d["stamp_title"]), WHITE), "bold", 58, CW - 80, 80,
+                            max_lines=1, min_size=36)
+            tc = Canvas(CW, 90)
+            tc.block(ttb, 40, (90 - ttb.height) / 2, align="center")
+            self.doc_title = tc.sprite(SAFE_L, y + 24)
+            n = int((h - 150 - 30) // 56)
+            for i in range(n):
+                w = (CW - 100) * (0.55 if i == n - 1 else (1, 0.93, 0.97)[i % 3])
+                c.rrect((50, 146 + i * 56, 50 + w, 146 + i * 56 + 20), 10, MUTED, alpha=0.6)
+        else:
+            body = fit_block([(w, WHITE) for w in strip_emoji(d["stamp_text"]).split()], "bold", 84,
+                             CW - 80, h - 80, lh=1.2, max_lines=7, min_size=44)
+            c.block(body, 40, (h - body.height) / 2, align="center")
+        self.body = c.sprite(SAFE_L, y)
+        c = Canvas(CW + 2 * m, h + 2 * m)
+        c.rrect((m, m, m + CW, m + h), 40, outline=RED, width=4)
+        self.edge = c.sprite(SAFE_L - m, y - m)
+        self.scan_y0, self.scan_y1 = y + 16, y + h - 22
+        c = Canvas(CW - 24, 6)
+        c.rrect((0, 0, CW - 24, 6), 3, VIOLET_LIGHT)
+        self.scan = c.sprite(SAFE_L + 12, 0)
+        f = font("extrabold", 330)
+        word = strip_emoji(d["stamp"])
+        box = [v / SS_ for v in f.getbbox(word, anchor="la")]
+        w, bh = box[2] - box[0] + 130, box[3] - box[1] + 110
+        c = Canvas(w + 2 * m, bh + 2 * m)
+        c.rrect((m, m, m + w, m + bh), 44, (52, 20, 44), alpha=0.95, outline=RED, width=16)
+        c.rrect((m + 28, m + 28, m + w - 28, m + bh - 28), 24, outline=RED, width=5)
+        c.text((m + 65 - box[0], m + 55 - box[1]), word, f, RED)
+        c.im = c.im.convert("RGBa").rotate(9, Image.BICUBIC, expand=True).convert("RGBA")
+        c.w, c.h = round(c.im.size[0] / SS_), round(c.im.size[1] / SS_)
+        self.stamp = c.sprite((W - c.w) / 2, y + (h - c.h) / 2 + (52 if self.doc_title else 0))
+
+    def draw_stamp(self, fr, lt):
+        paste(fr, self.title)
+        hit = lt - self.STAMP_AT
+        dx = dy = 0.0
+        if 0 <= hit < 0.3:                    # short shake of the sheet on impact
+            a = 12 * (1 - hit / 0.3)
+            dx, dy = a * math.sin(hit * 75), a * math.cos(hit * 60)
+        paste(fr, self.sheet, dx=dx, dy=dy)
+        paste(fr, self.body, 1 - 0.6 * e_out(hit / 0.15), dx=dx, dy=dy)
+        paste(fr, self.doc_title, dx=dx, dy=dy)
+        if hit < 0:                           # a plain line reads the text before the verdict
+            k = e_inout(lt / self.STAMP_AT)
+            paste(fr, self.scan, dy=self.scan_y0 + (self.scan_y1 - self.scan_y0) * k)
+        else:
+            paste(fr, self.edge, dx=dx, dy=dy)
+        ks = clamp((hit + 0.13) / 0.13)       # falls in and lands exactly at STAMP_AT
+        pulse = 0.025 * math.sin((hit - 0.9) * 4) if hit > 0.9 else 0
+        paste(fr, self.stamp, ks, dx=dx, dy=dy, scale=1 + 0.9 * (1 - ks * ks) + pulse)
+        paste(fr, self.sub)
+
     def draw(self, fr, t, enter):
+        if self.stamp is not None:
+            self.draw_stamp(fr, t - self.ts)
+            return
         lt = t - self.ts          # title at full opacity from the first frame, small settle only
         paste(fr, self.title, scale=0.96 + 0.04 * e_out(lt / 0.4))
         paste(fr, self.under, crop_w=0.35 + 0.65 * e_out(lt / 0.4))
@@ -832,11 +919,70 @@ def tag_pill(c, x, y, label, color, h=60, size=32):
     return tw + 48
 
 
+TONES = {"error": RED, "ok": MINT, "neutral": VIOLET_LIGHT}
+
+
+class StatCard:
+    """Card with a big count-up percentage, its text beside it and a 10-dot bar (1 dot = 10%)."""
+    PAD, NUM_W, DOT, COUNT, START = 40, 330, 44, 0.4, 0.8   # count-up: 80% -> 100% in 0.4 s
+
+    def __init__(self, text, value, y, h, tone):
+        self.value, self.col = clamp(float(value), 0, 100), TONES[tone]
+        m, inner = 40, CW - 2 * self.PAD
+        c = Canvas(CW + 2 * m, h + 2 * m)
+        c.rrect((m, m + 12, m + CW, m + h + 12), 40, (0, 0, 0), alpha=0.45, blur=16)
+        c.rrect((m, m, m + CW, m + h), 40, CARD_FILL)
+        c.rrect((m, m, m + CW, m + h), 40, self.col, alpha=0.14, outline=self.col, width=4)
+        row = h - 3 * 30 - self.DOT               # height of the number + text row
+        # keep "9 foizini" together
+        toks = [(w, WHITE) for w in re.sub(r"(\d) ", "\\1\u00a0", strip_emoji(text)).split(" ") if w]
+        tb = fit_block(toks, "bold", 60, inner - self.NUM_W - 24, row, lh=1.16, max_lines=5,
+                       min_size=36)
+        c.block(tb, m + self.PAD + self.NUM_W + 24, m + 30 + (row - tb.height) / 2)
+        dot_y = m + h - 30 - self.DOT
+        gap = (inner - 10 * self.DOT) / 9
+        xs = [i * (self.DOT + gap) for i in range(10)]
+        for x in xs:
+            c.ellipse((m + self.PAD + x, dot_y, m + self.PAD + x + self.DOT, dot_y + self.DOT),
+                      WHITE, alpha=0.15)
+        self.base = c.sprite(SAFE_L - m, y - m)
+        c = Canvas(inner, self.DOT)
+        for x in xs:
+            c.ellipse((x, 0, x + self.DOT, self.DOT), self.col)
+        self.dots, self.xs = c.sprite(SAFE_L + self.PAD, y + h - 30 - self.DOT), xs
+        size = 190                                # one size for the whole count-up
+        while max(text_w(font("extrabold", size), f"{n}%")      # widest value on the way up
+                  for n in range(int(round(self.value)) + 1)) > self.NUM_W:
+            size -= 2
+        self.f, self.nx, self.ny, self.row, self.cache = \
+            font("extrabold", size), SAFE_L + self.PAD, y + 30, row, {}
+
+    def number(self, n):
+        if n not in self.cache:
+            c = Canvas(self.NUM_W + 20, self.row)
+            box = self.f.getbbox("0", anchor="la")
+            c.text((0, self.row / 2 - (box[1] + box[3]) / 2 / SS_), f"{n}%", self.f, self.col)
+            self.cache[n] = c.sprite(self.nx, self.ny)
+        return self.cache[n]
+
+    def draw(self, fr, lt, alpha=1.0, dy=0.0):
+        """lt: seconds since this card appeared."""
+        v = self.value * (self.START + (1 - self.START) * e_out(lt / self.COUNT))
+        paste(fr, self.base, alpha, dy=dy)
+        paste(fr, self.number(int(round(v))), alpha, dy=dy)
+        i = min(9, int(v / 10))
+        w = int(round(self.xs[i] + self.DOT * (v / 10 - i)))
+        if w >= 1:
+            paste(fr, Sprite(self.dots.img.crop((0, 0, w, self.DOT)), self.dots.x, self.dots.y),
+                  alpha, dy=dy)
+
+
 class PuzzleScene(Scene):
     """Find-the-mistake card; with "fixed" the same card gets the solution under it."""
     LABEL_Y, LABEL_H = 360, 150
     CARD_Y, CARD_H = 545, 330                 # sentence card: identical in both variants
     FIX_Y, FIX_H = 915, 290
+    STAT_H, STAT2_H = 370, 410                # stat card with a reason under it / one of two
     REASON_Y, REASON_H = 1240, 160
     PAD = 40
 
@@ -853,7 +999,15 @@ class PuzzleScene(Scene):
         sent = strip_emoji(d.get("sentence", ""))
         stb = fit_block([(w, WHITE) for w in sent.split()], "bold", 116, inner,
                         self.CARD_H - 50, lh=1.14, max_lines=4, min_size=48)
-        wrong = self.find_words(stb, d.get("wrong_word", "")) if self.solved else []
+        wrong = self.find_words(stb, d["wrong_word"]) if self.solved and d.get("wrong_word") else []
+        self.sent_stat = self.fix_stat = None
+        self.fix_at = float(d.get("fixed_at", 0.27))
+        if d.get("sentence_stat") is not None:
+            wrong = []
+            both = d.get("fixed_stat") is not None and not d.get("reason")
+            self.sent_stat = StatCard(sent, d["sentence_stat"], self.CARD_Y,
+                                      self.STAT2_H if both else self.CARD_H,
+                                      d.get("sentence_tone", "neutral"))
         self.card = self.sentence_card(stb, self.CARD_Y, self.CARD_H, CARD_LINE)
         self.card_wrong = self.strike = None
         if wrong:
@@ -868,12 +1022,26 @@ class PuzzleScene(Scene):
             ftb = fit_block([(w, MINT) for w in fixed.split(" ") if w], "bold", stb.size,
                             inner, self.FIX_H - 40, lh=1.14, max_lines=4, min_size=48)
             self.fix = self.sentence_card(ftb, self.FIX_Y, self.FIX_H, MINT)
+            reason_y = self.REASON_Y
+            if d.get("fixed_stat") is not None:
+                two = self.sent_stat is not None and not d.get("reason")
+                self.fix_stat = StatCard(d["fixed"], d["fixed_stat"],
+                                         self.CARD_Y + self.STAT2_H + 40 if two else self.FIX_Y,
+                                         self.STAT2_H if two else self.STAT_H,
+                                         d.get("fixed_tone", "ok"))
+                reason_y += self.STAT_H - self.FIX_H
             if d.get("reason"):
-                rtb = fit_block(tokenize(strip_emoji(d["reason"]), WHITE), "semibold", 50, CW,
+                rtoks = tokenize(strip_emoji(d["reason"]), WHITE)
+                if self.fix_stat:                 # the source stays on one line
+                    glued = strip_emoji(d["reason"]).split("Manba: ")
+                    rtoks = [(w, WHITE) for w in glued[0].split()]
+                    rtoks += [("Manba: ".replace(" ", "\u00a0") + g.strip().replace(" ", "\u00a0"), WHITE)
+                              for g in glued[1:]]
+                rtb = fit_block(rtoks, "semibold", 50, CW,
                                 self.REASON_H, lh=1.28, max_lines=3, min_size=34)
                 c = Canvas(CW, self.REASON_H)
                 c.block(rtb, 0, 0, align="center")
-                self.reason = c.sprite(SAFE_L, self.REASON_Y)
+                self.reason = c.sprite(SAFE_L, reason_y)
         else:
             c = Canvas(300, 300)
             c.ellipse((50, 58, 250, 258), VIOLET, alpha=0.45, blur=22)
@@ -922,8 +1090,11 @@ class PuzzleScene(Scene):
     def draw(self, fr, t, enter):
         lt = t - self.ts
         paste(fr, self.label)
-        if not self.solved:
+        if self.sent_stat:
+            self.sent_stat.draw(fr, lt)
+        else:
             paste(fr, self.card)
+        if not self.solved:
             paste(fr, self.q, scale=1 + 0.07 * math.sin(lt * 2 * math.pi / 0.9))
             paste(fr, self.bar[0])
             w = int(CW * clamp(1 - lt / (self.te - self.ts)))
@@ -932,16 +1103,18 @@ class PuzzleScene(Scene):
                 fr.paste(im, (SAFE_L, int(self.bar[1].y)), im.getchannel("A"))
             return
         k = e_out((lt + 0.03) / 0.25)      # already striking on the first frame
-        paste(fr, self.card)
         if self.card_wrong:
             paste(fr, self.card_wrong, k)
             for sprite in self.strike:
                 if k > 0:
                     im = sprite.img.crop((0, 0, max(1, int(sprite.img.size[0] * k)), 12))
                     paste(fr, Sprite(im, sprite.x, sprite.y))
-        kf = e_out((lt - 0.27) / 0.2)
-        paste(fr, self.fix, kf, dy=(1 - kf) * 30)
-        kr = e_out((lt - 0.7) / 0.25)
+        kf = e_out((lt - self.fix_at) / 0.2)
+        if self.fix_stat:
+            self.fix_stat.draw(fr, lt - self.fix_at, kf, dy=(1 - kf) * 30)
+        else:
+            paste(fr, self.fix, kf, dy=(1 - kf) * 30)
+        kr = e_out((lt - self.fix_at - 0.43) / 0.25)
         paste(fr, self.reason, kr, dy=(1 - kr) * 20)
 
 
@@ -1213,6 +1386,21 @@ def chat_icon(c, y, icon_h):
     c.rrect((x + 110, b - 62, x + 192, b - 50), 6, NAVY_TOP)
 
 
+def question_icon(c, y, icon_h):
+    """Plain text sheet with a round "?" badge."""
+    dx, dw, dh = W / 2 - 85, 160, icon_h - 10
+    c.rrect((dx - 30, y + 10, dx + dw + 30, y + dh + 30), 40, VIOLET, alpha=0.30, blur=30)
+    c.rrect((dx, y, dx + dw, y + dh), 22, (30, 40, 86), outline=(90, 104, 170), width=2.5)
+    for i, w in enumerate((1, 0.85, 1, 0.6, 0.45)):
+        ly = y + 32 + i * 30
+        c.rrect((dx + 24, ly, dx + 24 + (dw - 48) * w, ly + 10), 5, WHITE if i == 0 else MUTED,
+                alpha=0.9 if i == 0 else 0.6)
+    bx, by, r_ = dx + dw - 2, y + dh - 46, 58
+    c.ellipse((bx - r_ - 7, by - r_ - 7, bx + r_ + 7, by + r_ + 7), NAVY_TOP)
+    c.ellipse((bx - r_, by - r_, bx + r_, by + r_), VIOLET)
+    c.text((bx, by + 1), "?", font("extrabold", 82), WHITE, anchor="mm")
+
+
 def render_cover(cover, dars, path):
     old = rd.H
     rd.H = H
@@ -1245,7 +1433,7 @@ def render_cover(cover, dars, path):
         if total <= bot - top and tb.width() <= CW:
             break
     y = top + (bot - top - total) / 2
-    (chat_icon if cover.get("icon", "doc") == "chat" else doc_icon)(c, y, icon_h)
+    {"chat": chat_icon, "question": question_icon}.get(cover.get("icon"), doc_icon)(c, y, icon_h)
     y += icon_h + 56
     c.block(tb, SAFE_L, y, align="center")
     y += tb.height + 50

@@ -1,0 +1,22 @@
+AQSh Konstitutsiyasini AI yozganmi? 2023-yilda GPTZero detektori uning bir qismini “AI yozgan bo‘lsa kerak” degan 👇
+
+Konstitutsiya matni esa 1787-yilda yozilgan. 2023-yildan yana ikkita misol:
+
+1. OpenAI o‘z detektorini 20-iyulda aniqligi pastligi sabab yopdi. U AI yozgan matnlarning atigi 26 foizini topgan, odam yozgan matnlarning 9 foizini esa xato “AI” degan.
+2. Tadqiqotda ona tili ingliz bo‘lmagan odamlar yozgan 91 ta inshoni 7 ta detektor tekshirgan. O‘rtacha 61 foizi xato ravishda “AI yozgan” deb topilgan.
+
+Bular 2023-yilgi holatlar, bugungi detektorlar boshqacha ishlashi mumkin. Lekin xulosa oddiy: detektor natijasining o‘zi isbot emas.
+
+Talabalarga 2 ta maslahat:
+1. Matnni boshidan Google Docs’da yozing: versiyalar tarixi (Version history) matn qanday yozilganini ko‘rsatadi.
+2. Qoralama va manbalaringizni saqlab qo‘ying.
+
+AI ishlatgan bo‘lsangiz, buni ochiq ayting va o‘qituvchingiz qoidasiga amal qiling.
+
+Manbalar: Ars Technica (2023); OpenAI (2023); Liang va boshqalar, Patterns (2023).
+
+📌 Saqlab qo‘ying, insho yoki kurs ishi yozganda kerak bo‘ladi
+📤 Talaba do‘stingizga yuboring
+💬 Keyingi mavzu qanday bo‘lsin? Izohda yozing
+
+#suniyintellekt #talaba #kursishi #chatgpt #aiuz

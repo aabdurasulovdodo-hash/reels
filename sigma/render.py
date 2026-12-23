@@ -4,10 +4,17 @@
 Usage:  python3 sigma/render.py <draft_dir> --dars N
 Reads <draft_dir>/slides.json, writes <draft_dir>/slide_01.jpg ... (1080x1350, RGB, q92).
 
-Slide types: cover {title, subtitle, highlight?}, tool {num,title,url,use,free,prompt,note?},
-cta {title, subtitle, note?, highlight?}, prompts {title, items: [{num,title,prompt} x2]}
-([bracketed] placeholders are coloured mint; text that cannot fit raises ValueError).
-Anything else is rendered as a generic text slide.
+Slide types:
+  cover    {title, subtitle, highlight?, confetti?}   confetti: true = festive spark dots
+  tool     {num, title, url, use, free, prompt, note?}
+  prompts  {title, items: [{num, title, prompt} x2]}
+  compare  {title, bad, good, why?}                   YOMON / YAXSHI prompt cards + closing remark
+  facts    {title, items: [{big, text, source} x3]}   research cards, source is always >= 26px
+  cta      {title, subtitle, note?, highlight?}
+  text     {title, subtitle | text}                   plain text slide
+[bracketed] placeholders are mint in prompts and compare.good. In prompts, compare and facts,
+text that cannot fit raises ValueError. An unknown or missing type raises ValueError before
+any image is written.
 """
 import argparse
 import json
@@ -33,6 +40,11 @@ VIOLET = (139, 92, 246)     # #8b5cf6
 VIOLET_LIGHT = (167, 139, 250)
 WHITE = (255, 255, 255)
 MUTED = (170, 179, 209)     # #aab3d1
+RED = (255, 107, 122)       # "bad example" accent
+RED_CARD = (50, 27, 56)     # red-tinted navy
+RED_LINE = (112, 52, 82)
+MINT_CARD = (17, 47, 72)    # mint-tinted navy
+MINT_LINE = (32, 104, 112)
 HANDLE = "@har_kuni_ai_uz"
 
 CONTENT_TOP = 196           # below header
@@ -125,7 +137,7 @@ class TextBlock:
 
     def __init__(self, tokens, weight, size, maxw, lh=1.22, max_lines=None, min_size=None,
                  track=0):
-        self.weight, self.maxw, self.lh = weight, maxw, lh
+        self.weight, self.maxw, self.lh, self.tokens = weight, maxw, lh, tokens
         min_size = min_size or size * 0.6
         s = size
         while True:
@@ -291,6 +303,60 @@ def fits(blocks, top=CONTENT_TOP, bot=CONTENT_BOT):
     return sum(b[0] for b in blocks) + sum(b[2] for b in blocks[:-1]) <= bot - top
 
 
+def draw_confetti(img, avoid, seed=2027, count=30):
+    """Sparse festive dots, dashes and sparks that keep clear of the `avoid` boxes (1x px)."""
+    rng = np.random.default_rng(seed)
+    d = ImageDraw.Draw(img, "RGBA")
+    colors = [MINT, VIOLET_LIGHT, WHITE, VIOLET]
+    placed = []
+    for _ in range(6000):
+        if len(placed) >= count:
+            break
+        x, y = rng.uniform(24, W - 24), rng.uniform(24, H - 24)
+        # dense in the top-right corner, fading out towards the title
+        near = max(0.0, 1 - float(np.hypot((W - x) / 950, y / 800)))
+        if rng.random() > near:
+            continue
+        size = rng.uniform(4, 8) + 4 * near
+        gap = size + 22
+        if any(a - gap < x < c + gap and b - gap < y < e + gap for a, b, c, e in avoid):
+            continue
+        if any(np.hypot(x - u, y - v) < 62 for u, v in placed):
+            continue
+        kind, ang = len(placed) % 4, rng.uniform(0, np.pi)
+        fill = colors[int(rng.integers(len(colors)))] + (int(120 + 110 * min(1, near * 1.6)),)
+        placed.append((x, y))
+        if kind == 1:        # short paper strip
+            dx, dy = np.cos(ang), np.sin(ang)
+            a, b = size * 1.3, size * 0.45
+            pts = [(a, b), (a, -b), (-a, -b), (-a, b)]
+            d.polygon([(p(x + u * dx - v * dy), p(y + u * dy + v * dx)) for u, v in pts],
+                      fill=fill)
+        elif kind == 3:      # four-point spark
+            pts = [(size * (1.7 if k % 2 == 0 else 0.42), k * np.pi / 4) for k in range(8)]
+            d.polygon([(p(x + r * np.cos(t)), p(y + r * np.sin(t))) for r, t in pts], fill=fill)
+        else:                # dot
+            r = size * 0.62
+            d.ellipse([p(x - r), p(y - r), p(x + r), p(y + r)], fill=fill)
+
+
+def accent_card(img, d, y, h, accent, fill=CARD, line=CARD_LINE, border=8):
+    """Full-width rounded card with a coloured left edge."""
+    from PIL import ImageChops
+    rrect(d, (M, y, W - M, y + h), 28, fill=fill, outline=line, width=1.5)
+    m = Image.new("L", img.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle([p(M), p(y), p(W - M), p(y + h)], radius=p(28), fill=255)
+    strip = Image.new("L", img.size, 0)
+    ImageDraw.Draw(strip).rectangle([p(M), p(y), p(M + border), p(y + h)], fill=255)
+    img.paste(Image.new("RGB", img.size, accent), (0, 0), ImageChops.multiply(m, strip))
+
+
+def block_ok(b, max_lines=None):
+    """True when no single word is wider than the block and the line limit is respected."""
+    return (all(text_w(b.font, w) <= b.maxw for w, _ in b.tokens)
+            and (max_lines is None or len(b.lines) <= max_lines))
+
+
 # ---------------------------------------------------------------- slides
 CW = W - 2 * M   # content width = 900
 
@@ -361,6 +427,19 @@ def render_cover(img, d, s, tools):
             blocks.append((chips_h, draw_chips, 0))
         if fits(blocks):
             break
+    if s.get("confetti"):
+        # same positions as the real stack() call below, recorded without drawing
+        ys = []
+        stack([(b[0], ys.append, b[2]) for b in blocks], max_extra=30)
+        sp = text_w(tb.font, " ")
+        avoid = [(M, ys[0] + i * tb.line_h,
+                  M + sum(text_w(tb.font, w) + sp for w, _ in ln), ys[0] + (i + 1) * tb.line_h)
+                 for i, ln in enumerate(tb.lines)]
+        avoid.append((M, ys[1], M + 180, ys[1] + 10))
+        avoid += [(M, y, W - M, y + b[0]) for y, b in list(zip(ys, blocks))[2:]]
+        avoid += [(M, M, M + 220, M + 58), (W - M - 110, M, W - M, M + 58),
+                  (M, H - M - 40, W - M, H - M + 10)]
+        draw_confetti(img, avoid)
     stack(blocks, max_extra=30)
 
 
@@ -593,6 +672,108 @@ def render_prompts(img, d, s):
     stack(blocks, max_extra=20)
 
 
+def render_compare(img, d, s):
+    """Weak prompt (small red card) against a specific one (large mint card), then `why`."""
+    title = strip_emoji(s.get("title", ""))
+    bad, good = strip_emoji(s.get("bad", "")), strip_emoji(s.get("good", ""))
+    why = strip_emoji(s.get("why", "") or "")
+    if not (title and bad and good):
+        raise ValueError("compare slide: 'title', 'bad' and 'good' are required")
+    border, ic, head_gap = 8, 44, 20
+    for scale in [i / 100 for i in range(100, 68, -2)]:
+        pad = 38 * max(scale, 0.8)
+        inner_w = CW - border - 2 * pad
+        tb = simple(title, "extrabold", 68 * scale, CW, lh=1.1, max_lines=2, min_size=48)
+        bb = simple(bad, "medium", max(30, 36 * scale), inner_w, (226, 205, 220), lh=1.36,
+                    min_size=30)
+        gb = PromptBlock(good, "medium", max(32, 42 * scale), inner_w, lh=1.38, min_size=32)
+        blocks = [
+            (tb.height, lambda y: tb.draw(d, M, y), 44),
+            (2 * pad + ic + head_gap + bb.height,
+             lambda y: draw_card(y, bb, "YOMON", RED, RED_CARD, RED_LINE), 28),
+            (2 * pad + ic + head_gap + gb.height,
+             lambda y: draw_card(y, gb, "YAXSHI", MINT, MINT_CARD, MINT_LINE), 36),
+        ]
+        ok = block_ok(tb, 2) and block_ok(bb) and block_ok(gb)
+        if why:
+            wb = simple(why, "medium", max(30, 36 * scale), CW - 50, MUTED, lh=1.32, min_size=30)
+            ok = ok and block_ok(wb)
+
+            def draw_why(y):
+                info_dot(d, M, y + (wb.size * 1.2 - 30) / 2 + 1, 30)
+                wb.draw(d, M + 50, y)
+            blocks.append((wb.height, draw_why, 0))
+        ok = ok and fits(blocks)
+        if ok:
+            break
+    if not ok:
+        raise ValueError(f"compare slide {title!r}: text does not fit, shorten it")
+
+    def draw_card(y, body, label, accent, fill, line):
+        accent_card(img, d, y, 2 * pad + ic + head_gap + body.height, accent, fill, line, border)
+        x, cy = M + border + pad, y + pad + ic / 2
+        cx, k = x + ic / 2, ic * 0.17
+        d.ellipse([p(x), p(cy - ic / 2), p(x + ic), p(cy + ic / 2)], fill=accent)
+        if accent == RED:
+            strokes = [[(-k, -k), (k, k)], [(-k, k), (k, -k)]]
+        else:
+            strokes = [[(-k * 1.25, k * 0.1), (-k * 0.3, k), (k * 1.3, -k * 0.85)]]
+        for st in strokes:
+            pts = [(p(cx + u), p(cy + v)) for u, v in st]
+            d.line(pts, fill=NAVY_TOP, width=p(4.4), joint="curve")
+            for u, v in (pts[0], pts[-1]):
+                d.ellipse([u - p(2.2), v - p(2.2), u + p(2.2), v + p(2.2)], fill=NAVY_TOP)
+        fl, lx = font("bold", 30), x + ic + 16
+        for ch in label:
+            d.text((p(lx), p(cy)), ch, font=fl, fill=accent, anchor="lm")
+            lx += text_w(fl, ch) + 2.2
+        body.draw(d, x, y + pad + ic + head_gap)
+
+    stack(blocks, max_extra=24)
+
+
+def render_facts(img, d, s):
+    """Slide title + research cards: big figure, explanation, small source line."""
+    items = s.get("items") or []
+    title = strip_emoji(s.get("title", ""))
+    if not items or any(not it.get(k) for it in items for k in ("big", "text", "source")):
+        raise ValueError(f"facts slide {title!r}: every item needs 'big', 'text' and 'source'")
+    border, gap = 8, 18
+    for scale in [i / 100 for i in range(100, 74, -2)]:
+        pad = 32 * max(scale, 0.8)
+        inner_w = CW - border - 2 * pad
+        # the title shrinks less than the cards so it matches the neighbouring slides
+        tb = simple(title, "extrabold", 68 * max(scale, 0.94), CW, lh=1.1, max_lines=2, min_size=48)
+        cards, ok = [], block_ok(tb, 2)
+        for i, it in enumerate(items):
+            bb = simple(strip_emoji(it["big"]), "extrabold", 60 * scale, inner_w,
+                        MINT if i % 2 == 0 else VIOLET_LIGHT, lh=1.1, max_lines=1, min_size=44)
+            xb = simple(strip_emoji(it["text"]), "medium", max(30, 40 * scale), inner_w,
+                        lh=1.32, min_size=30)
+            sb = simple(strip_emoji(it["source"]), "regular", max(26, 28 * scale), inner_w,
+                        MUTED, lh=1.3, max_lines=2, min_size=26)
+            ok = ok and block_ok(bb, 1) and block_ok(xb) and block_ok(sb, 2)
+            cards.append((bb, xb, sb, 2 * pad + bb.height + 8 + xb.height + 12 + sb.height))
+        blocks = [(tb.height, lambda y: tb.draw(d, M, y), 34)]
+        blocks += [(c[3], lambda y, i=i, c=c: draw_card(y, i, c), gap)
+                   for i, c in enumerate(cards)]
+        ok = ok and fits(blocks)
+        if ok:
+            break
+    if not ok:
+        raise ValueError(f"facts slide {title!r}: text does not fit, shorten it")
+
+    def draw_card(y, i, card):
+        bb, xb, sb, h = card
+        accent_card(img, d, y, h, MINT if i % 2 == 0 else VIOLET, border=border)
+        x, y = M + border + pad, y + pad
+        bb.draw(d, x, y)
+        xb.draw(d, x, y + bb.height + 8)
+        sb.draw(d, x, y + bb.height + 8 + xb.height + 12)
+
+    stack(blocks, max_extra=16)
+
+
 def render_generic(img, d, s):
     tb = simple(strip_emoji(s.get("title", "")), "extrabold", 88, CW, lh=1.1, max_lines=4)
     bb = simple(strip_emoji(s.get("subtitle", s.get("text", ""))), "regular", 40, CW, MUTED,
@@ -602,11 +783,18 @@ def render_generic(img, d, s):
 
 
 # ---------------------------------------------------------------- main
+SLIDE_TYPES = ("cover", "tool", "prompts", "compare", "facts", "cta", "text")
+
+
 def render(draft_dir, dars):
     with open(os.path.join(draft_dir, "slides.json"), encoding="utf-8") as fh:
         slides = json.load(fh)
     tools = [s for s in slides if s.get("type") == "tool"]
     total = len(slides)
+    for i, s in enumerate(slides, 1):
+        if s.get("type") not in SLIDE_TYPES:
+            raise ValueError(f"slide {i}: unknown type {s.get('type')!r}, "
+                             f"expected one of {', '.join(SLIDE_TYPES)}")
     out = []
     for i, s in enumerate(slides, 1):
         img = background(seed=i, variant="tr" if i % 2 else "tl")
@@ -620,7 +808,11 @@ def render(draft_dir, dars):
             render_cta(img, d, s)
         elif t == "prompts":
             render_prompts(img, d, s)
-        else:
+        elif t == "compare":
+            render_compare(img, d, s)
+        elif t == "facts":
+            render_facts(img, d, s)
+        else:  # "text"
             render_generic(img, d, s)
         draw_chrome(img, d, i, total, dars, show_hint=(t == "cover"))
         final = img.resize((W, H), Image.LANCZOS).convert("RGB")

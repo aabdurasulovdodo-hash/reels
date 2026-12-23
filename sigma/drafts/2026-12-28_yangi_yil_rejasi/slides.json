@@ -1,0 +1,91 @@
+[
+  {
+    "type": "cover",
+    "title": "Yangi yil rejangiz fevralda unutilmasin: 6\u00a0ta tayyor prompt",
+    "highlight": ["fevralda", "6"],
+    "confetti": true,
+    "subtitle": "2027-yil uchun. [Qavs] ichini to‘ldiring va ChatGPT, Gemini yoki Claude’ga yuboring."
+  },
+  {
+    "type": "compare",
+    "title": "Umumiy so‘rov — umumiy reja",
+    "bad": "Menga 2027-yil uchun reja tuz",
+    "good": "Maqsadim: [ingliz\u00a0tilida\u00a0suhbatlashish]. Hozirgi darajam: [A2]. Kuniga [20\u00a0daqiqa] vaqtim bor. Asosiy to‘sig‘im: [kechqurun\u00a0charchab\u00a0qolaman]. Shularga mos 4 haftalik reja tuz.",
+    "why": "Maqsad, daraja, vaqt va to‘siqni o‘zingiz ayting."
+  },
+  {
+    "type": "prompts",
+    "title": "Maqsadni tanlang",
+    "items": [
+      {
+        "num": 1,
+        "title": "Bitta asosiy maqsad",
+        "prompt": "2027-yil uchun maqsadlarim: [ro‘yxat]. Menga bittadan 5 ta savol ber, har safar javobimni kut. Oxirida bitta asosiy maqsadni tanlashga yordam ber va nega aynan shu ekanini tushuntir."
+      },
+      {
+        "num": 2,
+        "title": "“Qilmayman” o‘rniga “qilaman”",
+        "prompt": "“Qilmayman” degan maqsadlarim: [masalan, pulni behuda sarflamayman]. Har birini “qilaman” shaklidagi aniq harakatga aylantir. Har biriga 2 ta variant ber, tanlovni menga qoldir."
+      }
+    ]
+  },
+  {
+    "type": "prompts",
+    "title": "Rejani aniq qiling",
+    "items": [
+      {
+        "num": 3,
+        "title": "“Agar… unda…” rejasi",
+        "prompt": "Maqsadim: [har kuni 10 bet kitob o‘qish]. Kun tartibim: [qisqacha]. “Agar… bo‘lsa, unda… qilaman” shaklida 3 ta reja tuz. Qachon, qayerda va qanday qilishim aniq ko‘rinsin."
+      },
+      {
+        "num": 4,
+        "title": "Birinchi 4 hafta",
+        "prompt": "Maqsadim: [maqsad]. Hozirgi darajam: [daraja]. Kuniga vaqtim: [daqiqa]. Birinchi 4 haftaga reja tuz: har haftaga bitta kichik qadam va uni bajarganimni qanday bilishimni yoz."
+      }
+    ]
+  },
+  {
+    "type": "prompts",
+    "title": "Yarim yo‘lda to‘xtamang",
+    "items": [
+      {
+        "num": 5,
+        "title": "To‘siqlar va B reja",
+        "prompt": "Maqsadim: [maqsad]. Menga ko‘pincha shular xalaqit beradi: [to‘siqlar]. Har biriga oddiy yechim va B reja yoz: kunim og‘ir kelsa, 5 daqiqada nima qila olaman? Javobni jadvalda ber."
+      },
+      {
+        "num": 6,
+        "title": "Haftalik hisobot",
+        "prompt": "Bu haftalik rejam: [reja]. Bajardim: [nimalar]. Bajarolmadim: [nimalar va sababi]. Qisqa xulosa yoz, menga 2 ta savol ber va kelasi hafta uchun bitta o‘zgarish taklif qil."
+      }
+    ]
+  },
+  {
+    "type": "facts",
+    "title": "Tadqiqotlar nima deydi?",
+    "items": [
+      {
+        "big": "58,9% va 47,1%",
+        "text": "“Qilaman” shaklida maqsad qo‘yganlarning 58,9\u00a0foizi, “qilmayman” deganlarning 47,1\u00a0foizi o‘zini muvaffaqiyatli deb baholagan. 1\u00a0066\u00a0ishtirokchi.",
+        "source": "Oscarsson va boshqalar, PLOS ONE, 2020, Shvetsiya"
+      },
+      {
+        "big": "94 ta sinov",
+        "text": "“Agar… unda…” rejalari maqsadga erishishga yordam bergan: ta’siri o‘rtachadan kattagacha.",
+        "source": "Gollwitzer va Sheeran, 2006, tadqiqotlar sharhi"
+      },
+      {
+        "big": "66 kun",
+        "text": "Odat shakllanishiga o‘rtacha shuncha vaqt ketgan (18\u00a0kundan 254 kungacha). Bir marta o‘tkazib yuborish jiddiy ta’sir qilmagan.",
+        "source": "Lally va boshqalar, UCL, 2009"
+      }
+    ]
+  },
+  {
+    "type": "cta",
+    "title": "Saqlang va do‘stingizga yuboring",
+    "subtitle": "Eslatmalarni telefon taqvimiga o‘zingiz qo‘ying. Parol, karta raqami va boshqa maxfiy ma’lumotlarni AI’ga yozmang.",
+    "note": "2027-yildagi asosiy maqsadingiz nima? Izohda yozing"
+  }
+]
