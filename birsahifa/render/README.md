@@ -27,3 +27,7 @@ Files: `sdf.cpp` (3-D renderer, auto-compiled with g++ into /tmp), `engine.py` (
 * A: `"frame": "mid"` (closer angle), `"notebook": ["line", ...]` (open notebook on the table), track `call` 1 = phone at his ear, soft talking and nodding.
 * B: `"glow_phone": true` (lit phone in his hand), `"still": true` (stands), `"yaw"`, `"phase"` (which part of the street); tracks `read` 1 = eyes on the phone, `lower` 0..1 = phone lowered, `gx`.
 * C: tracks `zoom` (>1 = wider), `x` (camera shift). Lines shorter than 0.2 s or finished before 0 are treated as already written; the pen ignores them.
+
+## Added 2026-12-23
+* Set G: father and son side by side at the table. `frame`: wide | hands | face; `hand_back`: when the son's hand leaves the gift; `phase`: idle-motion offset; tracks gift, sit, hold (0..1), look_f, look_s (1 = at each other), mouth, smile, smile_s, sad, warm, push. Free text area in wide: y 200-450.
+* `sound_ovozli.py script.json voice.wav out.wav`: owner's voice + own music + effects, -16 LUFS; needs `"voice"` in script.json (written by the draft's `ovoz.py`).

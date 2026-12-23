@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Ovozli video uchun musiqa + effekt + ovoz (hammasi o'zimizniki).  python3 sound_ovozli.py script.json voice.wav out.wav
+Asboblar sound_pul_keldi.py dan olinadi. script.json da "voice": {"p1": [[t0, t1], ...]} bo'lsin. Musiqa ovozdan ~10 dB past, gap paytida yana biroz pasayadi."""
+import sys, os, json
+SCRIPT, VOICE, OUT = sys.argv[1:4]; HERE = os.path.dirname(os.path.abspath(__file__))
+src = open(os.path.join(HERE, 'sound_pul_keldi.py')).read(); cut = lambda a, b: src[src.index(a):src.index(b)]
+import numpy as np, subprocess, re
+from scipy import signal
+from scipy.io import wavfile
+from scipy.ndimage import minimum_filter1d
+SR = 48000; S = json.load(open(SCRIPT)); DUR = float(S['duration']); N = int(round(DUR * SR)); PAD = SR * 4; SH = S['shots']
+for i, s in enumerate(SH): s['e'] = s.get('end', SH[i + 1]['start'] if i + 1 < len(SH) else DUR)
+exec(cut('# ---------- helpers', '# ---------- cues')); exec(cut('# ================= effects', 'stem = {}; last')); exec(cut('# ---------- ambiences', "fx['amb'] = ")); exec(cut('def mtof', 'A0 = next')); exec(cut('def limit', 'gain = .16'))
+inside = spans(lambda s: s['set'] != 'B'); WI, WO = window(inside), window(spans(lambda s: s['set'] == 'B'))
+fx = bus()
+for q, s in enumerate(SH):
+    a = s['start']
+    if s['set'] == 'B':
+        c = bus()
+        for tc in s.get('cars', []): add(c, car(tc, 1, q), a + tc - 2.8, .10)
+        fx += c * WO[:, None]
+        if not s.get('still'):
+            for k in range(20):
+                t = a + k * .56 - s.get('phase', 0.) % .56
+                if a < t < s['e'] - .1: add(fx, step(k, q), t, .22, .1 * (-1) ** k)
+    if s['set'] == 'D' and s.get('tracks', {}).get('ring', 1):
+        k = 0
+        while a + 1.5 * k < s['e'] - .05:
+            tone, buz = ringtone(min(1.05, s['e'] - a - 1.5 * k), k); add(fx, tone, a + 1.5 * k, .13); add(fx, buz, a + 1.5 * k, .13); k += 1
+        add(fx, pickup(), s['e'] + .02, .3)
+    if s['set'] == 'G' and s.get('hand_back'):   # quti dasturxon ustida suriladi
+        n = int(1.5 * SR); x = nz(rng(5, q), n, 300, 2200) * np.sin(np.pi * np.arange(n) / n) ** 1.5 * .02; add(fx, x, a + .65, 1., .1)
+fx += ambience() * .8
+# ---- musiqa: D major; savol paytida siyrak, "ovozingni kutardim" dan keyin iliqroq
+v = S['voice']; warm = v['p11'][2][0]; stop = v['p6'][0][0] - .1; back = v['p8'][0][0] - .3
+CH = [('B2', 'F#3', 'D4', 'F#4', 'C#5'), ('G2', 'D3', 'B3', 'D4', 'B4'), ('D2', 'A2', 'F#3', 'D4', 'A4'), ('A2', 'E3', 'C#4', 'E4', 'B4')]
+WC = [('G2', 'D3', 'B3', 'G4', 'B4'), ('A2', 'E3', 'C#4', 'A4', 'C#5'), ('B2', 'F#3', 'D4', 'F#4', 'D5'), ('D2', 'A2', 'F#3', 'F#4', 'A4')]
+def run(a, z, chords, bar, vel, last=False):
+    n = max(1, round((z - a) / bar)); bar = (z - a) / n
+    for k in range(n):
+        c = chords[(k + (4 - n % 4) % 4 if last else k) % 4]; t = a + k * bar
+        for j, (b, m, u) in enumerate(((0, 0, .8), (.03, 4, 1.), (.25, 1, .55), (.5, 3, .75), (.75, 2, .5))): add(P, piano(midi(c[m]), vel * u, min(bar * 1.3, z + .5 - t - b * bar), k * 10 + j), t + b * bar)
+        for m in c[:3]: add(Q, strings(midi(m), bar, k * 7 + int(a), .8, .8), t, .8)
+P, Q = bus(), bus(); run(.03, stop, CH, 2.5, .42); run(back, warm, CH, 2.6, .40); run(warm, DUR - .6, WC, 2.3, .55, True)
+P = filt(P, None, 4200); Q = filt(Q, 60, 1500); rv = lambda x: x.std() + 1e-9; m = P + Q * .5 * rv(P) / rv(Q); h = conv(filt(m, 160), ir(rng(71), 2.3, 3., .02, 150, 2400)); m = (m + .33 * h * rv(m) / rv(h))[:N]; m -= .4 * filt(m, None, 110, 1)
+vo = wavfile.read(VOICE)[1].astype(float) / 32768; vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
+def lufs(x): write('/tmp/_m.wav', x * .5); return measure('/tmp/_m.wav')[0] + 6.02
+vo = np.stack([vo, vo], 1) * db(-17 - lufs(np.stack([vo, vo], 1))); m = m * db(-26.0 - lufs(m)); f = fx[:N]
+act = np.zeros(N)
+for seg in v.values():
+    for a, b in seg: act[int(a * SR):int(b * SR)] = 1
+w = int(.35 * SR); act = np.convolve(act, np.hanning(w) / np.hanning(w).sum(), 'same'); m *= db(-3.0 * act)[:, None]; f = f * db(-4.0 * act)[:, None]
+print('ovoz', lufs(vo), 'musiqa', lufs(m), 'effekt', lufs(f)); print('gap paytida ovoz/musiqa farqi, dB:', round(20 * np.log10(vo[act > .9].std() / m[act > .9].std()), 1), ' effekt bilan:', round(20 * np.log10(vo[act > .9].std() / (m + f)[act > .9].std()), 1))
+mix = vo + m + f; fo = int(.5 * SR); mix[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 1.5; g = 1.
+for _ in range(6):
+    y, gr = limit(mix * g, db(-1.8)); write(OUT, y); I, TP, LRA = measure(OUT)
+    if abs(I + 16) < .1: break
+    g *= db(-16 - I)
+print(OUT, 'LUFS', I, 'TP', TP, 'LRA', LRA, 'limiter max', round(20 * np.log10(gr.min()), 1), 'dB')

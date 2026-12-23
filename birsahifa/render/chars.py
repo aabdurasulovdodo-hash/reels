@@ -217,7 +217,7 @@ def cap(s):
     s.group(); s.ell((0, .44, .84), (.70, .045, .60), CAPM, rot=Rx(.16) ); s.box((0, .5, -.35), (1.2, .5, .85), .01, vary(CAPM, a=0), .02, 1); s.pop()
 
 # ---------- otaxon, seated ----------
-def otaxon(s, M=np.eye(4), t=0., yaw=0., pitch=0., tilt=0., lean=0., rh=None, lh=None, rpose='relax', lpose='flat', rframe=None, lframe=None, rM=None, lM=None, legs=True, breath=None, **face):
+def otaxon(s, M=np.eye(4), t=0., yaw=0., pitch=0., tilt=0., lean=0., rh=None, lh=None, rpose='relax', lpose='flat', rframe=None, lframe=None, rM=None, lM=None, lpole=None, legs=True, breath=None, **face):
     """rh/lh = wrist targets in body space (his right = -x). frames: (finger dir, back-of-hand dir)"""
     br = math.sin(t * 2 * math.pi / 3.6) if breath is None else breath
     if 'blink' not in face:
@@ -241,7 +241,7 @@ def otaxon(s, M=np.eye(4), t=0., yaw=0., pitch=0., tilt=0., lean=0., rh=None, lh
         XM = rM if q < 0 else lM
         if XM is not None:   # hand matrix given explicitly (e.g. gripping the phone)
             d = V(0, 1, 0)
-            for _ in range(4): el, wr = ik(sh, XM[:3, 3] - d * .12, 1.42, 1.38, (q, -.75, -.05)); d = nrm(wr - el)
+            for _ in range(4): el, wr = ik(sh, XM[:3, 3] - d * .12, 1.42, 1.38, lpole if lpole and q > 0 else (q, -.75, -.05)); d = nrm(wr - el)
         else: el, wr = ik(sh, tgt, 1.42, 1.38, (q * .9, -.8, -.25)); d = nrm(wr - el)
         s.group()
         s.cone(sh, el, .50, .42, CHOPON_AR, 0); e2 = wr - d * .10; s.cone(el, e2, .42, .335, vary(CHOPON_AR, a=2.2), .12)
@@ -256,7 +256,7 @@ def smartphone(s, M):
     s.pop()
 
 # ---------- yigit, walking ----------
-def yigit(s, M=np.eye(4), ph=0., yaw=0., pitch=.05, stride=.95, still=False, phone_=False, lower=0., t=0., **face):
+def yigit(s, M=np.eye(4), ph=0., yaw=0., pitch=.05, stride=.95, still=False, phone_=False, lower=0., t=0., legs=True, rM=None, lM=None, **face):
     """ph = walk phase in cycles; faces +z; travels 2*stride*... per cycle (foot-locked)"""
     TA = 2 * math.pi; s.push(M); bob = -.06 * math.cos(2 * TA * (ph - .07)); sway = .05 * math.sin(TA * ph); hipy = 3.31 + bob; rot = .13 * math.sin(TA * ph + math.pi / 2)
     if still: bob = .02 * math.sin(t * 1.9); hipy = 3.31 + bob; sway = .035 * math.sin(t * .8); rot = .03 * math.sin(t * .6)
@@ -267,14 +267,14 @@ def yigit(s, M=np.eye(4), ph=0., yaw=0., pitch=.05, stride=.95, still=False, pho
         if p < .6: u = p / .6; z = lerp(stride, -stride, u); y = 0; a = lerp(-.32, 0, smooth(0, .16, u)) + .62 * smooth(.66, 1, u); y = .16 * smooth(.66, 1, u) ** 1.3
         else: u = (p - .6) / .4; uu = u * u * (3 - 2 * u); z = lerp(-stride, stride, uu); y = .16 * (1 - smooth(0, .3, u)) + .42 * math.sin(math.pi * u) ** 1.1; a = lerp(.62, -.32, smooth(.05, .85, u))
         return z, y, a
-    for q, p in ((-1, ph), (1, ph + .5)):
+    for q, p in ((-1, ph), (1, ph + .5)) if legs else ():
         z, y, a = foot(p); hip = V(q * .30 + sway, hipy, 0 if still else q * -.09 * math.sin(TA * ph + math.pi / 2)); ank = V(q * .24, y + .36, z - .12)
         kn, ank = ik(hip, ank, L1, L2, (q * .1, 0, 1)); s.group()
         s.cone(hip, kn, .37, .29, vary(JEANS, c=0), 0); s.cone(kn, ank + V(0, .05, 0), .31, .235, JEANS, .1); s.torus(ank + V(0, .10, 0), .20, .075, JEANS, .06)
         s.push(T(*ank) @ Rx(a)); s.group(); s.ell((0, -.16, .30), (.225, .17, .46), SHOE); s.ell((0, -.05, .0), (.21, .22, .24), SHOE, .1); s.cyl((0, -.285, .20), .06, 1., .05, mat('#dcdcdc', 0, .5, .04), .02, scale=(.235, 1, .52))
         for i in range(3): s.group() if i == 0 else 0; s.cone((-.10, .02 - i * .055, .16 + i * .10), (.10, .02 - i * .055, .16 + i * .10), .02, .02, mat('#b9bcc4'))
         s.pop()
-    s.push(T(sway, hipy, 0) @ Ry(-rot) @ Rx(.05)); s.group()
+    Mt = T(sway, hipy, 0) @ Ry(-rot) @ Rx(.05); s.push(Mt); s.group()
     s.cone((0, .02, 0), (0, 1.55, -.02), .76, .66, vary(HOODIE, tex='hood', tm=1, uv=(1 / 1.6, 1 / 2.4, .5, .62 / 2.4)), 0, flat=(1, .80)); s.cyl((0, -.22, 0), .22, .80, .08, vary(HOODIE, tex='hood', tm=1, uv=(1 / 1.6, 1 / 2.4, .5, .38 / 2.4)), .12, scale=(1, 1, .92)); s.ell((0, 1.62, -.04), (.90, .42, .52), HOODIE, .3)
     s.torus((0, -.42, 0), .69, .11, vary(HOODIE, id=8, a=9, b=.012), .05, scale=(1, 1, .92))   # hem; the kangaroo pocket is stitched on in the 'hood' texture
     s.group(); s.torus((0, 2.02, -.10), .50, .19, HOODIE, 0, rot=Rx(.35), scale=(1, 1, .95)); s.ell((0, 1.98, -.52), (.52, .38, .32), HOODIE, .15)
@@ -287,9 +287,14 @@ def yigit(s, M=np.eye(4), ph=0., yaw=0., pitch=.05, stride=.95, still=False, pho
         if phone_ and q < 0:   # phone held up in front of the chest, screen to the face
             pc = V(-.20 + .02 * math.sin(t * 1.3), 1.78 - .5 * lower + .015 * math.sin(t * 2.1), 1.28); py = nrm(V(.10, .80, .60)); pz = nrm(V(.10, .62, -.80)); PM = frame(py, pz, pc); fd = nrm(V(.42, .74, .30)); bk = nrm(V(-.34, -.42, .84)); hM = frame(fd, bk, V(0, 0, 0)); hw = pc - fd * .36 + bk * .13 - py * .10
             el, wr = ik(sh, hw - nrm(V(.35, .5, .6)) * .10, 1.02, .92, (-.55, -1, -.25)); f = nrm(wr - el)
+        XM = rM if q < 0 else lM
+        if XM is not None:   # hand matrix given in body space (seated: hands on the table)
+            XM = np.linalg.inv(Mt) @ XM; f = V(0, 1, 0)
+            for _ in range(4): el, wr = ik(sh, XM[:3, 3] - f * .16, 1.02, .92, (q * .35, -.8, -.6)); f = nrm(wr - el)
         s.group(); s.cone(sh, el, .33, .265, HOODIE); s.cone(el, wr, .265, .20, HOODIE, .1); s.group(); s.torus(wr, .15, .075, vary(HOODIE, id=8, a=7, b=.012), 0, rot=frame(f, (0, 0, 1), V(0, 0, 0)))
         HM = frame(f, (q, 0, .15), wr + nrm(f) * .16); hp = mixpose('relax', 'fist', .3)
         if phone_ and q < 0: hM[:3, 3] = hw; HM = hM; hp = 'call'; smartphone(s, PM)
+        if XM is not None: HM = XM; hp = 'flat'
         if q > 0: s.group(); s.add(4, frame(f, (0, 0, 1), wr + nrm(f) * .13), (.05, .165, .02), mat('#0c0c0e', 0, .3, .06), 0, 0, br=.2)
         hand(s, HM, q, hp, vary(SKIN_Y, tex=None), size=.80)
     s.push(T(0, 3.02, .10) @ Ry(rot + yaw) @ Rx(pitch) @ Sc(.80)); head(s, np.eye(4), 'yigit', **{**dict(blink=0), **face}); s.pop(); s.pop(); s.pop()

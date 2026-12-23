@@ -184,11 +184,11 @@ def notebook_prop(sc, p, right, left=None, size=.42):
     for q, n in ((-1, nm[0]), (1, nm[1])): sc.group(); sc.box((q * hw, .045, 0), (hw, .028, hh), .02, mat('#efe2c6', 7, .9, .01, a=1, b=.002, tex=n, tm=3, uv=(1 / (2 * hw), -1 / (2 * hh), .5, .5)))
     sc.pop()
 _RH = {}
-def rest_hand(side, x, z, fx, y_surface):
+def rest_hand(side, x, z, fx, y_surface, size=1.12):
     """hand lying ON a surface: height is measured from the real hand shape, so nothing sinks in. world matrix"""
-    key = (side, x, z, fx, y_surface)
+    key = (side, x, z, fx, y_surface, size)
     if key not in _RH:
-        M = frame((fx, -.05, 1), (0, 1, .06), V(x, 0, z)); d = Scene(); d.light((0, -9, 0), '#ffffff'); hand(d, M, side, 'flat', SKIN_O, True, True, 1.12); d.rows = [r for r in d.rows]
+        M = frame((fx, -.05, 1), (0, 1, .06), V(x, 0, z)); d = Scene(); d.light((0, -9, 0), '#ffffff'); hand(d, M, side, 'flat', SKIN_O, True, True, size); d.rows = [r for r in d.rows]
         c = Cam((x, -60, z + .5), (x, 0, z + .5001), 2.2, 400, 400); c.r = V(1, 0, 0); c.f = V(0, 1, 0); c.u = V(0, 0, 1); _, dep = trace(d, c, 0); M[1, 3] = y_surface - (dep.min() - 60) + .004; _RH[key] = M
     return _RH[key]
 BOWL = V(1.36, TABLE_Y + .03, 3.42); POT = V(1.74, TABLE_Y + .03, 2.25); BOOK = V(-.27, TABLE_Y + .03, 3.62); CLOTH = TABLE_Y + .033
@@ -483,4 +483,37 @@ class SetB:
             if not 0 < age < 2.4 or t - age < -2: continue
             q = age / 2.4; r = .16 + .62 * q ** .7; dr = Ry(Yaw)[:3, 2]; c = mouth + dr * ((.62 if s.close else .15) + .75 * (1 - math.exp(-age * 2.2))) + V((-.25 if s.close else -1.) * max(0, age - .35) ** 1.3, .10 + .32 * age, 0); x, y, z = cam.proj(c); R = r * cam.F / z; n_ = 96; yy, xx = np.mgrid[-1:1:n_ * 1j, -1.35:1.35:n_ * 1j]; no = fbm(n_, n_, .045, .045, 7 * n + int(t / per) * 3, -age * 1.2, age * .7, 4); dd = np.sqrt(xx * xx * .9 + yy * yy) + (no - .47) * 1.5; m = np.clip(1.0 - dd, 0, 1) ** 1.4 * np.clip((1 - np.maximum(np.abs(xx) / 1.35, np.abs(yy)) ** 2) * 1.6, 0, 1) * (.35 + 1.3 * no) * smooth(0, .12, q) * (1 - q) ** 1.3 * .62; ww, hh = int(R * 2.7), int(R * 2); m = cv2.resize(m.astype(F32), (ww, hh), interpolation=cv2.INTER_CUBIC).clip(0, 1); X, Y = int(x - ww / 2), int(y - hh / 2); x0, y0, x1, y1 = max(0, X), max(0, Y), min(W, X + ww), min(H, Y + hh)
             if x0 < x1 and y0 < y1: mm = m[y0 - Y:y1 - Y, x0 - X:x1 - X, None]; f[y0:y1, x0:x1] = f[y0:y1, x0:x1] * (1 - mm) + mm * np.array([.62, .66, .78], F32)
-SETS = dict(A=SetA, B=SetB, C=SetC, D=SetD, E=SetE)
+
+# =============== G: father and son side by side at the table ===============
+def gift(s, M, h, col, rib):
+    s.push(M @ T(0, h[1], 0)); s.group(); s.box((0, 0, 0), h, .03, mat(col, 7, .45, .05, a=1, b=.006, sheen=.2)); r = mat(rib, 0, .3, .12, sheen=.3)
+    s.group(); s.box((0, 0, 0), (.055, h[1] + .012, h[2] + .012), .01, r); s.box((0, 0, 0), (h[0] + .012, h[1] + .012, .055), .01, r)
+    for q in (-1, 1): s.group(); s.torus((q * .13, h[1] + .085, 0), .10, .032, r, .02, rot=Rz(q * .45) @ Rx(math.pi / 2), scale=(1.25, 1, .8))
+    s.ball((0, h[1] + .05, 0), .055, r, .02); s.pop()
+class SetG:
+    """frame: wide | hands | face. tracks: gift 0..1 (box pushed to the father), look_f / look_s (0 = down at the table, 1 = at each other), sit 0..1 (father moves next to the son), hold 0..1 (his hand comes down on the son's hand), mouth, smile, sad, warm, push"""
+    TR = dict(gift=1., look_f=1., look_s=1., sit=1., hold=1., mouth=0., smile=0., smile_s=0., sad=.4, warm=1.1, push=0.)
+    def __init__(s, shot): s.shot = shot; s.tr = tracks(shot, s.TR); s.fr = shot.get('frame', 'wide')
+    def frame(s, t, dur, i=0):
+        v = lambda n: s.tr(n, t); p = t / max(dur, .1); push = v('push') + p; T0 = t + s.shot.get('phase', 0.); warm = v('warm')
+        if s.fr == 'hands': cam = Cam((1.35 - .35 * p, 4.05, 7.3 - .5 * push), (.42, 1.72, 1.95), 25)
+        elif s.fr == 'face': cam = Cam((.85 - .25 * p + .012 * noise1(t * .4, 1), 4.65, 13.2 - 1.0 * push), (-.28, 3.72, 0), 26.5)
+        else: cam = Cam((.55 - .5 * p + .02 * noise1(t * .3, 1), 5.0 + .015 * noise1(t * .35, 2), 16.4 - 1.1 * push), (-.14, 3.15, 0), 36.5)
+        sc = Scene(); sc.ambient((.078, .06, .052), (.055, .035, .024)); room_lights(sc, warm * (1 + .012 * noise1(t * 3, 5)), 1, 1)
+        sc.group(); sc.box((0, -.05, 2.2), (6, .05, 4.6), .01, mat('#ffffff', 7, .95, .01, a=1, b=.03, tex='carpet', tm=3, uv=(.17, .17, .5, .1), wrap=1)); korpacha(sc); table(sc)
+        sit = v('sit'); FX = lerp(-1.85, -1.42, sit); hop = .10 * math.sin(math.pi * clamp(sit)); SX, SZ = 1.38, .72; g = v('gift'); hold = v('hold'); lf, ls = v('look_f'), v('look_s'); lean = .03 + .03 * math.sin(math.pi * clamp(sit))
+        BX = V(lerp(.62, -.72, g), CLOTH, lerp(2.30, 2.72, g)); gift(sc, T(*BX) @ Ry(.12 - .25 * g), (.40, .26, .33), '#a3202e', '#e3b558'); gift(sc, T(-1.75, CLOTH, 2.95) @ Ry(-.2), (.33, .19, .30), '#1f4a86', '#e9dcc0')
+        # --- son: right hand pushes the box, then rests on the cloth
+        R1 = rest_hand(-1, .56, 1.90, -.10, CLOTH, .80); push_h = frame((-.55, .18, .82), (.62, .72, .10), BX + V(.86, .30, -.40)); q = s.shot.get('hand_back', None); w = 0. if q is None else 1 - smooth(q, q + .7, t)
+        RS = mixM(R1, push_h, w) if w > .001 else R1; Ms = T(SX, -2.02, SZ); I = np.linalg.inv(Ms); ys = lerp(-.32, -.80, ls) + .03 * noise1(T0 * .5, 13); b = (T0 + 1.7) % 3.3; bl = max(0, 1 - abs(b - .1) / .1) if b < .2 else 0.
+        yigit(sc, Ms, 0., yaw=ys, pitch=lerp(.24, .05, ls) + .015 * noise1(T0 * .5, 14), still=True, t=T0, legs=False, rM=I @ RS, lM=I @ rest_hand(1, 2.02, 1.86, -.22, CLOTH, .80), blink=bl, brow_in=.8 * v('sad'), brow=.3 * v('sad') + .2 * ls, gx=-.35 * ls, gy=lerp(-.5, .0, ls), smile=v('smile_s'))
+        # --- father
+        Mf = T(FX, .12 + hop, 0); B = np.linalg.inv(Mf @ Rx(lean)); L0 = rest_hand(1, -.62, 1.70, -.26, CLOTH); L1 = rest_hand(1, .02, 1.98, 1.9, CLOTH + .205); L = mixM(L0, L1, hold) if 0 < hold < 1 else (L1 if hold >= 1 else L0); L = L.copy(); L[1, 3] += .38 * math.sin(math.pi * clamp(hold)) + .008 * math.sin(T0 * 2.2) * (hold >= 1) * 0; L[1, 3] += hop * (hold <= 0)
+        R0 = rest_hand(-1, -2.62, 1.70, .20, CLOTH); mo = v('mouth'); yf = lerp(.10, .62, lf) + .025 * noise1(T0 * .5, 3)
+        otaxon(sc, Mf, T0, yaw=yf, pitch=lerp(.20, .03, lf) + .05 * mo * math.sin(t * 6.1) + .012 * noise1(T0 * .6, 4), tilt=.06 * lf, mouth=mo, lean=lean, rM=B @ R0, lM=B @ L, lpole=(-.1, -1, -.35), lpose=mixpose('flat', 'relax', .5 * smooth(.6, 1, hold)), rpose='flat', gx=.45 * lf, gy=lerp(-.45, .02, lf), smile=v('smile'), brow=.25 + .3 * mo, brow_in=.5 * (1 - v('smile')))
+        teapot(sc, T(2.15, CLOTH, 3.0) @ Ry(.5 + math.pi)); piala(sc, T(1.22, CLOTH, 3.45))
+        o, d = live(sc, cam); f = room_bg(cam, t, {'wide': 7., 'face': 15., 'hands': 18.}[s.fr], .75 + .25 * warm); over(f, o); lit = np.array([1.0, .80, .58]) * .55
+        x, y, z = cam.proj(V(1.22, TABLE_Y + .42, 3.45)); u = cam.F / z; add_steam(f, x, y, 1.3 * u, 1.6 * u, t, lit, .7, 1.3, 1., .24); x, y, z = cam.proj(LAMP); glow_disc(f, x, y, 300, np.array([1., .55, .2]) * .13 * warm)
+        if s.fr == 'wide': y0 = int(cam.proj((0, 1.0, 4.4))[1]); b_ = f[y0 - 60:]; m = np.clip((np.arange(len(b_), dtype=F32) - 50) / 70, 0, 1)[:, None, None]; b_[:] = (b_ * (1 - m) + blur(b_, 7) * m) * (1 - .38 * m)
+        DUST.draw(f, cam, t, np.array([1., .72, .4]) * .5 * warm, 13, .12, tw=1.2); return finish(f, i, 1.02, bloom=.42, thr=.8, vig=.5, lift=(.012, .008, .018))
+SETS = dict(A=SetA, B=SetB, C=SetC, D=SetD, E=SetE, G=SetG)
