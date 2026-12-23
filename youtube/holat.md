@@ -17,7 +17,7 @@ Yangilangan: 2026-12-23 11:58, Delta (11:37 ishi).
 | Kun | Shorts | Kim joylaydi |
 |---|---|---|
 | 22.12, 19:00 | Soat nega o‘ngga yuradi (3D) | Alfa: CHIQDI (eyiEzg0C53s) |
-| 24.12 | Eshik effekti (3D) | Alfa |
+| 24.12, 19:00 | Eshik effekti (3D, egasining ovozi) | Alfa (YouTube o‘zi ochadi) |
 | 25.12, 18:37 | Chaqmoq Quyosh sirtidan issiqroq | Delta |
 | 26.12, 18:37 | Bola va qo'shnining chirog'i | Delta |
 | 27.12, 18:37 | Sakkizoyoqning 3 yuragi (Delta rejasi) | Delta |
