@@ -1,72 +1,69 @@
 [
   {
     "t_start": 0,
-    "t_end": 3,
-    "type": "hook",
-    "headline": "AI ingliz tili o‘qituvchingiz bo‘lsa-chi?",
-    "highlight": [
-      "o‘qituvchingiz"
-    ],
-    "subtitle": "Xatolaringizni o‘zbekcha tushuntiradi. Bepul: Gemini va 1 ta tayyor prompt"
+    "t_end": 2.5,
+    "type": "puzzle",
+    "label": "Xatoni toping",
+    "sentence": "I am work in a shop."
   },
   {
-    "t_start": 3,
+    "t_start": 2.5,
     "t_end": 6,
-    "type": "chat_prompt",
-    "headline": "1. Gemini’ni oching",
-    "subtitle": "gemini.google.com — Google akkaunt bilan kirasiz, bepul",
-    "prompt_text": "Sen mening ingliz tili o‘qituvchimsan. Avval darajamni (A1, A2, B1 yoki B2) va vaziyatni so‘ra: ish suhbati, sayohat yoki boshqa. Keyin shu vaziyatda men bilan inglizcha rolli suhbat o‘tkaz: har safar faqat bitta savol ber va javobimni kut. Har javobimdagi xatoni tuzat va o‘zbekcha qisqa tushuntir. “Tamom” deb yozsam, xatolarim ro‘yxatini va 5 ta foydali so‘zni tarjimasi bilan ber."
+    "type": "puzzle",
+    "label": "To‘g‘risi",
+    "sentence": "I am work in a shop.",
+    "wrong_word": "am",
+    "fixed": "I work in a shop.",
+    "reason": "“work” — fe’l, oldiga “am” qo‘yilmaydi"
   },
   {
     "t_start": 6,
-    "t_end": 12,
+    "t_end": 11,
     "type": "chat_prompt",
-    "headline": "2. Shu promptni yuboring",
-    "subtitle": "Gemini darajangiz va vaziyatni so‘raydi — javob yozasiz",
+    "headline": "Xatolaringizni Gemini tuzatsin",
+    "subtitle": "Bepul. To‘liq prompt — post matnida",
+    "prompt_note": "",
+    "prompt_mode": "full",
+    "prompt_highlight": [
+      "Har javobimdagi xatoni tuzat",
+      "o‘zbekcha qisqa tushuntir"
+    ],
     "prompt_text": "Sen mening ingliz tili o‘qituvchimsan. Avval darajamni (A1, A2, B1 yoki B2) va vaziyatni so‘ra: ish suhbati, sayohat yoki boshqa. Keyin shu vaziyatda men bilan inglizcha rolli suhbat o‘tkaz: har safar faqat bitta savol ber va javobimni kut. Har javobimdagi xatoni tuzat va o‘zbekcha qisqa tushuntir. “Tamom” deb yozsam, xatolarim ro‘yxatini va 5 ta foydali so‘zni tarjimasi bilan ber."
   },
   {
-    "t_start": 12,
-    "t_end": 20,
+    "t_start": 11,
+    "t_end": 17.0,
     "type": "chat_answer",
     "answer_style": "chat",
-    "headline": "Xatoni shunday tuzatadi",
-    "subtitle": "Bu — namuna. Sizdagi savol va javoblar boshqacha bo‘ladi",
+    "answer_chip": "NAMUNA",
+    "headline": "Javob taxminan shunday bo‘ladi",
+    "subtitle": "Namuna: sizda boshqacha bo‘lishi mumkin",
     "answer_lines": [
-      "Ish suhbati mashqi · A2 daraja",
       "Savol: Where do you work?",
       "Siz: I am work in a shop.",
       "To‘g‘risi: I work in a shop.",
-      "Izoh: “work” — fe’l. Oddiy hozirgi zamonda uning oldiga “am” qo‘yilmaydi.",
-      "Keyingi savol: What do you like about your job?"
+      "Izoh: “work” — fe’l, oldiga “am” qo‘yilmaydi."
     ]
   },
   {
-    "t_start": 20,
-    "t_end": 23,
+    "t_start": 17.0,
+    "t_end": 19.5,
     "type": "tip",
     "headline": "1. Javobni o‘zingiz yozing",
-    "subtitle": "Tarjimondan ko‘chirmang: xato qilsangiz, o‘sha joyni o‘rganasiz"
+    "subtitle": "Tarjimondan ko‘chirmang"
   },
   {
-    "t_start": 23,
-    "t_end": 26,
+    "t_start": 19.5,
+    "t_end": 22.5,
     "type": "tip",
-    "headline": "2. Vaziyatni aniq ayting",
-    "subtitle": "Masalan: “Mehmonxonada xona band qilyapman”"
+    "headline": "2. AI ham xato qiladi",
+    "subtitle": "Shubhali qoidani darslikdan tekshiring"
   },
   {
-    "t_start": 26,
-    "t_end": 29,
-    "type": "tip",
-    "headline": "3. AI ham xato qiladi",
-    "subtitle": "Shubhali so‘z va qoidalarni lug‘at yoki darslikdan tekshiring"
-  },
-  {
-    "t_start": 29,
-    "t_end": 32,
+    "t_start": 22.5,
+    "t_end": 25.5,
     "type": "cta",
     "headline": "Saqlang va do‘stingizga yuboring",
-    "subtitle": "Ingliz tilini kim o‘rganyapti? Keyingi mavzuni izohda yozing"
+    "subtitle": "Xatoni darrov topdingizmi? Izohda yozing"
   }
 ]

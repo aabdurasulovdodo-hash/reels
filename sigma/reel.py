@@ -13,12 +13,19 @@ Optional per-scene keys in script.json (defaults = current look):
   chat_answer: "answer_chip" (default "NAMUNA", "" hides it),
                "answer_style": "document" (default: bold 1st line + divider after the 2nd)
                                or "chat" (all lines equal, no divider)
+  chat_prompt: "prompt_mode": "type" (default, typed letter by letter) or "full" (whole prompt
+               large and visible from the first frame, held for the scene, no typing),
+               "prompt_highlight": [phrases marked one after another; "full" mode only]
 Optional cover.json keys: "icon": "doc" (default, CV sheet) | "chat" (speech bubbles),
   "sub_highlight": [words coloured mint in the subtitle] (default ["bepul", "prompt"]).
 
-Scene types: hook, chat_prompt (prompt_text), chat_answer (answer_lines), tip, cta.
+Scene types: hook, chat_prompt (prompt_text), chat_answer (answer_lines), tip, cta,
+  puzzle: "label", "sentence" [+ "wrong_word", "fixed", "reason" = the solution]. The sentence
+          has the same place and size with or without the solution keys.
+  myth:   "number", "myth", "truth", "source".
+Scenes change with a hard cut: every scene shows its main content on its very first frame.
 Brand look (colours, Inter fonts, glow background, 2x supersampling) is reused from render.py.
-All text stays inside the Instagram safe zone x 90..990, y 250..1500.
+All text stays inside the Instagram safe zone x 120..960, y 236..1500.
 Music: original lo-fi pad + soft kick/hat synthesised with numpy (no samples).
 """
 import argparse
@@ -52,19 +59,21 @@ def tokenize(text, color, highlight=None, hcolor=MINT):
 
 # ---------------------------------------------------------------- geometry
 W, H, FPS = 1080, 1920, 30
-SAFE_L, SAFE_R, SAFE_T, SAFE_B = 90, 990, 250, 1500
-CW = SAFE_R - SAFE_L                      # 900
+SAFE_L, SAFE_R, SAFE_T, SAFE_B = 120, 960, 250, 1500
+CW = SAFE_R - SAFE_L                      # 840
 PROG_Y, PROG_H = 236, 6                   # progress bar
 PILL_Y, PILL_H = 266, 54                  # "AI darsi #N" pill row
 HEAD_TOP, HEAD_BOT = 350, 530             # headline zone (chat scenes)
 CARD_TOP, CARD_BOT = 562, 1322            # chat card
 CARD_HEAD = 96                            # card header height
 SUB_BOT, SUB_MIN_TOP = 1490, 1348         # subtitle box
-TR = 0.3                                  # transition length (s)
+TR = 0.2                                  # settle time after a hard cut (s)
 TIP_BADGE_Y = 560                         # tip number badge top (fixed)
 PROMPT_NOTE = "To‘liq prompt — post matnida"
 CARD_FILL = (20, 28, 64)
 DARK = (8, 12, 30)
+RED = (255, 107, 107)
+RED_LIGHT = (255, 176, 176)
 
 
 # ---------------------------------------------------------------- easing
@@ -289,7 +298,7 @@ def make_subtitle(text):
         return None
     padx, pady = 30, 22
     maxh = SUB_BOT - SUB_MIN_TOP - 2 * pady
-    tb = fit_block(tokenize(strip_emoji(text), WHITE), "semibold", 36, CW - 2 * padx, maxh,
+    tb = fit_block(tokenize(strip_emoji(text), WHITE), "semibold", 40, CW - 2 * padx, maxh,
                    lh=1.28, max_lines=2, min_size=26)
     bw = min(CW, tb.width() + 2 * padx)
     bh = tb.height + 2 * pady
@@ -319,22 +328,20 @@ def card_frame(right="avatar"):
 
 # ---------------------------------------------------------------- scenes
 class Scene:
-    uses_card = False
-
     def __init__(self, d, idx, ctx):
         self.d, self.idx, self.ctx = d, idx, ctx
         self.ts, self.te = float(d["t_start"]), float(d["t_end"])
         self.head = None
         self.sub = make_subtitle(d.get("subtitle", ""))
-        self.cont_in = self.cont_out = False       # card stays on screen across the cut
 
-    def draw_common(self, fr, alpha, enter, role):
-        dy = 0 if role == "prev" else (1 - e_out(enter)) * 26
-        paste(fr, self.head, alpha, dy=dy)
-        paste(fr, self.sub, alpha, dy=dy * 0.5)
+    def draw_common(self, fr, enter):
+        dy = (1 - e_out(enter)) * 26
+        paste(fr, self.head, dy=dy)
+        paste(fr, self.sub, dy=dy * 0.5)
 
-    def draw(self, fr, t, alpha, enter, role):
-        self.draw_common(fr, alpha, enter, role)
+    def draw(self, fr, t, enter):
+        """enter: 0..1 during the first TR seconds after the cut (1 for the opening scene)."""
+        self.draw_common(fr, enter)
 
 
 class HookScene(Scene):
@@ -357,33 +364,29 @@ class HookScene(Scene):
         u.gradient_bar(0, 0, 240, 12)
         self.under = u.sprite((W - 240) / 2, y0 + tb.height + 44)
 
-    def draw(self, fr, t, alpha, enter, role):
-        lt = t - self.ts
-        if self.idx == 0:     # opening frame: title at full opacity from t=0, small settle only
-            sc = 0.96 + 0.04 * e_out(lt / 0.4) if role == "cur" else 1
-            paste(fr, self.title, alpha, scale=sc)
-            paste(fr, self.under, alpha, crop_w=0.35 + 0.65 * e_out(lt / 0.4))
-            paste(fr, self.sub, alpha * e_out((lt - 0.05) / 0.3))   # fully visible by 0.35 s
-            return
-        a_in = e_out(lt / 0.35) if role == "cur" else 1
-        sc = 0.86 + 0.14 * e_back(lt / 0.5) if role == "cur" else 1
-        paste(fr, self.title, alpha * a_in, scale=sc)
-        paste(fr, self.under, alpha, crop_w=e_out((lt - 0.35) / 0.5))
-        paste(fr, self.sub, alpha * e_out((lt - 0.15) / 0.3))   # fully visible by ~0.45 s
+    def draw(self, fr, t, enter):
+        lt = t - self.ts          # title at full opacity from the first frame, small settle only
+        paste(fr, self.title, scale=0.96 + 0.04 * e_out(lt / 0.4))
+        paste(fr, self.under, crop_w=0.35 + 0.65 * e_out(lt / 0.4))
+        paste(fr, self.sub)
 
 
 class ChatPromptScene(Scene):
-    uses_card = True
     PAD_X, PAD_Y, BTN = 30, 24, 64
 
     def __init__(self, d, idx, ctx):
         super().__init__(d, idx, ctx)
         self.head = make_headline(d["headline"])
         self.prompt = strip_emoji(d.get("prompt_text", ""))
+        self.full = d.get("prompt_mode", "type") == "full"
         key = ("chatframe",)
         if key not in ctx:
             ctx[key] = card_frame("avatar")
         self.frame = ctx[key]
+        if self.full:
+            self.prompt = re.sub(r"(\d) (ta\b)", "\\1\u00a0\\2", self.prompt)
+            self.build_full(d)
+            return
         g = Canvas(CW, 60)
         g.text((CW / 2, 30), d.get("greeting", "Salom! Nimadan boshlaymiz?"), font("semibold", 38), MUTED,
                anchor="mm")
@@ -396,10 +399,17 @@ class ChatPromptScene(Scene):
         self.note = nc.sprite(SAFE_L, CARD_BOT - 26 - 40)
         self.text_w = (self.bx1 - self.bx0) - self.PAD_X - (self.BTN + 30)
         max_h = (CARD_BOT - 72) - (CARD_TOP + CARD_HEAD + 150) - 2 * self.PAD_Y
-        size = 34
+        self.fit_prompt(34, self.text_w, max_h)
+        self.cache = {}
+        self.typing = None   # (t0, t1, n0, n1) set by link()
+        self.send_at = None
+        self.sent = None
+
+    def fit_prompt(self, size, maxw, max_h):
+        """Wrap the prompt at the largest font that fits; keeps the char span of every line."""
         while True:
             f = font("medium", size)
-            lines = wrap_tokens([(w, WHITE) for w in re.split(r"[ \t\n]+", self.prompt.strip())], f, self.text_w)
+            lines = wrap_tokens([(w, WHITE) for w in re.split(r"[ \t\n]+", self.prompt.strip())], f, maxw)
             asc, desc = f.getmetrics()
             lh = size * 1.34
             hh = lh * (len(lines) - 1) + (asc + desc) / SS_
@@ -407,7 +417,6 @@ class ChatPromptScene(Scene):
                 break
             size -= 1
         self.f, self.lh, self.asc_desc = f, lh, (asc + desc) / SS_
-        # map wrapped lines back to char spans of the prompt
         self.spans, pos = [], 0
         for ln in lines:
             st = self.prompt.index(ln[0][0], pos)
@@ -417,16 +426,84 @@ class ChatPromptScene(Scene):
             self.spans.append((st, en))
             pos = en
         self.cols = bracket_colors(self.prompt)
-        self.cache = {}
-        self.typing = None   # (t0, t1, n0, n1) set by link()
-        self.send_at = None
-        self.sent = None
+
+    # -- prompt_mode "full" --------------------------------------------------
+    def build_full(self, d):
+        note = d.get("prompt_note", PROMPT_NOTE)
+        self.note = None
+        if note:
+            nc = Canvas(CW, 44)
+            nc.text((CW / 2, 22), note, font("semibold", 30), MINT, anchor="mm")
+            self.note = nc.sprite(SAFE_L, CARD_BOT - 22 - 44)
+        m, padx, pady = 22, 28, 24
+        x0, y0 = SAFE_L + m, CARD_TOP + CARD_HEAD + m
+        bw, bh = CW - 2 * m, CARD_BOT - m - (54 if note else 0) - y0
+        self.fit_prompt(42, bw - 2 * padx, bh - 2 * pady)
+        th = self.lh * (len(self.spans) - 1) + self.asc_desc
+        ty = (bh - th) / 2
+
+        def draw_span(c, a, b, colors):
+            """Draw prompt[a:b] in place on every wrapped line it touches."""
+            for col in colors:
+                def fn(dr, col=col):
+                    for i, (st, en) in enumerate(self.spans):
+                        j, stop = max(a, st), min(b, en)
+                        while j < stop:
+                            k = j
+                            while k < stop and self.cols[k] == self.cols[j]:
+                                k += 1
+                            if len(colors) == 1 or self.cols[j] == col:
+                                x = padx + self.f.getlength(self.prompt[st:j]) / SS_
+                                dr.text((p(x), p(ty + i * self.lh)), self.prompt[j:k], font=self.f,
+                                        fill=255, anchor="la")
+                            j = k
+                c.shape(fn, col)
+
+        c = Canvas(bw, bh)
+        c.rrect((0, 0, bw, bh), 32, (30, 40, 86), outline=(64, 78, 140), width=1.5)
+        draw_span(c, 0, len(self.prompt), (WHITE, MINT))
+        self.full_spr = c.sprite(x0, y0)
+        # one overlay per phrase: mint marker behind navy text, line by line
+        self.marks = []
+        for phrase in d.get("prompt_highlight", []):
+            words = strip_emoji(phrase).split()
+            hit = re.search(r"\s+".join(map(re.escape, words)), self.prompt) if words else None
+            if not hit:
+                print(f"WARNING: prompt_highlight not found in prompt_text: {phrase!r}", file=sys.stderr)
+                continue
+            a, b = hit.span()
+            while b < len(self.prompt) and self.prompt[b] in ".,;:!?”)":
+                b += 1                           # the marker must not hide closing punctuation
+            c = Canvas(bw, bh)
+            for i, (st, en) in enumerate(self.spans):
+                s0, s1 = max(a, st), min(b, en)
+                if s0 < s1:
+                    xa = padx + self.f.getlength(self.prompt[st:s0]) / SS_
+                    xb = padx + self.f.getlength(self.prompt[st:s1]) / SS_
+                    y = ty + i * self.lh
+                    c.rrect((xa - 6, y - 2, xb + 6, y + self.asc_desc + 2), 9, MINT)
+            draw_span(c, a, b, (NAVY_TOP,))
+            self.marks.append(c.sprite(x0, y0))
+
+    def draw_full(self, fr, t):
+        paste(fr, self.frame)
+        paste(fr, self.full_spr)
+        paste(fr, self.note)
+        lt, dur = t - self.ts, self.te - self.ts
+        first = min(1.0, dur * 0.2)
+        step = min(1.4, (dur * 0.7 - first) / max(1, len(self.marks)))
+        for i, mk in enumerate(self.marks):
+            paste(fr, mk, e_out((lt - first - i * step) / 0.2))
 
     # -- typing schedule ---------------------------------------------------
     def link(self, prev, nxt):
+        if self.full:
+            return
         N = len(self.prompt)
-        cont_prev = isinstance(prev, ChatPromptScene) and prev.prompt == self.prompt
-        cont_next = isinstance(nxt, ChatPromptScene) and nxt.prompt == self.prompt
+
+        def same(o):
+            return isinstance(o, ChatPromptScene) and not o.full and o.prompt == self.prompt
+        cont_prev, cont_next = same(prev), same(nxt)
         self.prompt_cont_in, self.prompt_cont_out = cont_prev, cont_next
         n0 = prev.typing[3] if cont_prev else 0
         if cont_next:
@@ -530,23 +607,12 @@ class ChatPromptScene(Scene):
         c.block(tb, 26, 20)
         return c.sprite(SAFE_R - 26 - bw, CARD_TOP + CARD_HEAD + 28)
 
-    def draw(self, fr, t, alpha, enter, role):
-        self.draw_common(fr, alpha, enter, role)
-        lt = t - self.ts
-        # card frame
-        if not (role == "prev" and self.cont_out):
-            if self.cont_in and role == "cur":
-                paste(fr, self.frame, 1.0)
-            elif role == "cur":
-                k = e_out(lt / 0.45)
-                paste(fr, self.frame, alpha * k, dy=(1 - k) * 60, scale=0.94 + 0.06 * k)
-            else:
-                paste(fr, self.frame, alpha)
-        if role == "prev" and self.prompt_cont_out:
+    def draw(self, fr, t, enter):
+        self.draw_common(fr, enter)
+        if self.full:
+            self.draw_full(fr, t)
             return
-        a = 1.0 if (role == "cur" and self.prompt_cont_in) else alpha
-        if role == "cur" and not self.cont_in:
-            a *= e_out((lt - 0.25) / 0.3)
+        paste(fr, self.frame)
         sent_k = 0.0 if self.send_at is None else e_out((t - self.send_at - 0.12) / 0.35)
         greet_k = 0.0 if self.send_at is None else e_out((t - self.send_at) / 0.12)
         n = self.n_at(t)
@@ -555,20 +621,19 @@ class ChatPromptScene(Scene):
         cursor = typing_now or (int(t * 2.2) % 2 == 0)
         if sent_k > 0:
             n, cursor = 0, False
-        paste(fr, self.greet, a * (1 - greet_k))
+        paste(fr, self.greet, 1 - greet_k)
         if not self.prompt_cont_out:   # final prompt scene: point to the caption
-            kn = e_out((lt - 0.4) / 0.4) if role == "cur" else 1
-            paste(fr, self.note, alpha * kn if role == "prev" else kn)
-        paste(fr, self.bubble(n, cursor and sent_k == 0), a)
+            paste(fr, self.note)
+        paste(fr, self.bubble(n, cursor and sent_k == 0))
         if self.sent is not None and sent_k > 0:
-            paste(fr, self.sent, a * sent_k, dy=(1 - sent_k) * 260)
+            paste(fr, self.sent, sent_k, dy=(1 - sent_k) * 260)
         if self.send_at is not None:
             dt = t - self.send_at
             if -0.25 <= dt <= 0.5:
                 bub = self.bubble(self.typing[3], False) if sent_k == 0 else self.bubble(0, False)
                 bx = bub.x + bub.img.size[0] - 14 - self.BTN / 2
                 by = bub.y + bub.img.size[1] - 14 - self.BTN / 2
-                touch(fr, bx, by, dt, a)
+                touch(fr, bx, by, dt, 1.0)
 
 
 def touch(fr, cx, cy, dt, alpha):
@@ -588,7 +653,6 @@ def touch(fr, cx, cy, dt, alpha):
 
 
 class ChatAnswerScene(Scene):
-    uses_card = True
 
     def __init__(self, d, idx, ctx):
         super().__init__(d, idx, ctx)
@@ -637,13 +701,13 @@ class ChatAnswerScene(Scene):
             blocks = []
             for i, s in enumerate(self.lines):
                 toks, wt = self.styled(i, s)
-                size = (42 if i == 0 and self.document else 33) * scale
+                size = (42 if i == 0 and self.document else (46 if not self.document else 33)) * scale
                 indent = 26 if s.startswith("•") else 0
                 tb = TextBlock(toks, wt, size, maxw - indent, lh=1.28, min_size=size)
                 tb.lines = wrap_tokens(toks, tb.font, maxw - indent)   # natural wrap
                 asc, desc = tb.font.getmetrics()
                 tb.height = tb.line_h * (len(tb.lines) - 1) + (asc + desc) / SS_
-                gap = (34 if i == 1 and self.document else 20) * scale
+                gap = (34 if i == 1 and self.document else 20 if self.document else 40) * scale
                 blocks.append((tb, indent, gap))
             total = sum(b[0].height for b in blocks) + sum(b[2] for b in blocks[:-1])
             if total <= avail:
@@ -660,25 +724,18 @@ class ChatAnswerScene(Scene):
                 dv.gradient_bar(0, 0, maxw, 3, MINT, CARD_LINE)
                 self.divider = dv.sprite(x0, y + gap / 2 - 1)
             y += gap
-        dots = Canvas(90, 24)
-        for j in range(3):
-            dots.ellipse((j * 32, 2, j * 32 + 20, 22), MUTED)
-        self.dots = dots.sprite(x0, top + 8)
 
-    def draw(self, fr, t, alpha, enter, role):
-        self.draw_common(fr, alpha, enter, role)
+    def draw(self, fr, t, enter):
+        self.draw_common(fr, enter)
         lt = t - self.ts
-        if not (role == "prev" and self.cont_out):
-            paste(fr, self.frame, 1.0 if (self.cont_in and role == "cur") else alpha)
-        paste(fr, self.chip, alpha * (e_out(lt / 0.4) if role == "cur" else 1))
-        start, step = 0.55, 0.5
-        if lt < start + 0.1:
-            paste(fr, self.dots, alpha * (0.55 + 0.45 * math.sin(lt * 12)) * clamp((start + 0.1 - lt) / 0.15))
+        paste(fr, self.frame)
+        paste(fr, self.chip)
+        # the first line is there right after the cut, the rest follow one by one
         for i, spr in enumerate(self.sprites):
-            k = e_out((lt - start - i * step) / 0.35)
-            paste(fr, spr, alpha * k, dy=(1 - k) * 22)
+            k = e_out((lt - 0.2 - i * 0.5) / 0.3) if i else 1.0
+            paste(fr, spr, k, dy=(1 - k) * 22)
             if i == 1 and self.divider is not None:
-                paste(fr, self.divider, alpha * k, crop_w=k)
+                paste(fr, self.divider, k, crop_w=k)
 
 
 class TipScene(Scene):
@@ -709,16 +766,12 @@ class TipScene(Scene):
         c.block(tb, 0, 0, align="center")
         self.title = c.sprite(SAFE_L, y0 + badge + 46 + 30 + 34)
 
-    def draw(self, fr, t, alpha, enter, role):
+    def draw(self, fr, t, enter):
         lt = t - self.ts
-        cur = role == "cur"
-        kb = e_back(lt / 0.45) if cur else 1
-        paste(fr, self.badge, alpha * (e_out(lt / 0.25) if cur else 1), scale=0.6 + 0.4 * kb)
-        paste(fr, self.kick, alpha * (e_out((lt - 0.1) / 0.3) if cur else 1))
-        kt = e_out((lt - 0.08) / 0.45) if cur and self.idx else 1
-        paste(fr, self.title, alpha * kt, dx=(1 - kt) * 160)
-        paste(fr, self.sub, alpha * (e_out((lt - 0.2) / 0.35) if cur else 1),
-              dy=(1 - (e_out((lt - 0.2) / 0.35) if cur else 1)) * 20)
+        paste(fr, self.badge, scale=0.8 + 0.2 * e_back(lt / 0.3))
+        paste(fr, self.kick)
+        paste(fr, self.title, dy=(1 - e_out(enter)) * 40)
+        paste(fr, self.sub, dy=(1 - e_out(enter)) * 20)
 
 
 class CtaScene(Scene):
@@ -760,22 +813,195 @@ class CtaScene(Scene):
         c.text((cx, m + th - 52), label, font("bold", 38), WHITE, anchor="mm")
         return c.sprite(0, 0)
 
-    def draw(self, fr, t, alpha, enter, role):
+    def draw(self, fr, t, enter):
         lt = t - self.ts
-        cur = role == "cur"
-        k = e_out(lt / 0.4) if cur and self.idx else 1
-        paste(fr, self.title, alpha * k, dy=(1 - k) * 30)
+        paste(fr, self.title, dy=(1 - e_out(enter)) * 30)
         for i, tl in enumerate(self.tiles):
-            kk = e_back((lt - 0.35 - i * 0.18) / 0.45) if cur else 1
-            ka = e_out((lt - 0.35 - i * 0.18) / 0.25) if cur else 1
             bob = math.sin((lt - 1.2 - i * 0.5) * 2.6) * 6 if lt > 1.2 + i * 0.5 else 0
-            paste(fr, tl, alpha * ka, scale=0.7 + 0.3 * kk, dy=bob)
-        ks = e_out((lt - 0.6) / 0.35) if cur else 1
-        paste(fr, self.sub, alpha * ks, dy=(1 - ks) * 20)
+            paste(fr, tl, scale=0.85 + 0.15 * e_back((lt - i * 0.1) / 0.35), dy=bob)
+        paste(fr, self.sub, dy=(1 - e_out(enter)) * 20)
+
+
+def tag_pill(c, x, y, label, color, h=60, size=32):
+    """Solid pill with navy capitals; returns its width."""
+    f = font("extrabold", size)
+    tw = sum(text_w(f, ch) + 2 for ch in label) - 2
+    c.rrect((x, y, x + tw + 48, y + h), h / 2, color)
+    box = f.getbbox(label, anchor="la")
+    c.spaced(x + 24, y + h / 2 - (box[1] + box[3]) / 2 / SS_, label, f, NAVY_TOP, track=2)
+    return tw + 48
+
+
+class PuzzleScene(Scene):
+    """Find-the-mistake card; with "fixed" the same card gets the solution under it."""
+    LABEL_Y, LABEL_H = 360, 150
+    CARD_Y, CARD_H = 545, 330                 # sentence card: identical in both variants
+    FIX_Y, FIX_H = 915, 290
+    REASON_Y, REASON_H = 1240, 160
+    PAD = 40
+
+    def __init__(self, d, idx, ctx):
+        super().__init__(d, idx, ctx)
+        self.solved = bool(d.get("fixed"))
+        inner = CW - 2 * self.PAD
+        c = Canvas(CW, self.LABEL_H)
+        tb = fit_block(tokenize(strip_emoji(d.get("label", "")), MINT if self.solved else WHITE),
+                       "extrabold", 108, CW, self.LABEL_H, lh=1.05, max_lines=2, min_size=50)
+        c.block(tb, 0, (self.LABEL_H - tb.height) / 2, align="center")
+        self.label = c.sprite(SAFE_L, self.LABEL_Y)
+
+        sent = strip_emoji(d.get("sentence", ""))
+        stb = fit_block([(w, WHITE) for w in sent.split()], "bold", 116, inner,
+                        self.CARD_H - 50, lh=1.14, max_lines=4, min_size=48)
+        wrong = self.find_words(stb, d.get("wrong_word", "")) if self.solved else []
+        self.card = self.sentence_card(stb, self.CARD_Y, self.CARD_H, CARD_LINE)
+        self.card_wrong = self.strike = None
+        if wrong:
+            for li, a, b in wrong:
+                for wi in range(a, b):
+                    stb.lines[li][wi] = (stb.lines[li][wi][0], RED_LIGHT)
+            self.card_wrong = self.sentence_card(stb, self.CARD_Y, self.CARD_H, CARD_LINE)
+            self.strike = [self.strike_sprite(stb, *seg) for seg in wrong]
+        self.fix = self.reason = None
+        if self.solved:
+            fixed = re.sub(r"\b(an?|the) ", "\\1\u00a0", strip_emoji(d["fixed"]))   # article + noun
+            ftb = fit_block([(w, MINT) for w in fixed.split(" ") if w], "bold", stb.size,
+                            inner, self.FIX_H - 40, lh=1.14, max_lines=4, min_size=48)
+            self.fix = self.sentence_card(ftb, self.FIX_Y, self.FIX_H, MINT)
+            if d.get("reason"):
+                rtb = fit_block(tokenize(strip_emoji(d["reason"]), WHITE), "semibold", 50, CW,
+                                self.REASON_H, lh=1.28, max_lines=3, min_size=34)
+                c = Canvas(CW, self.REASON_H)
+                c.block(rtb, 0, 0, align="center")
+                self.reason = c.sprite(SAFE_L, self.REASON_Y)
+        else:
+            c = Canvas(300, 300)
+            c.ellipse((50, 58, 250, 258), VIOLET, alpha=0.45, blur=22)
+            c.ellipse((50, 50, 250, 250), VIOLET)
+            c.text((150, 152), "?", font("extrabold", 136), WHITE, anchor="mm")
+            self.q = c.sprite((W - 300) / 2, 920)
+            tr, fl = Canvas(CW, 16), Canvas(CW, 16)
+            tr.rrect((0, 0, CW, 16), 8, WHITE, alpha=0.13)
+            fl.rrect((0, 0, CW, 16), 8, VIOLET_LIGHT)
+            self.bar = tr.sprite(SAFE_L, 1270), fl.sprite(SAFE_L, 1270)
+
+    @staticmethod
+    def find_words(tb, phrase):
+        """First match of phrase in the wrapped block -> [(line, first word, last word + 1)]."""
+        def norm(w):
+            return re.sub(r"^\W+|\W+$", "", w).lower()
+        want = [norm(w) for w in phrase.split()]
+        flat = [(li, wi, norm(w)) for li, ln in enumerate(tb.lines) for wi, (w, _) in enumerate(ln)]
+        for i in range(len(flat) - len(want) + 1 if want else 0):
+            if [w for _, _, w in flat[i:i + len(want)]] == want:
+                segs = {}
+                for li, wi, _ in flat[i:i + len(want)]:
+                    segs.setdefault(li, []).append(wi)
+                return [(li, ws[0], ws[-1] + 1) for li, ws in segs.items()]
+        print(f"WARNING: wrong_word not found in sentence: {phrase!r}", file=sys.stderr)
+        return []
+
+    def sentence_card(self, tb, y, h, line):
+        m = 40
+        c = Canvas(CW + 2 * m, h + 2 * m)
+        c.rrect((m, m + 12, m + CW, m + h + 12), 40, (0, 0, 0), alpha=0.45, blur=16)
+        c.rrect((m, m, m + CW, m + h), 40, CARD_FILL, outline=line, width=1.5 if line != MINT else 4)
+        c.block(tb, m + self.PAD, m + (h - tb.height) / 2, align="center")
+        return c.sprite(SAFE_L - m, y - m)
+
+    def strike_sprite(self, tb, li, a, b):
+        sp, ln = text_w(tb.font, " "), tb.lines[li]
+        ws = [text_w(tb.font, w) for w, _ in ln]
+        x = SAFE_L + self.PAD + (tb.maxw - sum(ws) - sp * (len(ln) - 1)) / 2 + sum(ws[:a]) + sp * a
+        w = sum(ws[a:b]) + sp * (b - a - 1)
+        y = self.CARD_Y + (self.CARD_H - tb.height) / 2 + li * tb.line_h + tb.asc - tb.size * 0.27
+        c = Canvas(w + 28, 12)
+        c.rrect((0, 0, w + 28, 12), 6, RED)
+        return c.sprite(x - 14, y - 6)
+
+    def draw(self, fr, t, enter):
+        lt = t - self.ts
+        paste(fr, self.label)
+        if not self.solved:
+            paste(fr, self.card)
+            paste(fr, self.q, scale=1 + 0.07 * math.sin(lt * 2 * math.pi / 0.9))
+            paste(fr, self.bar[0])
+            w = int(CW * clamp(1 - lt / (self.te - self.ts)))
+            if w >= 16:
+                im = self.bar[1].img.crop((0, 0, w, 16))
+                fr.paste(im, (SAFE_L, int(self.bar[1].y)), im.getchannel("A"))
+            return
+        k = e_out((lt + 0.03) / 0.25)      # already striking on the first frame
+        paste(fr, self.card)
+        if self.card_wrong:
+            paste(fr, self.card_wrong, k)
+            for sprite in self.strike:
+                if k > 0:
+                    im = sprite.img.crop((0, 0, max(1, int(sprite.img.size[0] * k)), 12))
+                    paste(fr, Sprite(im, sprite.x, sprite.y))
+        kf = e_out((lt - 0.27) / 0.2)
+        paste(fr, self.fix, kf, dy=(1 - kf) * 30)
+        kr = e_out((lt - 0.7) / 0.25)
+        paste(fr, self.reason, kr, dy=(1 - kr) * 20)
+
+
+class MythScene(Scene):
+    """AFSONA card at once (screen middle); at +1.5 s it moves up and the HAQIQAT card joins."""
+    TRUTH_AT, SRC_AT = 1.5, 1.9
+    TOP, BOT = 340, 1500
+    PAD, TAG_H, GAP = 44, 60, 36
+
+    def __init__(self, d, idx, ctx):
+        super().__init__(d, idx, ctx)
+        inner = CW - 2 * self.PAD
+        mtb = fit_block(tokenize(strip_emoji(d["myth"]), WHITE), "extrabold", 80, inner, 280,
+                        lh=1.12, max_lines=3, min_size=48)
+        ttb = fit_block(tokenize(strip_emoji(d["truth"]), WHITE), "semibold", 56, inner, 450,
+                        lh=1.27, max_lines=7, min_size=38)
+        num = str(d["number"]) if d.get("number") is not None else ""
+        self.myth, mh = self.card(mtb, "AFSONA", RED, num)
+        self.truth, th = self.card(ttb, "HAQIQAT", MINT, "")
+        self.src, sh = None, 0
+        if d.get("source"):
+            stb = fit_block(tokenize(strip_emoji(d["source"]), MUTED), "medium", 36, CW, 90,
+                            lh=1.25, max_lines=2, min_size=28)
+            c = Canvas(CW, stb.height + 6)
+            c.block(stb, 0, 0, align="center")
+            self.src, sh = c.sprite(SAFE_L, 0), stb.height + 28
+        y = self.TOP + (self.BOT - self.TOP - (mh + self.GAP + th + sh)) / 2
+        self.y_mid = self.TOP + (self.BOT - self.TOP - mh) / 2 - 60
+        self.y_myth, self.y_truth = y, y + mh + self.GAP
+        self.y_src = self.y_truth + th + 28
+
+    def card(self, tb, tag, color, num):
+        m = 40
+        h = self.PAD + self.TAG_H + 28 + tb.height + self.PAD - 6
+        c = Canvas(CW + 2 * m, h + 2 * m)
+        c.rrect((m, m + 12, m + CW, m + h + 12), 40, (0, 0, 0), alpha=0.45, blur=16)
+        c.rrect((m, m, m + CW, m + h), 40, CARD_FILL, outline=color, width=3)
+        x, y = m + self.PAD, m + self.PAD
+        tag_pill(c, x, y, tag, color, h=self.TAG_H)
+        if num:
+            r_ = 38
+            cx, cy = m + CW - self.PAD - r_, y + self.TAG_H / 2
+            c.ellipse((cx - r_, cy - r_, cx + r_, cy + r_), color, alpha=0.18)
+            c.text((cx, cy + 1), num, font("extrabold", 46), color, anchor="mm")
+        c.block(tb, x, y + self.TAG_H + 28)
+        return c.sprite(SAFE_L - m, -m), h
+
+    def draw(self, fr, t, enter):
+        lt = t - self.ts
+        k = e_inout((lt - self.TRUTH_AT + 0.2) / 0.25)
+        paste(fr, self.myth, dy=self.y_mid + (self.y_myth - self.y_mid) * k,
+              scale=0.96 + 0.04 * e_out(enter))
+        kt = e_out((lt - self.TRUTH_AT) / 0.25)
+        paste(fr, self.truth, kt, dy=self.y_truth + (1 - kt) * 40)
+        paste(fr, self.src, e_out((lt - self.SRC_AT) / 0.25), dy=self.y_src)
 
 
 SCENE_TYPES = {"hook": HookScene, "chat_prompt": ChatPromptScene,
-               "chat_answer": ChatAnswerScene, "tip": TipScene, "cta": CtaScene}
+               "chat_answer": ChatAnswerScene, "tip": TipScene, "cta": CtaScene,
+               "puzzle": PuzzleScene, "myth": MythScene}
 
 SS_ = rd.SS
 
@@ -796,11 +1022,6 @@ class Reel:
         self.scenes = [SCENE_TYPES.get(s.get("type"), Generic)(s, i, ctx)
                        for i, s in enumerate(script)]
         for i, sc in enumerate(self.scenes):
-            prev = self.scenes[i - 1] if i else None
-            nxt = self.scenes[i + 1] if i + 1 < len(self.scenes) else None
-            sc.cont_in = bool(prev and prev.uses_card and sc.uses_card)
-            sc.cont_out = bool(nxt and nxt.uses_card and sc.uses_card)
-        for i, sc in enumerate(self.scenes):
             if isinstance(sc, ChatPromptScene):
                 prev = self.scenes[i - 1] if i else None
                 nxt = self.scenes[i + 1] if i + 1 < len(self.scenes) else None
@@ -811,14 +1032,11 @@ class Reel:
         fr = self.bg.copy()
         i = 0
         for j, sc in enumerate(self.scenes):
-            if sc.ts <= t:
+            if sc.ts <= t + 1e-6:
                 i = j
         sc = self.scenes[i]
         k = clamp((t - sc.ts) / TR) if i > 0 else 1.0
-        e = e_inout(k)
-        if k < 1:
-            self.scenes[i - 1].draw(fr, t, 1 - e, 1.0, "prev")
-        sc.draw(fr, t, e, k, "cur")
+        sc.draw(fr, t, k)
         paste(fr, self.chrome)
         paste(fr, self.ptrack)
         w = int(round(CW * clamp(t / self.T)))
@@ -1014,6 +1232,13 @@ def render_cover(cover, dars, path):
     for scale in [s / 100 for s in range(100, 50, -3)]:
         tb = TextBlock(tokenize(title, WHITE, hl), "extrabold", 128 * scale, CW, lh=1.04,
                        max_lines=4, min_size=72 * scale)
+        if ": “" in title:      # quoted sentence starts on its own line, intro stays on one line
+            intro, quote = title.split(": “", 1)
+            parts = [wrap_tokens(tokenize(x, WHITE, hl), tb.font, CW) for x in (intro + ":", "“" + quote)]
+            if len(parts[0]) > 1 and scale > 0.7:
+                continue
+            tb.lines = parts[0] + parts[1]
+            tb.height = tb.line_h * (len(tb.lines) - 1) + sum(tb.font.getmetrics()) / SS_
         sb = TextBlock(tokenize(sub, MUTED, cover.get("sub_highlight", ["bepul", "prompt"])), "semibold", 46 * scale, CW,
                        lh=1.3, max_lines=3, min_size=34)
         total = icon_h + 56 + tb.height + 50 + 12 + 46 + sb.height

@@ -1,0 +1,47 @@
+[
+  {
+    "t_start": 0,
+    "t_end": 3,
+    "type": "hook",
+    "headline": "Buni AI’ga hech qachon yozmang",
+    "highlight": [
+      "hech",
+      "qachon"
+    ],
+    "subtitle": "Parol, pasport, maxfiy hujjat"
+  },
+  {
+    "t_start": 3,
+    "t_end": 10,
+    "type": "myth",
+    "number": 1,
+    "myth": "AI bilan suhbatim sir qoladi",
+    "truth": "Gemini’dagi ayrim suhbatlarni tekshiruvchi odamlar ko‘rishi mumkin. Maxfiy ma’lumot yozmang.",
+    "source": "Manba: Google yordam sahifasi"
+  },
+  {
+    "t_start": 10,
+    "t_end": 17,
+    "type": "myth",
+    "number": 2,
+    "myth": "AI doim to‘g‘ri aytadi",
+    "truth": "ChatGPT ishonch bilan xato aytishi, hatto manbani o‘ylab topishi mumkin. Muhim faktni tekshiring.",
+    "source": "Manba: OpenAI yordam sahifasi"
+  },
+  {
+    "t_start": 17,
+    "t_end": 22.5,
+    "type": "myth",
+    "number": 3,
+    "myth": "AI o‘zbekchani tushunmaydi",
+    "truth": "Gemini’ning rasmiy tillar ro‘yxatida o‘zbek tili ham bor.",
+    "source": "Manba: Google yordam sahifasi"
+  },
+  {
+    "t_start": 22.5,
+    "t_end": 26.5,
+    "type": "cta",
+    "headline": "Qaysi afsonaga ishongandingiz?",
+    "subtitle": "1, 2 yoki 3 — izohda yozing"
+  }
+]

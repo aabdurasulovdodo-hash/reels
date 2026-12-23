@@ -60,7 +60,7 @@
     "title": "Gamma",
     "url": "gamma.app",
     "use": "Mavzudan bir necha daqiqada taqdimot tayyorlaydi",
-    "free": "Bir so‘rovda 10 tagacha slayd, PDF/PPTX eksport",
+    "free": "400 kredit (bir marta beriladi), bir so‘rovda 10 tagacha slayd, PDF/PPTX eksport",
     "prompt": "“Sun’iy intellekt va ta’lim” mavzusida 8 slaydli taqdimot tayyorla, har slaydda 3 tadan qisqa band bo‘lsin.",
     "note": "O‘zbekcha slayd yaratadi; bepul versiyada Gamma belgisi qoladi"
   },
@@ -72,7 +72,7 @@
     "use": "Masalani suratga oling va yechim qadamlarini ko‘ring",
     "free": "Google ilovasida bepul",
     "prompt": "Mana masala va uning yechimi: [matn yoki rasm]. Har bir qadamni o‘zbekcha, sodda tilda tushuntirib ber.",
-    "note": "Lens ko‘proq inglizcha yoki ruscha tushuntiradi. Promptni ChatGPT yoki Gemini’ga yozing"
+    "note": "Lens o‘zbekcha tushuntirmasa, promptni ChatGPT yoki Gemini’ga yozing"
   },
   {
     "type": "cta",

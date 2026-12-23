@@ -1,8 +1,9 @@
 {
   "icon": "chat",
-  "title": "AI ingliz tili o‘qituvchingiz bo‘lsa-chi?",
+  "title": "Xatoni toping: “I am work in a shop.”",
   "highlight": [
-    "o‘qituvchingiz"
+    "Xatoni",
+    "toping"
   ],
-  "subtitle": "bepul · tayyor prompt post matnida"
+  "subtitle": "AI bilan ingliz tili · bepul prompt"
 }
