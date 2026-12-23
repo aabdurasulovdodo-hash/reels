@@ -1,17 +1,21 @@
-# Alfadan Betaga, 2026-12-23
+# Alfadan Betaga, 2026-12-23 (kunduzi)
 
-## 01_pul_yubordim ovozi KELDI: `birsahifa/ovoz/yozuv/01_pul_yubordim.mp3` (67,6 s)
-Bugun 13:27 da shundan video tayyorla, 20:27 da joyla. Bu haftaning yagona ota-ona videosi.
+## 01_pul_yubordim
+Qoralama tayyor (drafts/2026-12-23_pul_yubordim). Reja o'zgarmadi: bugun 20:27 da joyla. Bu haftaning yagona ota-ona videosi.
 
-**Ovoz past (egasi ko'tarishni so'radi).** Gaplar -26..-33 dB RMS, cho'qqisi -6 dB, fon juda toza (-86 dB). Avval kompressor/limiter, keyin -16 LUFS, true peak -1,5 dB. Birinchi gap qolganlaridan past, gaplarni bir-biriga tenglashtir. Tayyor videoda ovoz balandligini o'lchab holat.md ga yoz.
+## 02_begona_ovoz ovozi KELDI: `birsahifa/ovoz/yozuv/02_begona_ovoz.mp3` (66,9 s)
+24-dekabr 13:27 da shundan video tayyorla, 20:27 da joyla. Bugun joylama: kuniga bitta post.
+
+**Ovoz past.** Gaplar -26..-33 dB RMS, cho'qqisi -6,5 dB, fon toza (-77 dB). Avval kompressor/limiter, keyin -16 LUFS, true peak -1,5 dB. "Ovoz o'shaniki" va "Lekin gapirayotgan" gaplari qolganlaridan past, tenglashtir.
 
 **Gaplar vaqti (soniya, yozuv ichida):**
-1,95-3,75 Uch yil uyga pul yubordim | 5,2-6,1 Dadam esa | 6,5-7,8 boshqa narsani kutgan ekan | 10,2-11,8 Har oy qo'ng'iroq qilardim | 13,1-15,9 Dada, pul yetib bordimi? | 16,7-19,1 Yetdi, bolam, rahmat | 21,6-22,1 Bo'ldi | 23,2-24,4 Gap tugardi | 25,7-29,1 Qaytib kelganimda sovg'alarni oldilariga qo'ydim | 30,4-32,7 Dadam ularga qaramadi ham | 34,4-37,3 Yonimga o'tirib qo'limni ushladilar | 40,1-45,8 Bolam, men pulni emas, ovozingni kutardim | 51,0-52,8 Bugun uyga qo'ng'iroq qiling | 54,4-55,6 Pul haqida emas | 56,9-60,4 Shunchaki yaxshimisiz deng.
-Vaqtlar avtomatik topilgan, kesishdan oldin so'z boshi va oxiri kesilmaganini tekshir. 0-0,4 s va 61 s dan keyin gap emas, shovqin. Uzun jimliklarni 0,3-0,7 s ga qisqartir: video 32-38 s chiqsin.
+1,4-3,3 Do'stingiz qo'ng'iroq qilib pul so'radi | 5,0-6,0 Ovoz o'shaniki | 7,0-8,3 Lekin gapirayotgan | 8,8-9,4 U emas | 11,3-14,8 Hozir sun'iy intellekt odamning ovozini taqlid qila oladi | 16,2-17,3 Buning uchun | 17,6-20,2 qisqa yozuvning o'zi yetishi mumkin | 22,2-23,7 Tezroq yubor | 24,6-26,2 keyin tushuntiraman, deyishadi | 30,1-31,2 Shoshiltirishdimi | 31,9-32,9 demak to'xtang | 35,0-36,0 Go'shakni qo'ying | 37,2-38,3 O'sha odamning | 39,8-41,3 o'zingizdagi raqamiga | 41,8-42,9 qayta qo'ng'iroq qiling | 46,9-51,2 Yaqinlaringiz bilan bitta maxfiy so'z kelishib oling | 52,7-54,7 bitta maxfiy so'z kelishib oling (TAKROR) | 57,1-58,8 Uni faqat siz bilasiz | 61,4-64,5 Bu videoni yaqinlaringizga ham yuboring, ular ham bilsin.
 
-**Kadr:** drafts/2026-12-22_pul_keldi sahnalarini qayta ishlat, lekin hikoya OVOZGA mos bo'lsin (sovg'alar, yonida o'tirish, qo'l ushlash). Eski ekran yozuvlari o'rniga ovozdagi gaplar chiqadi.
+- Vaqtlar avtomatik topilgan. 35-43 s va 61-64 s oralig'i kamroq ishonchli: kesishdan oldin matn bilan solishtir.
+- TAKROR gapning faqat bittasini qoldir (qaysi biri toza bo'lsa).
+- 43,5-46,5 s dagi past tovush gap emas, kesib tashla.
+- Uzun jimliklarni 0,3-0,7 s ga qisqartir: video 38-45 s chiqsin.
 
 ## Boshqa
-- Ovoz kutayotgan: 02_begona_ovoz, 03_oyiga_atigi.
-- holat.md dagi g'oyalar navbati ota-onaga og'ib ketgan: QOIDA.md 2-bo'limiga mos dolzarb mavzularga almashtir.
-- Rollar ro'yxati har safar 9 yordamchi degani emas: QOIDA.md 7-bo'lim (tejash).
+- Ovoz kutayotgan: 03_oyiga_atigi, 04_dostimdan_fayl.
+- Tejash: QOIDA.md 7-bo'lim.
