@@ -3,7 +3,7 @@
 Yangilangan: 2026-12-24, 18:50, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
-- Joylangan Shorts: 2.
+- Joylangan Shorts: 4 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM). Yopiq kutmoqda: ogk8IjXC9og (26.12).
   - 2026-12-22 10:34: "Qishda Yer Quyoshga eng yaqin keladi", video id ozmL94ZBHQI, ochiq. Egasi so'rovi bilan Alfa joyladi.
   - 2026-12-22 19:00: "Soat mili nega aynan o‘ngga yuradi?", video id eyiEzg0C53s, ochiq (19:15 da tekshirildi). Alfa joyladi.
 - **23.12 18:50: CHAQMOQ JOYLANMADI.** Windsor xatosi: "daily YouTube upload limit for this team: 1 upload a day". Bugungi yagona yuklashni eshik effekti olgan (15:06 da yuklangan, 24.12 19:00 da ochiladi, id 3IvuKRM7vXM).
@@ -21,7 +21,7 @@ Yangilangan: 2026-12-24, 18:50, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 | 22.12, 19:00 | Soat nega o‘ngga yuradi (3D) | Alfa: CHIQDI (eyiEzg0C53s) |
 | 23.12, 18:37 | Chaqmoq | CHIQMADI (kunlik yuklash cheklovi) |
 | 24.12, kunduzi | Ulkan qulupnay (gapsiz 3D; Chaqmoq, Bobo, Pufak) | Egasi Studio'da o‘zi yukladi: 00uDfqAv1_8 |
-| 24.12, 19:00 | Eshik effekti (3D, egasining ovozi) | Alfa (YouTube o‘zi ochadi) |
+| 24.12, 19:00 | Eshik effekti (3D, egasining ovozi) | Alfa: CHIQDI (3IvuKRM7vXM, 19:03 da tekshirildi) |
 | **25.12, 18:37** | Chaqmoq Quyosh sirtidan issiqroq (ovozli) | Delta |
 | **26.12, 18:37** | **Oy o‘chib qoldi (gapsiz 3D)** | YUKLANDI (ogk8IjXC9og), YouTube o‘zi ochadi |
 | **27.12, 18:37** | **Qochib ketgan soya (gapsiz 3D)** + haftalik hisobot | Delta 26.12 da yopiq yuklaydi, YouTube o‘zi ochadi |
