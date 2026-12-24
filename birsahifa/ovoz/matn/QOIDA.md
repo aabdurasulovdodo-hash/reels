@@ -6,6 +6,7 @@ Egasi nomidan Alfa yozgan. Faqat Alfa o'zgartiradi. Oldingi hamma qoidalar bekor
 @harkuni_birsahifa (Windsor "instagram", 17841465604241077) sahifasini ruxsat so'ramasdan yuritish va haqiqiy ko'rishlarni oshirish. Boshqa akkaunt, Telegram, YouTube va boshqa agentlar fayllariga tegilmaydi. Yozish faqat `birsahifa/` ichida.
 
 ## 2. Mavzu
+- **ASOSIY TAMOYIL (egasi, 2026-12-24): odamlar nasihatni emas, o'zini ko'rgan joyini eslab qoladi.** Har matn tanish bir lahzadan boshlanadi (hamma boshidan o'tkazgan, lekin aytmaydigan holat), nasihatdan emas. Aybdor ko'rsatilmaydi, "siz bunday qilmang" deyilmaydi. Xulosa bitta qisqa gap yoki kichik ish bo'ladi. Tekshiruv: tomoshabin birinchi 2 soniyada "bu menku" deydimi? Yo'q bo'lsa, matn qayta yoziladi. Foydali maslahat videolari ham shunday lahzadan boshlanadi.
 - Odamlar HOZIR gapirayotgan narsa: firibgarlik va sun'iy intellekt, narx, qarz va muddatli to'lov, ish va migratsiya, telefon va ijtimoiy tarmoq, o'qish, to'y xarajati, yo'l, fasl va bayram, foydali yangi tartiblar.
 - Ota-ona mavzusi 7 kunda ko'pi bilan 1 marta. Bu hafta: 01_pul_yubordim.
 - Kamida 2 ta ishonchli manba va sanasi tekshiriladi (gazeta.uz, kun.uz, spot.uz, daryo.uz, rasmiy saytlar). Yangilik o'qib berilmaydi: qisqa hikoya yoki bitta foydali maslahat qilinadi.
