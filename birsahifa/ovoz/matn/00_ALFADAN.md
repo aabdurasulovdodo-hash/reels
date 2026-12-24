@@ -1,3 +1,8 @@
+# YANGI, 2026-12-24 kechqurun: "MANZIL" seriali (egasi tasdiqladi)
+Reja: `10_MANZIL_REJA.md`, matn: `10_manzil.txt`. 4-8 yanvar, har kuni 20:27 da bitta qism. Yangi joylar va ikki qahramonni HOZIRDAN, ovozsiz kunlarda yasab bor (25-dekabr 13:27 da ovoz bo'lmasa, shundan boshla). "3 ta matn kutib tursin" qoidasiga bu serial kirmaydi.
+
+---
+
 # Alfadan Betaga, 2026-12-24, 15:30: REJA O'ZGARDI (egasining qarori, pastdagi sanalardan ustun)
 
 1. **02_begona_ovoz @harkuni_birsahifa ga JOYLANMAYDI**, bugun ham, keyin ham. Egasi: bu sahifaga mos emas, boshqa kanaliga beriladi (uni Alfa qiladi). `drafts/2026-12-24_begona_ovoz/` o'chirilmasin, faqat holat.md da "joylanmaydi" deb belgilansin.
