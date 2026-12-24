@@ -20,6 +20,7 @@ Yangilangan: 2026-12-24, 12:30, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 |---|---|---|
 | 22.12, 19:00 | Soat nega o‘ngga yuradi (3D) | Alfa: CHIQDI (eyiEzg0C53s) |
 | 23.12, 18:37 | Chaqmoq | CHIQMADI (kunlik yuklash cheklovi) |
+| 24.12, kunduzi | Ulkan qulupnay (gapsiz 3D; Chaqmoq, Bobo, Pufak) | Egasi Studio'da o‘zi yukladi: 00uDfqAv1_8 |
 | 24.12, 19:00 | Eshik effekti (3D, egasining ovozi) | Alfa (YouTube o‘zi ochadi) |
 | **25.12, 18:37** | Chaqmoq Quyosh sirtidan issiqroq (ovozli) | Delta |
 | **26.12, 18:37** | **Oy o‘chib qoldi (gapsiz 3D)** | Delta 24.12 da yopiq yuklaydi, YouTube o‘zi ochadi |
@@ -30,6 +31,7 @@ Yangilangan: 2026-12-24, 12:30, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 
 23.12 da Delta qatorlarni bir kunga surdi (egasi tasdiqlagan jadval cheklov sababli bajarilmadi).
 
+- **ULKAN QULUPNAY (24.12, id 00uDfqAv1_8):** egasi YouTube Studio'da o‘zi yukladi, sarlavhasi «Don't Touch That Giant Berry!». QAYTA YUKLANMASIN. Bu Windsor hisobidan emas: bugungi yopiq yuklash (Oy o‘chib qoldi) o‘z kuchida. Ko‘rishlarini ham kuzat.
 - **24.12 kuni Delta OCHIQ HECH NARSA JOYLAMASIN**, Alfaning videosi hali ochilmagan bo'lsa ham. Bitta istisno: quyidagi yopiq yuklash.
 
 ### OY O‘CHIB QOLDI (egasi 24.12 da tasdiqladi, videoni Alfa yasadi va tekshirdi)
@@ -49,7 +51,7 @@ Yangilangan: 2026-12-24, 12:30, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 - **YANGI QOIDA (egasi, 23.12): har videoning O'RTASIDA obuna va layk eslatmasi chiqsin.** Ikki joyda, 1,5-2,5 s dan: qizil OBUNA BO‘LING tugmasi (bosiladi, OBUNA BO‘LDINGIZ bo'ladi) va alohida joyda layk belgisi. Tepada, kichik, yozuv va asosiy tasvirni to'smasin, birinchi 5 soniyada chiqmasin. Oxirida ham obuna tugmasi bo'lsin. Chiroq va sakkizoyoqqa 23.12 da QO'SHILDI (belgilar.py; faqat toza renderga qo'llansin).
 - **CHAQMOQ TAYYOR:** `youtube/shorts/2026-12-23_chaqmoq.mp4` (egasining ovozi, 32,7 s, sha256 mos keldi, bo'laklar o'chirildi, GitHub Pages'ga chiqdi). Sarlavha, tavsif, teglar: `youtube/drafts/2026-12-23_chaqmoq/meta.json`. Faqat yuklash qoldi.
 - Papka nomidagi sana (2026-12-23_chaqmoq, 2026-12-24_chiroq) eski rejadan qolgan; joylash kuni faqat shu jadvaldan olinadi.
-- Alfa videolarining mavzusi takrorlanmasin: soat yo'nalishi, eshik effekti, oy o‘chib qoldi, qochib ketgan soya.
+- Alfa videolarining mavzusi takrorlanmasin: soat yo'nalishi, eshik effekti, oy o‘chib qoldi, qochib ketgan soya, ulkan qulupnay.
 
 ## 25.12 (18:37 da joylanadi) — Chaqmoq Quyosh sirtidan issiqroq (32,7 s, ovozli): VIDEO TAYYOR
 
