@@ -1,0 +1,935 @@
+{
+ "duration": 41.766666666666666,
+ "fade_out": 0.25,
+ "shots": [
+  {
+   "set": "P",
+   "start": 0,
+   "xf": 0,
+   "ui": [
+    [
+     0,
+     "ring"
+    ],
+    [
+     0.95,
+     "talk"
+    ]
+   ],
+   "bubble": [
+    1.25,
+    "Pul yubor, iltimos!"
+   ],
+   "tracks": {
+    "push": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      0.6
+     ]
+    ]
+   }
+  },
+  {
+   "set": "B",
+   "start": 2.47,
+   "xf": 0,
+   "frame": "close",
+   "still": true,
+   "ear": true,
+   "phase": 9,
+   "cars": [
+    0.7
+   ],
+   "tracks": {
+    "sad": 0.25,
+    "look": 0.2,
+    "pitch": 0.06,
+    "push": 0.3
+   }
+  },
+  {
+   "set": "U",
+   "start": 3.94,
+   "xf": 0.12,
+   "frame": "man",
+   "red": 1.69,
+   "tracks": {
+    "push": [
+     [
+      0,
+      0
+     ],
+     [
+      1.69,
+      0.5
+     ],
+     [
+      2.19,
+      1.3
+     ]
+    ]
+   }
+  },
+  {
+   "set": "U",
+   "start": 6.85,
+   "xf": 0.2,
+   "frame": "screen",
+   "t0": 0.4,
+   "t1": 3.32
+  },
+  {
+   "set": "P",
+   "start": 10.97,
+   "xf": 0.2,
+   "ui": [
+    [
+     0,
+     "voice"
+    ]
+   ],
+   "play": [
+    1.26,
+    2.86
+   ],
+   "phase": 3
+  },
+  {
+   "set": "P",
+   "start": 15.26,
+   "xf": 0.1,
+   "ui": [
+    [
+     0,
+     "pay"
+    ]
+   ],
+   "bubble": [
+    0.1,
+    "Tezroq yubor!"
+   ],
+   "phase": 5,
+   "tracks": {
+    "push": 0.6
+   }
+  },
+  {
+   "set": "U",
+   "start": 16.64,
+   "xf": 0.1,
+   "frame": "man",
+   "phase": 4,
+   "tracks": {
+    "push": 1.0
+   }
+  },
+  {
+   "set": "P",
+   "start": 18.86,
+   "xf": 0.12,
+   "ui": [
+    [
+     0,
+     "pay"
+    ],
+    [
+     1.98,
+     "stop"
+    ],
+    [
+     3.28,
+     "hang"
+    ],
+    [
+     4.15,
+     "ended"
+    ]
+   ],
+   "tap": [
+    4.02
+   ],
+   "phase": 8,
+   "tracks": {
+    "push": 0.3
+   }
+  },
+  {
+   "set": "P",
+   "start": 23.58,
+   "xf": 0.2,
+   "ui": [
+    [
+     0,
+     "list"
+    ],
+    [
+     3.51,
+     "dial"
+    ]
+   ],
+   "tap": [
+    3.36
+   ],
+   "hl": 1.73,
+   "phase": 11
+  },
+  {
+   "set": "B",
+   "start": 27.61,
+   "xf": 0.15,
+   "frame": "close",
+   "still": true,
+   "ear": true,
+   "phase": 14,
+   "cars": [
+    0.4
+   ],
+   "tracks": {
+    "sad": 0,
+    "look": 0.2,
+    "pitch": 0.04,
+    "push": 0.2,
+    "smile": [
+     [
+      0,
+      0
+     ],
+     [
+      0.6,
+      0.7
+     ]
+    ]
+   }
+  },
+  {
+   "set": "G",
+   "start": 28.76,
+   "xf": 0.2,
+   "frame": "face",
+   "phase": 7,
+   "no_gifts": true,
+   "tracks": {
+    "mouth": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.1,
+      0.0
+     ],
+     [
+      0.2,
+      0.0
+     ],
+     [
+      0.3,
+      0.21
+     ],
+     [
+      0.4,
+      0.27
+     ],
+     [
+      0.5,
+      0.12
+     ],
+     [
+      0.6,
+      0.25
+     ],
+     [
+      0.7,
+      0.27
+     ],
+     [
+      0.8,
+      0.3
+     ],
+     [
+      0.9,
+      0.32
+     ],
+     [
+      1.0,
+      0.32
+     ],
+     [
+      1.1,
+      0.22
+     ],
+     [
+      1.2,
+      0.26
+     ],
+     [
+      1.3,
+      0.27
+     ],
+     [
+      1.4,
+      0.28
+     ],
+     [
+      1.5,
+      0.2
+     ],
+     [
+      1.6,
+      0.06
+     ],
+     [
+      1.7,
+      0.02
+     ],
+     [
+      1.8,
+      0.01
+     ],
+     [
+      1.9,
+      0.0
+     ],
+     [
+      2.0,
+      0.05
+     ],
+     [
+      2.1,
+      0.24
+     ],
+     [
+      2.2,
+      0.04
+     ],
+     [
+      2.3,
+      0.32
+     ],
+     [
+      2.4,
+      0.22
+     ],
+     [
+      2.5,
+      0.27
+     ],
+     [
+      2.6,
+      0.09
+     ],
+     [
+      2.7,
+      0.14
+     ],
+     [
+      2.8,
+      0.3
+     ],
+     [
+      2.9,
+      0.29
+     ],
+     [
+      3.0,
+      0.25
+     ],
+     [
+      3.1,
+      0.34
+     ],
+     [
+      3.2,
+      0.22
+     ],
+     [
+      3.3,
+      0.09
+     ],
+     [
+      3.4,
+      0.27
+     ],
+     [
+      3.5,
+      0.24
+     ],
+     [
+      3.6,
+      0.23
+     ],
+     [
+      3.7,
+      0.06
+     ],
+     [
+      3.8,
+      0.17
+     ],
+     [
+      3.9,
+      0.24
+     ],
+     [
+      4.0,
+      0.15
+     ],
+     [
+      4.1,
+      0.02
+     ],
+     [
+      4.2,
+      0.0
+     ],
+     [
+      4.3,
+      0.0
+     ],
+     [
+      4.4,
+      0.0
+     ],
+     [
+      4.5,
+      0.0
+     ]
+    ],
+    "smile": 0.25,
+    "smile_s": [
+     [
+      1.5,
+      0
+     ],
+     [
+      2.6,
+      0.45
+     ]
+    ],
+    "sad": 0.2,
+    "warm": 1.2
+   }
+  },
+  {
+   "set": "P",
+   "start": 33.27,
+   "xf": 0.2,
+   "ui": [
+    [
+     0,
+     "secret"
+    ]
+   ],
+   "phase": 15
+  },
+  {
+   "set": "B",
+   "start": 35.6,
+   "xf": 0.2,
+   "frame": "close",
+   "glow_phone": true,
+   "still": true,
+   "phase": 20,
+   "cars": [
+    1.2
+   ],
+   "tracks": {
+    "sad": 0,
+    "pitch": 0.14,
+    "read": [
+     [
+      1.5,
+      1
+     ],
+     [
+      2.0,
+      0.3
+     ]
+    ],
+    "smile": [
+     [
+      0.4,
+      0
+     ],
+     [
+      1.3,
+      0.7
+     ]
+    ]
+   }
+  },
+  {
+   "set": "E",
+   "start": 38.09,
+   "end": 41.766666666666666,
+   "xf": 0.2,
+   "tracks": {
+    "lift": [
+     [
+      -0.2,
+      0
+     ],
+     [
+      0.8,
+      1
+     ]
+    ],
+    "smile": [
+     [
+      0.7,
+      0.1
+     ],
+     [
+      1.8,
+      1
+     ]
+    ],
+    "brow": [
+     [
+      0.3,
+      0
+     ],
+     [
+      0.9,
+      1
+     ],
+     [
+      3,
+      0.5
+     ]
+    ],
+    "mouth": [
+     [
+      1.6,
+      0
+     ],
+     [
+      1.9,
+      0.4
+     ],
+     [
+      2.2,
+      0.1
+     ],
+     [
+      2.5,
+      0.4
+     ],
+     [
+      2.9,
+      0.1
+     ]
+    ],
+    "warm": [
+     [
+      1,
+      1.1
+     ],
+     [
+      3,
+      1.4
+     ]
+    ]
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "*Do‘stingiz* qo‘ng‘iroq\nqilib pul so‘radi.",
+   "start": 0,
+   "end": 2.47,
+   "y": 1250,
+   "size": 68,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Ovoz *o‘shaniki.*",
+   "start": 2.47,
+   "end": 3.94,
+   "y": 1250,
+   "size": 88,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Lekin gapirayotgan",
+   "start": 3.94,
+   "end": 5.58,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "*u emas.*",
+   "start": 5.58,
+   "end": 6.85,
+   "y": 1250,
+   "size": 110,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Hozir *sun’iy intellekt*",
+   "start": 7.0,
+   "end": 8.6,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "odamning *ovozini*\ntaqlid qila oladi.",
+   "start": 8.6,
+   "end": 10.97,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Buning uchun",
+   "start": 10.97,
+   "end": 12.18,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "*qisqa yozuvning*\no‘zi yetishi mumkin.",
+   "start": 12.18,
+   "end": 15.26,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "— *Tezroq* yubor,",
+   "start": 15.26,
+   "end": 16.64,
+   "y": 1250,
+   "size": 88,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "keyin *tushuntiraman,*\ndeyishadi.",
+   "start": 16.64,
+   "end": 18.86,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Shoshiltirishdimi,",
+   "start": 18.86,
+   "end": 20.47,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "demak *to‘xtang.*",
+   "start": 20.47,
+   "end": 22.14,
+   "y": 1250,
+   "size": 92,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "*Go‘shakni* qo‘ying.",
+   "start": 22.14,
+   "end": 23.58,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "O‘sha odamning",
+   "start": 23.58,
+   "end": 25.16,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "*o‘zingizdagi* raqamiga",
+   "start": 25.16,
+   "end": 26.94,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "*qayta* qo‘ng‘iroq\nqiling.",
+   "start": 26.94,
+   "end": 28.76,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Yaqinlaringiz bilan",
+   "start": 28.76,
+   "end": 30.61,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "bitta *maxfiy so‘z*\nkelishib oling.",
+   "start": 30.61,
+   "end": 33.27,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Uni *faqat siz*\nbilasiz.",
+   "start": 33.27,
+   "end": 35.6,
+   "y": 1250,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Bu videoni\n*yaqinlaringizga*\nham yuboring.",
+   "start": 35.6,
+   "end": 38.09,
+   "y": 1190,
+   "size": 76,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Ular ham *bilsin.*",
+   "start": 38.09,
+   "end": 39.31,
+   "y": 1250,
+   "size": 88,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Saqlab qo‘ying\nYaqiningizga yuboring\nObuna bo‘ling\n*@harkuni_birsahifa*",
+   "start": 39.31,
+   "end": 42.77,
+   "y": 1090,
+   "size": 70,
+   "plate": true,
+   "color": "white"
+  }
+ ],
+ "badges": [
+  {
+   "kind": "sub",
+   "start": 12.48,
+   "end": 14.78
+  },
+  {
+   "kind": "like",
+   "start": 24.23,
+   "end": 26.23
+  }
+ ],
+ "sfx": [
+  [
+   0,
+   "ring",
+   0.1
+  ],
+  [
+   0.95,
+   "tap",
+   0.3
+  ],
+  [
+   5.61,
+   "hit",
+   0.5
+  ],
+  [
+   15.36,
+   "pop",
+   0.25
+  ],
+  [
+   20.82,
+   "hit",
+   0.35
+  ],
+  [
+   22.88,
+   "tap",
+   0.45
+  ],
+  [
+   26.94,
+   "tap",
+   0.4
+  ],
+  [
+   27.34,
+   "dial",
+   0.1
+  ],
+  [
+   39.36,
+   "chime",
+   0.3
+  ],
+  [
+   12.48,
+   "pop",
+   0.16
+  ],
+  [
+   13.48,
+   "tap",
+   0.2
+  ],
+  [
+   24.23,
+   "pop",
+   0.16
+  ]
+ ],
+ "voice": {
+  "p1": [
+   [
+    0.1,
+    2.17
+   ]
+  ],
+  "p2": [
+   [
+    2.59,
+    3.69
+   ]
+  ],
+  "p3": [
+   [
+    4.09,
+    5.45
+   ]
+  ],
+  "p4": [
+   [
+    5.63,
+    6.43
+   ]
+  ],
+  "p5": [
+   [
+    7.05,
+    10.67
+   ]
+  ],
+  "p6": [
+   [
+    11.09,
+    12.08
+   ]
+  ],
+  "p7": [
+   [
+    12.23,
+    14.91
+   ]
+  ],
+  "p8": [
+   [
+    15.46,
+    16.52
+   ]
+  ],
+  "p9": [
+   [
+    16.74,
+    18.51
+   ]
+  ],
+  "p10": [
+   [
+    19.06,
+    20.24
+   ]
+  ],
+  "p11": [
+   [
+    20.52,
+    21.66
+   ]
+  ],
+  "p12": [
+   [
+    22.26,
+    23.4
+   ]
+  ],
+  "p13": [
+   [
+    23.78,
+    25.01
+   ]
+  ],
+  "p14": [
+   [
+    25.21,
+    26.84
+   ]
+  ],
+  "p15": [
+   [
+    26.99,
+    28.16
+   ]
+  ],
+  "p16": [
+   [
+    29.06,
+    33.0
+   ]
+  ],
+  "p17": [
+   [
+    33.42,
+    35.32
+   ]
+  ],
+  "p18": [
+   [
+    35.9,
+    37.99
+   ]
+  ],
+  "p19": [
+   [
+    38.19,
+    39.26
+   ]
+  ]
+ },
+ "music": {
+  "stop": 20.82,
+  "back": 22.06,
+  "warm": 28.76
+ }
+}

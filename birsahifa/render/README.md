@@ -31,3 +31,9 @@ Files: `sdf.cpp` (3-D renderer, auto-compiled with g++ into /tmp), `engine.py` (
 ## Added 2026-12-23
 * Set G: father and son side by side at the table. `frame`: wide | hands | face; `hand_back`: when the son's hand leaves the gift; `phase`: idle-motion offset; tracks gift, sit, hold (0..1), look_f, look_s (1 = at each other), mouth, smile, smile_s, sad, warm, push. Free text area in wide: y 200-450.
 * `sound_ovozli.py script.json voice.wav out.wav`: owner's voice + own music + effects, -16 LUFS; needs `"voice"` in script.json (written by the draft's `ovoz.py`).
+
+## Added 2026-12-24 (`sets2.py`)
+* P: smartphone held in his hand (`grip`), crisp live screen. `ui`: [[time, state], ...] with ring | talk | voice | pay | stop | hang | ended | list | dial | secret; `bubble` [time, text], `tap` [times], `play` [t0, t1], `hl`. Keep screen content above tex y 900 (captions sit at y 1215+). Top y 200-380 is free for badges.
+* U: `frame` man (faceless "Begona", `red` = time the light turns red) | screen (monitor copying a voice line between `t0` and `t1`).
+* B: `"ear": true` = smartphone at his ear, track `smile`. G: `"no_gifts": true`.
+* script `badges`: [{"kind": "sub" | "like", "start", "end", "x", "y"}]; `sfx`: [[time, ring | tap | pop | dial | hit | chime, gain]]; `music`: {"stop", "back", "warm"} (sound_ovozli.py: minor first part, warm end).

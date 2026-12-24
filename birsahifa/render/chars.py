@@ -256,7 +256,7 @@ def smartphone(s, M):
     s.pop()
 
 # ---------- yigit, walking ----------
-def yigit(s, M=np.eye(4), ph=0., yaw=0., pitch=.05, stride=.95, still=False, phone_=False, lower=0., t=0., legs=True, rM=None, lM=None, **face):
+def yigit(s, M=np.eye(4), ph=0., yaw=0., pitch=.05, stride=.95, still=False, phone_=False, lower=0., t=0., legs=True, rM=None, lM=None, ear=False, hood=False, **face):
     """ph = walk phase in cycles; faces +z; travels 2*stride*... per cycle (foot-locked)"""
     TA = 2 * math.pi; s.push(M); bob = -.06 * math.cos(2 * TA * (ph - .07)); sway = .05 * math.sin(TA * ph); hipy = 3.31 + bob; rot = .13 * math.sin(TA * ph + math.pi / 2)
     if still: bob = .02 * math.sin(t * 1.9); hipy = 3.31 + bob; sway = .035 * math.sin(t * .8); rot = .03 * math.sin(t * .6)
@@ -287,6 +287,9 @@ def yigit(s, M=np.eye(4), ph=0., yaw=0., pitch=.05, stride=.95, still=False, pho
         if phone_ and q < 0:   # phone held up in front of the chest, screen to the face
             pc = V(-.20 + .02 * math.sin(t * 1.3), 1.78 - .5 * lower + .015 * math.sin(t * 2.1), 1.28); py = nrm(V(.10, .80, .60)); pz = nrm(V(.10, .62, -.80)); PM = frame(py, pz, pc); fd = nrm(V(.42, .74, .30)); bk = nrm(V(-.34, -.42, .84)); hM = frame(fd, bk, V(0, 0, 0)); hw = pc - fd * .36 + bk * .13 - py * .10
             el, wr = ik(sh, hw - nrm(V(.35, .5, .6)) * .10, 1.02, .92, (-.55, -1, -.25)); f = nrm(wr - el)
+        if ear and q < 0:   # smartphone at his right ear, rigid with the head
+            Hm = T(0, 3.02, .10) @ Ry(rot + yaw) @ Rx(pitch); k_ = 1.10 if hood else 1.; PM = Hm @ frame((.10, .90, -.42), (.98, -.08, .10), V(-.90 * k_, -.27, .12)); fd = nrm(V(.10, .60, .78)); bk = nrm(V(-.97, .04, .10)); hM = frame(fd, bk, V(0, 0, 0)); hM[:3, 3] = V(-.90 * k_, -.27, .12) - V(.10, .90, -.42) * .10 - fd * .30 + hM[:3, 2] * .125; hM = Hm @ hM; f = V(0, 1, 0)
+            for _ in range(4): el, wr = ik(sh, hM[:3, 3] - f * .16, 1.02, .92, (-.8, -.9, .15)); f = nrm(wr - el)
         XM = rM if q < 0 else lM
         if XM is not None:   # hand matrix given in body space (seated: hands on the table)
             XM = np.linalg.inv(Mt) @ XM; f = V(0, 1, 0)
@@ -294,9 +297,13 @@ def yigit(s, M=np.eye(4), ph=0., yaw=0., pitch=.05, stride=.95, still=False, pho
         s.group(); s.cone(sh, el, .33, .265, HOODIE); s.cone(el, wr, .265, .20, HOODIE, .1); s.group(); s.torus(wr, .15, .075, vary(HOODIE, id=8, a=7, b=.012), 0, rot=frame(f, (0, 0, 1), V(0, 0, 0)))
         HM = frame(f, (q, 0, .15), wr + nrm(f) * .16); hp = mixpose('relax', 'fist', .3)
         if phone_ and q < 0: hM[:3, 3] = hw; HM = hM; hp = 'call'; smartphone(s, PM)
+        if ear and q < 0: HM = hM; hp = 'call'; smartphone(s, PM)
         if XM is not None: HM = XM; hp = 'flat'
         if q > 0: s.group(); s.add(4, frame(f, (0, 0, 1), wr + nrm(f) * .13), (.05, .165, .02), mat('#0c0c0e', 0, .3, .06), 0, 0, br=.2)
         hand(s, HM, q, hp, vary(SKIN_Y, tex=None), size=.80)
+    if hood:   # begona: faceless figure, hood up
+        s.push(T(0, 3.02, .10) @ Ry(rot + yaw) @ Rx(pitch) @ Sc(.88)); s.group(); dk = mat('#020203', 7, .95, .0); s.ell((0, .10, -.12), (1.0, 1.16, 1.02), HOODIE); s.cone((0, .9, -.2), (0, 1.18, -.42), .42, .16, HOODIE, .3); s.ell((0, -.75, -.05), (.80, .55, .70), HOODIE, .3); s.ell((0, .0, .86), (.66, .86, .74), HOODIE, .10, 1)
+        s.torus((0, .0, .52), .74, .085, vary(HOODIE, id=8, a=9, b=.012), .05, rot=Rx(math.pi / 2 - .08), scale=(.94, 1, 1.17)); s.group(); s.ell((0, -.02, .10), (.74, .90, .50), dk); s.pop(); s.pop(); s.pop(); return
     s.push(T(0, 3.02, .10) @ Ry(rot + yaw) @ Rx(pitch) @ Sc(.80)); head(s, np.eye(4), 'yigit', **{**dict(blink=0), **face}); s.pop(); s.pop(); s.pop()
 
 # ---------- push-button phone (face +z, top +y, centre at origin; half size .30 x .66 x .085) ----------

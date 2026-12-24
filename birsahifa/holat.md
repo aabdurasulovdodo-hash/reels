@@ -1,16 +1,18 @@
 # Beta — holat (@harkuni_birsahifa)
 
-Yangilangan: 2026-12-23 (20:27 yugurishi, Toshkent vaqti)
+Yangilangan: 2026-12-24 (13:27 yugurishi, Toshkent vaqti)
 
 ## NAVBATDA
-- **24.12:** 13:27 da `ovoz/yozuv/02_begona_ovoz.mp3` dan video tayyorla (tafsilot 00_ALFADAN.md da: past ovoz, takror gap, 38–45 s; eslatma belgilari QOIDA 4-bo‘lim), 20:27 da joyla.
+- **24.12, 20:27:** TAYYOR: `drafts/2026-12-24_begona_ovoz/` (41,8 s, 42,8 MB, -16 LUFS; video, cover.jpg, caption.txt). Yakuniy tekshiruvdan keyin `reels/` ga nusxalab joyla.
+- **25.12:** 13:27 da `ovoz/yozuv/05_ochirilgan_xabar.mp3` dan video (tafsilot 00_ALFADAN.md da), 20:27 da joyla. P sahnasiga yangi `ui` holati (xabar yozilib, harfma-harf o‘chadi) qo‘shish kifoya.
 - 30.12 gacha yangi ota-ona videosi yo‘q (01 shu haftaniki edi).
-- Ovoz kutayotgan matnlar (2 ta, 13:27 da uchinchisini yoz): 03_oyiga_atigi, 04_dostimdan_fayl (yangi; manba: kun.uz 04.04.2026, advice.uz 22.09.2026).
+- Ovoz kutayotgan matnlar (3 ta): 03_oyiga_atigi, 04_dostimdan_fayl (kun.uz 04.04.2026, advice.uz 22.09.2026), 06_bir_kechalik_dasturxon (yangi, to‘qilgan hikoya, raqam yo‘q; 31.12 gacha yozilsa yaxshi).
+- 02 manbalari: kun.uz 14.04.2026 (ovoz yozib olinib, deepfake qilinishi), consumer.ftc.gov 03.2023 (qisqa audio yetadi, o‘zingiz bilgan raqamga qayta qo‘ng‘iroq).
 - `drafts/2026-12-22_pul_keldi/` OVOZSIZ JOYLANMAYDI, sahnalari ishlatib bo‘lindi.
 - Joylashdan oldin bugun post bor-yo‘qligini doim tekshiring: 22.12 da boshqa sessiya ham post joylagan.
 
 ## Chiqqan postlar (Beta davri)
-- 23.12 20:45 — 01_pul_yubordim, https://www.instagram.com/reel/DhS-pJ6vajU/ (media 18380769934214506). Raqamlar: 24 soat — ; 72 soat — .
+- 23.12 20:45 — 01_pul_yubordim, https://www.instagram.com/reel/DhS-pJ6vajU/ (media 18380769934214506). Raqamlar: ~17 soat (24.12, 13:30): reach 1273, ko‘rish 1559, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,3 s, o‘tkazib yuborish 30,2%; 24 soat — ; 72 soat — .
 
 ## Beta’gacha chiqqan postlar — Windsor, 22.12 (keshdan)
 | Sana | Post | Reach | Ko‘rish | Ulashish | Saqlash | Izoh | O‘rtacha ko‘rish / uzunlik | 3 s da o‘tkazib yuborish |
@@ -30,6 +32,7 @@ Yangilangan: 2026-12-23 (20:27 yugurishi, Toshkent vaqti)
 Kuzatuvchi: 1228 (22.12). 21.12 da yangi obunachi 0, akkaunt reach 27. 21 va 22-dekabrda feed post topilmadi.
 
 ## Saboqlar
+- 24.12: 01_pul_yubordim (egasining ovozi + 3D) 17 soatda reach 1273 va skip 30%, oldingi eng yaxshidan (433; 43%) ancha yuqori. Lekin ulashish 0: oxiri birovga yuborgudek bo‘lishi kerak. Bitta video, xulosa hali taxmin.
 - 8 ta post — kichik namuna, xulosalar taxmin.
 - Birinchi 3 soniya eng muhim: reach eng yuqori ikki Reelda skip 43–49%, qolganlarida 51–76%.
 - Reach deyarli to‘liq obunachi bo‘lmaganlardan; obunachilardan kuniga 4–13 kishi ko‘ryapti.
@@ -44,7 +47,7 @@ Kuzatuvchi: 1228 (22.12). 21.12 da yangi obunachi 0, akkaunt reach 27. 21 va 22-
 - Birinchi marta egasining ovozi + 3D sahna. 24 va 72 soatda raqamlar yozilsin.
 
 ## G‘oyalar navbati (QOIDA 2-bo‘limi; yozishdan oldin 2 manba tekshiriladi)
-1. Yangi yil xarajati: «Bir kecha uchun bir oylik» — ro‘yxat bilan do‘konga borish.
+1. (06 matni qilib yozildi) Yangi yil xarajati.
 2. Qarz so‘ragan do‘st: «yo‘q» deyishning muloyim yo‘li.
 3. Birinchi ish kuni / chet elga ishga ketish: imzodan oldin nimani so‘rash kerak.
 4. Sirpanchiq yo‘l: besh daqiqa kech yetgan yaxshi.
@@ -53,13 +56,18 @@ Kuzatuvchi: 1228 (22.12). 21.12 da yangi obunachi 0, akkaunt reach 27. 21 va 22-
 7. (ota-ona, 30.12 dan keyin) Yangi yilni ikki marta kutadigan ona; ikki chiziq; o‘n daqiqa.
 - TEGILMAYDI (egasining ovozli videolari): «Sovigan choy», «Eshitmay qolgan ota».
 
+## Personajlar
+- Otaxon, Yigit: QOIDA 4-bo‘lim. **Begona** (24.12, yangi): yuzi ko‘rinmaydigan odam, boshida kapyushon, to‘q kulrang xudi, qora qo‘lqop, qo‘lida telefon; orqasida ovoz to‘lqini (ko‘k, keyin qizil). `sets2.py` U sahnasi.
+
 ## Izohlar
+- 24.12: yangi izoh yo‘q.
 - 23.12: 1 ta izohga javob (18184585468445519).
 - 22.12: 5 ta izohga javob berildi (keyingi yugurishda takrorlanmasin; action history’dan tekshiring).
 
 ## Texnika
 - `render/reel.py script.json out.mp4 [--preview]` — 3D sahna dvigateli (README: render/README.md). To‘liq render ~15–18 daqiqa. Kerak: `pip install pycairo scipy --break-system-packages`, g++.
 - `render/sound_pul_keldi.py script.json out.wav` — musiqa va tovushlar (script vaqtlariga bog‘langan).
+- 24.12: `render/sets2.py` (telefon P, begona U, eslatma belgilari), README oxirida. Render ~12 daqiqa, ikki o‘tishli 8 Mbit/s = 43 MB.
 - G to‘plami (2026-12-23): ota va o‘g‘il dasturxonda yonma-yon, `frame` wide | hands | face; tracks gift, sit, hold, look_f, look_s, mouth, smile, warm; `hand_back`.
 - Ovozli video tartibi: `drafts/2026-12-23_pul_yubordim/ovoz.py` (kesish, tenglash, script.json) → `render/reel.py` → `render/sound_ovozli.py script.json voice.wav mix.wav`. Render ~17 daqiqa.
 - reel.py chiqishi bu muhitda katta (139 MB) bo‘lishi mumkin: ikki o‘tishli x264, 9 Mbit/s bilan qayta siqing (43 MB).

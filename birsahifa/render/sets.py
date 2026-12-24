@@ -424,7 +424,7 @@ def ground_tex():
 SNOWB = [Particles(260, (-7, 0, -5), (7, 9, 1.5), (.5, -2.0, .1), .026, 21, wob=.25), Particles(150, (-5, 0, 2), (5, 9, 9), (.6, -2.3, .1), .026, 22, wob=.25), Particles(16, (-3, 0, 10.5), (3, 8, 15), (.8, -2.7, 0), .028, 23, wob=.2)]
 class SetB:
     CYC = 1.12; SPEED = 2 * .95 / .6 / 1.12        # units / second, foot-locked
-    TR = dict(look=0., push=0., pitch=.10, sad=.5, zoom=0., read=0., lower=0., gx=-.2)
+    TR = dict(look=0., push=0., pitch=.10, sad=.5, zoom=0., read=0., lower=0., gx=-.2, smile=0.)
     def __init__(s, shot): s.shot = shot; s.tr = tracks(shot, s.TR); s.close = shot.get('frame') == 'close'; s.cars = shot.get('cars', [.6, 3.4]); s.t0 = shot.get('phase', 0.); s.still = bool(shot.get('still')); s.gp = bool(shot.get('glow_phone'))
     def frame(s, t, dur, i=0):
         v = lambda n: s.tr(n, t); T_ = t + s.t0; tr = (s.t0 if s.still else T_) * s.SPEED; p = t / max(dur, .1); push = v('push') + .6 * p
@@ -460,7 +460,7 @@ class SetB:
         if head_l > .02: sc.light((hx, 1.3, -5.5), '#fff0d0', 3.2 * head_l, ref=4, shadow=0)
         if s.gp: g_ = (Ry(s.shot.get('yaw', .62 if s.still else .95)) @ np.array([.0, 5.32 - .5 * v('lower'), 1.62, 1]))[:3]; sc.light(g_, '#5f9fff', .80 * (1 + .05 * noise1(t * 5, 3)) * (1 - .55 * v('lower')), ks=8, ref=1.1, shadow=0, spec=.5)
         ph = T_ / s.CYC; Yaw = s.shot.get('yaw', .62 if s.still else .95 if s.gp else 1.12); vb = (t % 2.6); bl = 1. if abs(vb - 1.2) < .07 else 0.
-        yigit(sc, Ry(Yaw), ph, yaw=-.30 * v('look') - .34, pitch=v('pitch') + (.03 * noise1(t * .6, 6) if s.still else 0), blink=bl, brow_in=.9 * v('sad'), brow=.35 * v('sad'), gx=v('gx'), gy=-.25 * v('sad') - .75 * v('read'), smile=0., still=s.still, phone_=s.gp, lower=v('lower'), t=t)
+        yigit(sc, Ry(Yaw), ph, yaw=-.30 * v('look') - .34, pitch=v('pitch') + (.03 * noise1(t * .6, 6) if s.still else 0), blink=bl, brow_in=.9 * v('sad'), brow=.35 * v('sad'), gx=v('gx'), gy=-.25 * v('sad') - .75 * v('read'), smile=v('smile'), ear=bool(s.shot.get('ear')), still=s.still, phone_=s.gp, lower=v('lower'), t=t)
         o, d = live(sc, cam)
         f = cv2.resize(f, (W, H), interpolation=cv2.INTER_CUBIC).clip(0)
         # contact shadow + reflection of the character
@@ -502,7 +502,7 @@ class SetG:
         sc = Scene(); sc.ambient((.078, .06, .052), (.055, .035, .024)); room_lights(sc, warm * (1 + .012 * noise1(t * 3, 5)), 1, 1)
         sc.group(); sc.box((0, -.05, 2.2), (6, .05, 4.6), .01, mat('#ffffff', 7, .95, .01, a=1, b=.03, tex='carpet', tm=3, uv=(.17, .17, .5, .1), wrap=1)); korpacha(sc); table(sc)
         sit = v('sit'); FX = lerp(-1.85, -1.42, sit); hop = .10 * math.sin(math.pi * clamp(sit)); SX, SZ = 1.38, .72; g = v('gift'); hold = v('hold'); lf, ls = v('look_f'), v('look_s'); lean = .03 + .03 * math.sin(math.pi * clamp(sit))
-        BX = V(lerp(.62, -.72, g), CLOTH, lerp(2.30, 2.72, g)); gift(sc, T(*BX) @ Ry(.12 - .25 * g), (.40, .26, .33), '#a3202e', '#e3b558'); gift(sc, T(-1.75, CLOTH, 2.95) @ Ry(-.2), (.33, .19, .30), '#1f4a86', '#e9dcc0')
+        BX = V(lerp(.62, -.72, g), CLOTH, lerp(2.30, 2.72, g)); gf = (lambda *a: None) if s.shot.get('no_gifts') else gift; gf(sc, T(*BX) @ Ry(.12 - .25 * g), (.40, .26, .33), '#a3202e', '#e3b558'); gf(sc, T(-1.75, CLOTH, 2.95) @ Ry(-.2), (.33, .19, .30), '#1f4a86', '#e9dcc0')
         # --- son: right hand pushes the box, then rests on the cloth
         R1 = rest_hand(-1, .56, 1.90, -.10, CLOTH, .80); push_h = frame((-.55, .18, .82), (.62, .72, .10), BX + V(.86, .30, -.40)); q = s.shot.get('hand_back', None); w = 0. if q is None else 1 - smooth(q, q + .7, t)
         RS = mixM(R1, push_h, w) if w > .001 else R1; Ms = T(SX, -2.02, SZ); I = np.linalg.inv(Ms); ys = lerp(-.32, -.80, ls) + .03 * noise1(T0 * .5, 13); b = (T0 + 1.7) % 3.3; bl = max(0, 1 - abs(b - .1) / .1) if b < .2 else 0.

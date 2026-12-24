@@ -30,9 +30,18 @@ for q, s in enumerate(SH):
         add(fx, pickup(), s['e'] + .02, .3)
     if s['set'] == 'G' and s.get('hand_back'):   # quti dasturxon ustida suriladi
         n = int(1.5 * SR); x = nz(rng(5, q), n, 300, 2200) * np.sin(np.pi * np.arange(n) / n) ** 1.5 * .02; add(fx, x, a + .65, 1., .1)
+def tone(f, L, a=.004, d=.08): n = int(L * SR); t = np.arange(n) / SR; return edges(np.sin(2 * np.pi * f * t) * np.exp(-t / d), a, .02)
+for t, k, g in S.get('sfx', []):   # [vaqt, tur, balandlik]
+    if k == 'ring': x, b = ringtone(.85, 1); add(fx, x, t, g); add(fx, b, t, g)
+    if k == 'tap': add(fx, tone(1900, .06, .001, .008) * .5 + tone(320, .06, .001, .015), t, g * .5)
+    if k == 'pop': add(fx, tone(620, .14, .003, .03) + tone(930, .14, .003, .04) * .6, t, g)
+    if k == 'dial': [add(fx, edges(np.sin(2 * np.pi * 425 * np.arange(int(.8 * SR)) / SR), .02, .04), t + 1.6 * j, g * .5) for j in range(1)]
+    if k == 'hit': n = int(1.4 * SR); q = np.arange(n) / SR; add(fx, edges(np.sin(2 * np.pi * (46 * q + 6 * (1 - np.exp(-q / .05)))) * np.exp(-q / .35) + nz(rng(6, t), n, 90, 700) * np.exp(-q / .12) * .25, .003, .1), t, g)
+    if k == 'chime': add(fx, chime(), t, g)
 fx += ambience() * .8
 # ---- musiqa: D major; savol paytida siyrak, "ovozingni kutardim" dan keyin iliqroq
-v = S['voice']; warm = v['p11'][2][0]; stop = v['p6'][0][0] - .1; back = v['p8'][0][0] - .3
+v = S['voice']; mu = S.get('music')   # {'stop', 'back', 'warm'}: birinchi qism sirli (minor), keyin iliq
+warm, stop, back = (mu['warm'], mu['stop'], mu['back']) if mu else (v['p11'][2][0], v['p6'][0][0] - .1, v['p8'][0][0] - .3)
 CH = [('B2', 'F#3', 'D4', 'F#4', 'C#5'), ('G2', 'D3', 'B3', 'D4', 'B4'), ('D2', 'A2', 'F#3', 'D4', 'A4'), ('A2', 'E3', 'C#4', 'E4', 'B4')]
 WC = [('G2', 'D3', 'B3', 'G4', 'B4'), ('A2', 'E3', 'C#4', 'A4', 'C#5'), ('B2', 'F#3', 'D4', 'F#4', 'D5'), ('D2', 'A2', 'F#3', 'F#4', 'A4')]
 def run(a, z, chords, bar, vel, last=False):
@@ -41,7 +50,7 @@ def run(a, z, chords, bar, vel, last=False):
         c = chords[(k + (4 - n % 4) % 4 if last else k) % 4]; t = a + k * bar
         for j, (b, m, u) in enumerate(((0, 0, .8), (.03, 4, 1.), (.25, 1, .55), (.5, 3, .75), (.75, 2, .5))): add(P, piano(midi(c[m]), vel * u, min(bar * 1.3, z + .5 - t - b * bar), k * 10 + j), t + b * bar)
         for m in c[:3]: add(Q, strings(midi(m), bar, k * 7 + int(a), .8, .8), t, .8)
-P, Q = bus(), bus(); run(.03, stop, CH, 2.5, .42); run(back, warm, CH, 2.6, .40); run(warm, DUR - .6, WC, 2.3, .55, True)
+P, Q = bus(), bus(); run(.03, stop, [('B2', 'F#3', 'D4', 'F#4', 'B4'), ('G2', 'D3', 'B3', 'D4', 'F#4'), ('E2', 'B2', 'G3', 'B3', 'F#4'), ('F#2', 'C#3', 'A3', 'C#4', 'F#4')] if mu else CH, 2.0 if mu else 2.5, .42); run(back, warm, CH, 2.6, .40); run(warm, DUR - .6, WC, 2.3, .55, True)
 P = filt(P, None, 4200); Q = filt(Q, 60, 1500); rv = lambda x: x.std() + 1e-9; m = P + Q * .5 * rv(P) / rv(Q); h = conv(filt(m, 160), ir(rng(71), 2.3, 3., .02, 150, 2400)); m = (m + .33 * h * rv(m) / rv(h))[:N]; m -= .4 * filt(m, None, 110, 1)
 vo = wavfile.read(VOICE)[1].astype(float) / 32768; vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
 def lufs(x): write('/tmp/_m.wav', x * .5); return measure('/tmp/_m.wav')[0] + 6.02
