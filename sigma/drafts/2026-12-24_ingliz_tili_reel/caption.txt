@@ -10,7 +10,7 @@ Sen mening ingliz tili o‘qituvchimsan. Avval darajamni (A1, A2, B1 yoki B2) va
 
 Gemini darajangiz va vaziyatni so‘raydi, keyin inglizcha yozishma boshlanadi. Mashqni tugatmoqchi bo‘lsangiz, “Tamom” deb yozing.
 
-3 ta maslahat:
+Maslahatlar:
 1. Javobni o‘zingiz yozing — tarjimondan ko‘chirmang.
 2. AI ham xato qiladi — shubhali so‘z va qoidalarni lug‘at yoki darslikdan tekshiring.
 3. Vaziyatni aniq ayting — masalan: “Mehmonxonada xona band qilyapman”.
