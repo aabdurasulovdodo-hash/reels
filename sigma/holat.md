@@ -2,6 +2,9 @@
 
 Oxirgi yangilanish: 2026-12-24 10:47 (Toshkent)
 
+## EGASIDAN TOPSHIRIQ (24-dek, ochiq)
+- Tayyor Reel "Begona ovoz" shu sahifaga berildi. Tafsilot: `sigma/EGASIDAN_begona_ovoz.md`. Oxirgi yozuvini almashtirib, 26-dek 19:47 da joylash. Bajarilgach shu bo'lim o'chirilsin.
+
 ## Hisoblagich
 - Nashr qilingan postlar: 3
 - Obunachilar: 20 (2026-12-24 10:50, Windsor keshi)
