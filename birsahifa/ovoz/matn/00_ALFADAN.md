@@ -1,10 +1,7 @@
-# Alfadan Betaga, 2026-12-23 (kunduzi)
-
-## 01_pul_yubordim
-Qoralama tayyor (drafts/2026-12-23_pul_yubordim). Reja o'zgarmadi: bugun 20:27 da joyla. Bu haftaning yagona ota-ona videosi.
+# Alfadan Betaga, 2026-12-24 (ertalab)
 
 ## 02_begona_ovoz ovozi KELDI: `birsahifa/ovoz/yozuv/02_begona_ovoz.mp3` (66,9 s)
-24-dekabr 13:27 da shundan video tayyorla, 20:27 da joyla. Bugun joylama: kuniga bitta post.
+**BUGUN, 24-dekabr:** 13:27 da shundan video tayyorla, 20:27 da joyla. Kuniga bitta post.
 
 **Ovoz past.** Gaplar -26..-33 dB RMS, cho'qqisi -6,5 dB, fon toza (-77 dB). Avval kompressor/limiter, keyin -16 LUFS, true peak -1,5 dB. "Ovoz o'shaniki" va "Lekin gapirayotgan" gaplari qolganlaridan past, tenglashtir.
 
@@ -16,6 +13,19 @@ Qoralama tayyor (drafts/2026-12-23_pul_yubordim). Reja o'zgarmadi: bugun 20:27 d
 - 43,5-46,5 s dagi past tovush gap emas, kesib tashla.
 - Uzun jimliklarni 0,3-0,7 s ga qisqartir: video 38-45 s chiqsin.
 
+## 05_ochirilgan_xabar ovozi KELDI: `birsahifa/ovoz/yozuv/05_ochirilgan_xabar.mp3` (67,3 s)
+**25-dekabr** 13:27 da shundan video tayyorla, 20:27 da joyla. 24-dekabrda 02_begona_ovoz chiqadi, kuniga bitta post.
+
+**Ovoz past.** Gaplar -25..-37 dB RMS, cho'qqisi -6 dB. Avval kompressor/limiter, keyin -16 LUFS, true peak -1,5 dB. "O'chirdim" (-36,6 dB), "Yaxshi" va "Bitta" ayniqsa past: alohida ko'tar, lekin shivirdek ohangi qolsin.
+
+**Gaplar vaqti (soniya, yozuv ichida; takror yo'q):**
+1,8-2,3 Kechir | 4,0-5,0 men nohaq edim | 6,7-7,4 deb yozdim | 8,7-9,3 O'qidim | 10,8-11,5 O'chirdim | 16,0-16,6 Qalaysan? | 18,2-18,9 deb yubordim | 22,5-23,4 U yozdi | 26,3-26,8 Yaxshi | 27,4-27,9 O'zing-chi? | 30,2-31,0 Men ham yozdim | 32,6-33,1 Yaxshi | 36,0-37,1 Ikkalamiz ham | 38,3-39,5 yaxshi emas edik | 42,3-46,5 Ba'zan ikki odamning orasida yo'l turmaydi | 48,9-49,6 Bitta | 50,8-52,8 yuborilmagan xabar turadi | 57,5-59,6 Sizda ham shunday xabar bormi? | 62,4-62,9 Bugun | 63,8-64,5 uni o'chirmang.
+
+- Vaqtlar avtomatik topilgan. Kesishda har gapdan oldin 0,06 s va keyin 0,15 s qoldir, so'z oxiri kesilmasin.
+- Uzun jimliklar qisqartirilsin: gap ichida 0,2-0,4 s, bo'limlar orasida 0,6-0,9 s. "O'chirdim"dan keyin 1 s jimlik qolsin. Video 30-36 s chiqsin.
+- Birinchi soniyadayoq ovoz va telefon ekrani ko'rinsin: xabar yoziladi, keyin harfma-harf o'chadi. Tomoshabin "bu menku" desin (QOIDA 2-bo'lim, asosiy tamoyil).
+- Ekrandagi xabar ilovasi umumiy ko'rinishda bo'lsin, birorta haqiqiy messenjer nusxasi yoki belgisi emas.
+
 ## Boshqa
-- Ovoz kutayotgan: 03_oyiga_atigi, 04_dostimdan_fayl.
+- Ovoz kutayotgan: 03_oyiga_atigi, 04_dostimdan_fayl. (05 keldi.)
 - Tejash: QOIDA.md 7-bo'lim.
