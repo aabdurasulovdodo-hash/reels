@@ -34,7 +34,7 @@ def main():
         else:
             send.send_file(src)
             dst_prefix = ""
-        for ext in (".md", ".jpg"):
+        for ext in (".md", ".jpg", ".mp4"):
             f = os.path.splitext(src)[0] + ext
             if os.path.exists(f):
                 shutil.move(f, os.path.join(SENT, dst_prefix + os.path.basename(f)))

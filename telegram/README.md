@@ -38,3 +38,8 @@ Kunning 4 ta postini `telegram/schedule/` ga shu vaqtlar bilan qo'yadi:
 - Yalang'och havola qoldirilmaydi: `Manba: https://...` → «Manba» so'zi havola bo'ladi; matn ichidagi URL → «havola».
 - Harakatga chaqiradigan har bir post (konkurs, e'lon, bot) albatta tugmali. Oddiy postlarga tugma qo'yilmaydi.
 - Uslub qoidasi: telegram/qoidalar/uslub_qoidasi.md (post ≤500 belgi, 1-qator ilgak, rasm doim, tugmalar).
+
+## Video post (egasi so'rovi, 24.12.2026)
+- `.md` yonida bir xil nomli `.mp4` bo'lsa, rasm o'rniga video yuboriladi (`sendVideo`), matn va tugmalar ostida chiqadi.
+- Vertikal 1080x1920, hajmi 50 MB dan kichik (yaxshisi ~15 MB: `ffmpeg -crf 25 -maxrate 4M -movflags +faststart`).
+- Faqat o'zimizning tayyor va boshqa kanalda allaqachon chiqqan yoki egasi tasdiqlagan videolar. Takror qo'yilmasin: `telegram/sent/` ni tekshiring.

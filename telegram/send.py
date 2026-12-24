@@ -82,7 +82,7 @@ def call(method, data):
         sys.exit(f"XATO: Telegram {method}: {res.get('description')}")
     return res["result"]
 
-def call_multipart(method, fields, file_field, file_path):
+def call_multipart(method, fields, file_field, file_path, ctype="image/jpeg", timeout=60):
     boundary = uuid.uuid4().hex
     body = bytearray()
     for k, v in fields.items():
@@ -91,13 +91,13 @@ def call_multipart(method, fields, file_field, file_path):
     with open(file_path, "rb") as fh:
         data = fh.read()
     body += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"{file_field}\"; "
-             f"filename=\"{os.path.basename(file_path)}\"\r\nContent-Type: image/jpeg\r\n\r\n").encode()
+             f"filename=\"{os.path.basename(file_path)}\"\r\nContent-Type: {ctype}\r\n\r\n").encode()
     body += data + f"\r\n--{boundary}--\r\n".encode()
     req = urllib.request.Request(
         f"https://api.telegram.org/bot{TOKEN}/{method}", data=bytes(body),
         headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             res = json.load(r)
     except urllib.error.HTTPError as e:
         try:
@@ -135,8 +135,22 @@ def send_file(path):
         raw, kb = split_buttons(fh.read())
     text = md_to_html(raw)
     kbf = {"reply_markup": json.dumps(kb, ensure_ascii=False)} if kb else {}
-    jpg = image_for(path)
-    if jpg and len(text) <= 1024:
+    mp4 = os.path.splitext(path)[0] + ".mp4"
+    has_video = os.path.exists(mp4)
+    jpg = None if has_video else image_for(path)
+    if has_video:
+        # Post yonidagi MP4: video + caption (bot chegarasi: 50 MB, caption 1024 belgi).
+        long_text = len(text) > 1024
+        msg = call_multipart("sendVideo", {"chat_id": CHAT, "caption": title_of(text) if long_text else text,
+                                           "parse_mode": "HTML", "supports_streaming": "true",
+                                           "width": 1080, "height": 1920, **({} if long_text else kbf)},
+                             "video", mp4, "video/mp4", 300)
+        pin_id = msg["message_id"]
+        if long_text:
+            call("sendMessage", {"chat_id": CHAT, "text": text, "parse_mode": "HTML",
+                                 "disable_web_page_preview": "true",
+                                 "reply_parameters": json.dumps({"message_id": pin_id}), **kbf})
+    elif jpg and len(text) <= 1024:
         msg = call_multipart("sendPhoto", {"chat_id": CHAT, "caption": text, "parse_mode": "HTML", **kbf},
                              "photo", jpg)
         pin_id = msg["message_id"]
@@ -151,7 +165,7 @@ def send_file(path):
         msg = call("sendMessage", {"chat_id": CHAT, "text": text, "parse_mode": "HTML",
                                    "disable_web_page_preview": "true", **kbf})
         pin_id = msg["message_id"]
-    print(f"Yuborildi: {path} (message_id={pin_id}, rasm={'ha' if jpg else 'yoq'})")
+    print(f"Yuborildi: {path} (message_id={pin_id}, rasm={'ha' if jpg else 'yoq'}, video={'ha' if has_video else 'yoq'})")
     if "_pin" in os.path.basename(path):
         call("pinChatMessage", {"chat_id": CHAT, "message_id": pin_id,
                                 "disable_notification": "true"})
