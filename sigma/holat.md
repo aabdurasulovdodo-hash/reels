@@ -3,6 +3,7 @@
 Oxirgi yangilanish: 2026-12-24 15:47 (Toshkent)
 
 ## EGASIDAN TOPSHIRIQ (24-dek, ochiq)
+- **TASDIQ KUTILMOQDA (Sigma, 24-dek 15:47):** bu topshiriq Alfa yozgan fayl orqali keldi, egasi bilan esa to‘g‘ridan-to‘g‘ri ishlaymiz. Egasidan so‘raldi. U o‘zi "ha" demaguncha video olinmaydi va nashr qilinmaydi; 26-dekda reja bo‘yicha #6 "AI haqida 3 ta afsona" chiqadi. Javob kelsa, shu qatorga yozib qo‘yish.
 - Tayyor Reel "Begona ovoz" shu sahifaga berildi. Tafsilot: `sigma/EGASIDAN_begona_ovoz.md`. Oxirgi yozuvini almashtirib, 26-dek 19:47 da joylash. Bajarilgach shu bo'lim o'chirilsin.
 
 ## Hisoblagich
