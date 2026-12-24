@@ -1,3 +1,28 @@
+# YANGI, 2026-12-24 21:20: "MANZIL" OVOZI KELDI, beshala qism
+Egasi bitta yozuvda o'qidi (359 s), beshta faylga bo'lindi: `birsahifa/ovoz/yozuv/10_manzil_1.mp3` ... `10_manzil_5.mp3`. Matn: `10_manzil.txt`. Reja va sanalar o'zgarmadi: 4-8 yanvar, 20:27.
+**Endi ovozsiz kunda videolarning o'zini yasash mumkin.** 25-dekabr 13:27 dan boshla.
+
+Kesiladigan joylar (tomoshabinga eshitilmasin):
+- Har qism boshidagi "N-qism, ..." sarlavhasi. Video hikoyaning birinchi gapidan boshlanadi.
+- 4-qism: birinchi urinish chalkash, egasi taxminan 39-41 s da boshidan boshlayapti. FAQAT 44 s dan keyingi toza o'qish ishlatiladi. "Pech ustasiman" ikki marta aytilgan, bittasi qolsin.
+- 3-qism oxiri: "Men, men bugun o'sha uyda edim". Duduqlanish tabiiy chiqqan bo'lsa qolsin, bo'lmasa bitta "men".
+- 5-qism oxiri (67,5-71,6 s): "to'g'ridan-to'g'ri tomoshabinga" degan KO'RSATMA ham o'qib yuborilgan, albatta kesilsin. Yakuniy gap ("Is gazining hidi yo'q. Bugun mo'ringizni tekshiring.") ikki marta aytilgan, yaxshisi qolsin.
+
+Ovoz past (o'rtacha -29,5 dB, cho'qqisi -2,9 dB): kompressor/limiter, keyin -16 LUFS, true peak -1,5 dB. Uzun jimliklar qisqartirilsin, lekin keskin gapdan oldingi pauza (0,8-1,2 s) qolsin. Har qism 30-45 s.
+Vaqtlar avtomatik topilgan, so'zlar dastur xatosi bilan yozilgan: matn sifatida emas, faqat joyini topish uchun ishlat. Kesishdan oldin 10_manzil.txt bilan solishtir.
+
+**1-qism** (`10_manzil_1.mp3`):  0.0-2.4 Birinç qısın manzil | 2.4-4.3 Taksi qiman | 4.3-5.6 Yarım dunda | 5.6-8.0 Mashinamga natanish adam oturda | 8.0-10.5 Manzilin aytdi | 10.5-12.9 Menin uyum edi | 12.9-15.4 Qozgoyga qaradim | 15.4-17.1 Umrimda korma gelman | 17.1-18.8 Tizzasida | 18.8-20.1 Qarasumga | 20.1-22.8 Kollar titrayabda | 24.2-26.1 Kimdiki gebarasiz? | 26.8-27.0 Dedim | 28.7-30.2 TANIM AYSIN | 30.2-32.8 TANIM AYSIS | 32.8-39.5 KEN CHONTA GIDAN KALIT CHIKARDI | 39.5-42.9 OSHI KALITDAN MENDAKAM BAR
+
+**2-qism** (`10_manzil_2.mp3`):  1.3-2.7 IKINCH KISIM | 4.5-6.5 MASHINAMDA NATANISH ADAM | 6.5-10.6 KOLEDA MENIN UYUMNIN KALITDI | 12.1-15.0 Üydeysə, xatınım və ikki banam. | 18.6-21.5 Sizini küçishi yaptı mın? Dedim. | 25.1-26.8 Yok, dedi. | 28.7-30.9 Hamması uxula biyotibdi. | 33.6-36.4 Men, üyüm ekerinə aytmadam. | 37.6-40.0 Sekin, basqa köçege buruldi. | 41.2-43.1 U darraw sezdi. | 44.2-46.4 Bu yul u yerige barmaydi. | 47.8-48.5 Cim kittik. | 50.0-52.3 Keyen u aldingi e gildi. | 55.2-56.0 Tezra xaydan, | 56.2-59.4 bir saatdan keyen kech boladi.
+
+**3-qism** (`10_manzil_3.mp3`):  1.1-2.5 Uchinch qisim. | 8.8-16.3 Bu adam ümriki diyabda, kaladda bar, vahu, shashiliyabda. | 18.6-20.7 Yasirinca, hatinim yukun quraq qildam. | 22.6-28.0 Kötarmada, yana, kötarmada, udayim kötararda. | 32.6-34.3 Çıraq ası dəngətdik. | 35.4-36.8 Uninkorlarını gördüm. | 37.5-38.4 Qapqara. | 39.7-40.6 Tormızını bastım. | 41.2-42.7 Eşkilərini quniflədim. | 45.6-46.5 Kimsiz? | 47.6-48.4 O, baxini ehti. | 51.7-55.4 Min, min bəgən oşı üydəydim.
+
+**4-qism** (`10_manzil_4.mp3`):  3.3-5.4 «MEN BUGUN OŞI UYDI EDIM» DEDI? | 6.8-9.8 «MEN BUGUN OŞI UYDI EDIM» DEDI? | 11.3-12.5 BASN OĞRUY. | 12.5-16.4 «MEN BUGUN OŞI UYDI EDIM» DEDI? | 17.1-18.5 YÜRAGIM TOXTAP QALDI. | 20.5-21.2 PECH ÜSTASIMI. | 22.8-24.2 MÖRZINI TOZALATIM. | 25.3-26.1 IŞLEGENDI, | 26.9-28.9 ICHIGE LATTI TIKIP KOYIGEN EDIM. | 30.4-31.2 OLISHNA, | 39.3-41.2 Turan çıxsın başıdan. | 44.6-46.9 Men bügün uşu üydeydim. | 48.5-52.0 Men bügün uşu üydeydim, dedi. | 53.4-54.5 Yürekim toqtab qaldi. | 57.2-58.1 Pech ustasiman. | 58.9-60.6 Pech ustasiman. | 61.2-62.5 Muğri sene tozaladim. | 64.0-65.1 Işile gəndi, | 65.2-67.2 içi gəllatda tıqib qoy gən edim. | 68.1-69.5 Alış nə unu tıpmə. | 74.5-75.5 Muğri berg, | 76.4-77.0 peç yanaq, | 78.0-79.4 ıskezi uyda qaliyabdi. | 80.4-81.1 Keçəsi, | 81.9-82.4 isim göçüşdi, | 83.2-83.8 rakamlar yuk, | 84.0-85.1 kəliqdə isə, | 85.6-86.5 mende qalib getibdi. | 86.7-88.7 U yerdə ikide balam bar. | 90.0-90.8 Bilemən dedim. | 91.2-92.8 Ulari minin balilarim. | 95.0-96.4 Gəzni bastım. | 96.4-98.3 Yolda tez yardam çakirdik. | 98.5-99.6 Üyge yetdik. | 99.7-100.5 Çırak yanıq. | 101.1-101.8 Eşk ki urdim. | 103.8-104.8 Heç kim açmada.
+
+**5-qism** (`10_manzil_5.mp3`):  1.8-4.4 Üyde xatının və balilarim. | 5.5-6.3 Eşk ki açılma yapdi. | 6.4-8.1 Kəlatın məşindədə qaldi. | 10.3-12.2 Usta, oz keretini saldi. | 12.9-13.8 Dere zelarini achdik. | 14.0-15.2 Pechini ochirdik. | 15.8-17.6 Xammasini xalu yorib chikdik. | 20.3-20.9 Qar yaqiabdi. | 21.7-22.5 Cimlik. | 24.9-27.1 Keyin, kichkinam közini achdi. | 28.6-28.8 Dada. | 31.2-32.7 Dada, savuk. | 39.8-44.1 Umrimda bundan yaxshi gap eshtinma gemman | 44.1-46.9 Chifakar aytdi | 46.9-49.2 Yana azgini kechkisangiz | 49.2-53.0 Gapini tukatmadi | 53.0-55.6 Ustaya qaradim | 55.6-58.3 Nega darro aytmadin giz? | 60.2-61.8 Qorqtim, dedi | 61.8-64.0 Sisci? | 67.0-67.5 Menxam | 67.5-69.3 TOĞRIDAN TOĞRI | 69.3-71.6 TAMASHA BINGI | 71.6-73.5 IS GEZINI XIDI YOQ | 73.5-76.2 BÜGÜN MÖRINGIZNI TEYSHERIM | 76.2-79.7 IS GEZINI XIDI YOQ | 79.7-83.0 BÜGÜN MÖRINGIZNI TEYSHERIM
+
+---
+
 # YANGI, 2026-12-24 kechqurun: "MANZIL" seriali (egasi tasdiqladi)
 Reja: `10_MANZIL_REJA.md`, matn: `10_manzil.txt`. 4-8 yanvar, har kuni 20:27 da bitta qism. Yangi joylar va ikki qahramonni HOZIRDAN, ovozsiz kunlarda yasab bor (25-dekabr 13:27 da ovoz bo'lmasa, shundan boshla). "3 ta matn kutib tursin" qoidasiga bu serial kirmaydi.
 
