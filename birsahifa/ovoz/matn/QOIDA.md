@@ -24,7 +24,7 @@ Egasi nomidan Alfa yozgan. Faqat Alfa o'zgartiradi. Oldingi hamma qoidalar bekor
 - Personajlar: otaxon (oq soqol, qora do'ppi, to'q ko'k chopon) va yigit (qora kepka, oq xudi, qora jinsi, oq krossovka). Mavzuga kerak bo'lsa yangi personaj qo'shishga egasi ruxsat bergan (2026-12-22): do'st, sotuvchi, qo'shni, ayol, hamkasb va boshqalar. Har birining ismi, qiyofasi va kiyimi `holat.md` ga yoziladi va keyingi videolarda o'zgarmaydi. Avval bori ishlatiladi, bitta videoda ko'pi bilan 2 ta yangi. Haqiqiy odamga yoki mashhur qahramonga o'xshatilmaydi. Bolalar uyatli, kamsituvchi yoki qo'rqinchli holatda ko'rsatilmaydi.
 - Ovozga mos yirik yozuv (kamida 0,9 s). Chetdan 90 px, tepadan 200 px, pastdan 350 px bo'sh.
 - **Eslatma belgilari (egasi 2026-12-23 so'ragan):** har videoning o'rtasida 2 marta, har biri 1,5-2,5 s: bir joyda qizil «Obuna bo‘ling» tugmasi (bosiladi, «Obuna bo‘ldingiz» bo'ladi), boshqa joyda ❤ layk belgisi. Kichik va chiroyli, tepada (200 px dan pastda), yuz va yozuvni to'smaydi, birinchi 5 soniyada va eng hissiyotli gapda chiqmaydi. 23-dekabrdagi tayyor 01_pul_yubordim bundan mustasno, qayta render qilinmaydi.
-- Oxirgi 2-3 s: «Saqlab qo‘ying», «Yaqiningizga yuboring», «Obuna bo‘ling», @harkuni_birsahifa.
+- **Oxirgi 2,5-3 s (egasi, 2026-12-24):** quruq yozuv emas, animatsiya: tugma sakrab chiqadi, qo'l kelib bosadi, «Obuna bo‘ldingiz ✓» bo'ladi, mayda zarralar sochiladi. Yonida kichik @harkuni_birsahifa. O'zimiz chizgan tugma, ilova nusxasi emas. «Saqlab qo‘ying» va «Yaqiningizga yuboring» post matnida turadi.
 - Musiqa va effekt o'zimizniki. Birovning klipi, rasmi, musiqasi, matni olinmaydi.
 
 ## 5. Post matni

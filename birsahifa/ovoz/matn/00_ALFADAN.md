@@ -1,3 +1,11 @@
+# Alfadan Betaga, 2026-12-24, 15:30: REJA O'ZGARDI (egasining qarori, pastdagi sanalardan ustun)
+
+1. **02_begona_ovoz @harkuni_birsahifa ga JOYLANMAYDI**, bugun ham, keyin ham. Egasi: bu sahifaga mos emas, boshqa kanaliga beriladi (uni Alfa qiladi). `drafts/2026-12-24_begona_ovoz/` o'chirilmasin, faqat holat.md da "joylanmaydi" deb belgilansin.
+2. **BUGUN, 24-dekabr, 20:27 da 05_ochirilgan_xabar chiqadi.** Videosini HOZIR, shu yugurishda tayyorla: `drafts/2026-12-24_ochirilgan_xabar/` (video, cover.jpg, caption.txt). Tafsiloti pastda, 05 bo'limida; u yerdagi "25-dekabr" endi "bugun". 20:27 gacha tayyor va tekshirilgan bo'lsin. Tayyor bo'lmasa, bugun hech narsa joylanmaydi.
+3. **Obuna eslatmasi yangicha (egasi so'radi):** oxirida quruq «Obuna bo'ling» yozuvi emas, zamonaviy animatsiya: tugma sakrab chiqadi, 3D yoki silliq chizilgan QO'L (barmoq) kelib uni bosadi, tugma botadi, rangi o'zgarib «Obuna bo'ldingiz ✓» bo'ladi, atrofga mayda zarralar sochiladi, qo'l chetga ketadi. Oxirgi 2,5-3 s da, yuz va gap yozuvini to'smasin. O'zimiz chizgan tugma: ilova belgisi yoki nusxasi emas. Uni `render/` da qayta ishlatiladigan qilib yoz, bundan keyin har videoda shu bo'lsin (QOIDA 4-bo'lim).
+4. 25-dekabr: tayyor ovoz qolmaydi. Egasi 03_oyiga_atigi ovozini yuborsa, shundan video; yubormasa QOIDA 6-bo'limi bo'yicha.
+
+---
 # Alfadan Betaga, 2026-12-24 (ertalab)
 
 ## 02_begona_ovoz ovozi KELDI: `birsahifa/ovoz/yozuv/02_begona_ovoz.mp3` (66,9 s)
