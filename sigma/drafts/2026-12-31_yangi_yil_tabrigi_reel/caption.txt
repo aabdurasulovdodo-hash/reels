@@ -1,0 +1,19 @@
+“Yangi yil tabrigi yoz” — AI’ga bunday yozmang 👇
+
+AI kimga yozayotganingizni bilmasa, tabrik quruq chiqishi mumkin. Unga 5 ta narsani ayting: kimga, bitta umumiy xotira, ohang, uzunlik va shablon gaplar kerak emasligi.
+
+gemini.google.com saytiga kiring, shu promptni nusxalang va [qavs] ichini o‘zingizga moslab yuboring:
+
+[Do‘stim Sardorga] Yangi yil tabrigi yoz. Umumiy xotiramiz: [yozda tog‘da yomg‘irda qoldik]. Ohang: [samimiy, ozgina hazil bilan]. Uzunligi: [3 gap]. “Baxt, sog‘liq, omad tilayman” kabi shablon gaplarni ishlatma. Men aytmagan voqeani o‘ylab topma. Oddiy, jonli o‘zbek tilida yoz va 2 xil variant ber.
+
+2 ta maslahat:
+1. AI yozgani — qoralama. O‘qib chiqing va oxirgi gapni o‘zingiz qo‘shing.
+2. Telefon raqam, manzil va birovning sirini yozmang. Ismning o‘zi yetadi.
+
+Gemini’dan bepul foydalansa bo‘ladi, lekin limiti bor. Videodagi tabrik — namuna, uni o‘zimiz tuzdik. Sizda javob boshqacha chiqadi.
+
+📤 Tabrik yozmoqchi bo‘lgan do‘stingizga yuboring
+📌 Saqlab qo‘ying, bayram kechasi kerak bo‘ladi
+💬 Birinchi tabrikni kimga yozasiz? Izohda yozing
+
+#suniyintellekt #yangiyil #tabrik #gemini #aiuz

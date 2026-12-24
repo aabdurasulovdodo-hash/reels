@@ -1,6 +1,6 @@
 # Sigma — holat (@har_kuni_ai_uz, Windsor id 17841451185889537)
 
-Oxirgi yangilanish: 2026-12-24 10:47 (Toshkent)
+Oxirgi yangilanish: 2026-12-24 15:47 (Toshkent)
 
 ## EGASIDAN TOPSHIRIQ (24-dek, ochiq)
 - Tayyor Reel "Begona ovoz" shu sahifaga berildi. Tafsilot: `sigma/EGASIDAN_begona_ovoz.md`. Oxirgi yozuvini almashtirib, 26-dek 19:47 da joylash. Bajarilgach shu bo'lim o'chirilsin.
@@ -20,11 +20,12 @@ Oxirgi yangilanish: 2026-12-24 10:47 (Toshkent)
 | Kun | # | Mavzu | Papka |
 |---|---|---|---|
 | 24-dek Pa | 4 | Reel "Xatoni 2 soniyada toping" (ingliz tili, 25,5 s; 24-dek kirishga 2→1 sanoq qo‘shildi). Nashr: sigma/reels/2026-12-24_ingliz_tili.mp4 | 2026-12-24_ingliz_tili_reel |
-| 25-dek Ju | 5 | Karusel "Google AI Plus 1 yil bepul, oxirgi kun 31-dekabr" (talabalar) | 2026-12-25_google_ai_plus_talaba |
+| 25-dek Ju | 5 | **REEL** "Google AI Plus 1 yil bepul, oxirgi kun 31-dekabr" (27,8 s; karusel o‘rniga, chunki karusellar reach 0–3). Nashr: sigma/reels/2026-12-25_google_ai_plus.mp4 | 2026-12-25_google_ai_plus_reel (zaxira karusel: 2026-12-25_google_ai_plus_talaba — 5-slaydida eski "sheerid.com" bor, ishlatilsa avval tuzatish) |
 | 26-dek Sha | 6 | Reel "AI haqida 3 ta afsona". Nashr: sigma/reels/2026-12-26_ai_afsonalar.mp4 | 2026-12-26_ai_afsonalar_reel |
 | 28-dek Du | 8 | Karusel "Biznes egalari uchun 10 ta prompt" (Yangi yildan oldin chiqsin) | 2026-12-28_biznes_10_prompt |
 | 29-dek Se | 9 | Reel AI-detektorlar. Nashr: sigma/reels/2026-12-29_ai_detektor.mp4 | 2026-12-29_ai_detektor_reel |
 | 30-dek Cho | 10 | Karusel Yangi yil rejasi | 2026-12-30_yangi_yil_rejasi |
+| 31-dek Pa | 11 | Reel "Yangi yil tabrigi" YOMON/YAXSHI prompt (25,5 s). Nashr: sigma/reels/2026-12-31_yangi_yil_tabrigi.mp4 | 2026-12-31_yangi_yil_tabrigi_reel |
 | 1-yan Ju | 12 | Karusel "Sessiyaga 7 kun" | 2027-01-01_sessiya_7_kun |
 - Raqam nashr tartibi bo‘yicha beriladi. Tartib o‘zgarsa `--dars N` bilan qayta render qilish.
 - 25-dek nashrdan OLDIN: #5 ning Google shartlari (one.google.com/offer/studentoffer8) hali ochiqligini va egasi izoh bergan-bermaganini tekshirish. Taklif to‘xtagan bo‘lsa, #5 o‘rniga biznes karuseli (--dars 5).
@@ -35,8 +36,8 @@ Oxirgi yangilanish: 2026-12-24 10:47 (Toshkent)
   - 23-dek 15:47: ASL MANBA OCHILDI — Anthropic, Claude konstitutsiyasining 2-versiyasi, CC0 (21-dek, anthropic.com/news/updating-claudes-constitution); OpenAI Voyager dasturi (21-dek, openai.com/index/voyager). Faqat ro‘yxatda ko‘rilgan, maqolasi ochilmagan: Opus 5.6/Sonnet 5.6; Google dekabr (kuni noma’lum): Gemini Helium, Nano Banana 3, Lyria 4 — oddiy foydalanuvchiga qizig‘i shular, 26-dek ochib tekshirish.
   - 24-dek 10:47 ASL MANBA OCHILDI: (1) Claude Sonnet 5.6 bepul tarifda, Opus 5.6 pullik (21-dek, claude.com/changelog/claude-opus-5-6-and-sonnet-5-6; Claude O‘zbekistonda rasman bor: support.claude.com/en/articles/8461763) — "eng yaxshi", "cheksiz", "o‘zbekchasi yaxshilandi" demaslik; (2) ChatGPT Voice Live 1.2, 15 yangi ovoz, bepulda ham (18-dek, "shu hafta" emas; O‘zbekiston tasdiqlanmagan); (3) ChatGPT/Codex loyihalariga ovoz qo‘shish — faqat pullik (23-dek); (4) Meta Muse Network (21-dek; O‘zbekistonda yo‘q bo‘lishi mumkin); (5) Hindistonda ChatGPT haftalik foydalanuvchilari eng ko‘p, OpenAI mahsulotlaridan haftasiga 1,2 mlrd+ kishi foydalanadi — faqat ikkilamchi manba (ThePrint, 22-dek).
   - Eski: Nano Banana 3 (8-dek, bepul foydalanuvchilarga ham, 18+; rasmiy) — alohida "sinab ko‘ring" posti uchun yaxshi nomzod. Lyria 4 (15-dek), Helium (18-dek): rasmiy manba ochilmagan, yozmaslik.
-- 2026-12-31 Pa: Reel (#11), Yangi yil ruhida — mavzu hali yo‘q. Nomzod: Nano Banana 3 bilan bepul Yangi yil tabrik rasmi (o‘zbekcha matn sifati tekshirilmagan — va’da qilmaslik).
-- KEYINGI ISH: 24-dek 15:47 — #11 ssenariy va video; 26-dek — #7 yangiliklar slaydlari. Ovozli xabar mavzusi — faqat egasi telefonda sinab "ishladi" desa.
+- #11 tayyor. Nano Banana 3 rasm mavzusi rad etildi: natijani ko‘rsata olmaymiz, 18+, o‘zbekcha matn sifati tekshirilmagan.
+- KEYINGI ISH: 24-dek 19:47 — #4 nashr; 25-dek 10:47 — taklif ochiqligini yana tekshirish va #5 nashrga; 26-dek — #7 yangiliklar (Reel variantini ham o‘ylab ko‘rish). Keyin #8, #10, #12 karusellarini Reel’ga aylantirishni #4/#5 natijasiga qarab hal qilish. Ovozli xabar mavzusi — faqat egasi telefonda sinab "ishladi" desa.
 - "Rasmni gapirtirish" TO‘XTATILDI: HeyGen bepul — oyiga 3 video, suv belgisi, o‘z ovozini yuklash bepulda yo‘q; D-ID sinovida to‘liq ekranli suv belgisi; Gemini video pullik. Halol "bepul" va’da qilib bo‘lmaydi.
 
 ## Saboqlar
@@ -85,15 +86,20 @@ Oxirgi yangilanish: 2026-12-24 10:47 (Toshkent)
 - #4 dagi savol: 2 soniyalik sanoq o‘rtacha ko‘rishni 1,7–1,8 s dan oshiradimi — 25–26-dek solishtirish.
 - WebFetch ruxsat so‘rab ochilmasa, avval WebSearch bilan topib, natija havolasini ochish.
 
+- 2026-12-24 15:47: raqamlar o‘zgarmagan (20 obunachi, izoh 0). Reel #2: qamrovning hammasi obuna bo‘lmaganlardan, skip rate 86% (`media_reel` maydonlari); karusel #3 ~20 soatdan keyin ham 0. Kichik namuna, lekin hozircha Reel ustun — #5 Reel’ga aylantirildi.
+- Google AI Plus: tekshiruvga faqat one.google.com/ai-student orqali kirish (sheerid.com manzili rasmiy tasdiqlanmagan). Google hamjamiyatida O‘zbekistondan "obuna so‘rovsiz bekor bo‘ldi" mavzusi bor — faqat sarlavhasi ko‘rilgan, postda yozmadik. Gazeta.uz (20-noyabr): HEMIS guvohnoma + ma’lumotnoma, keyin karta. Taklif sahifasi bugun ochilmadi; boshqa Google sahifalarida 31-dekabrgacha deb turibdi.
+- AI tabrik haqida: "odamlar AI matnini doim sezadi" DEMASLIK (tadqiqot teskarisini ko‘rsatgan, arxiv 2501.15678).
+- reel.py yangi: uzun `stamp` so‘zi avtomatik kichrayadi (YOMON), `chat_prompt` uchun `prompt_size`.
+
 ## Yordamchi agentlar (jamoa)
 | Agent | Rol | Bajarilgan | Xatolar | Holat |
 |-------|-----|-----------|---------|-------|
-| Analitik | Windsor raqamlari | 10 | 0 | faol |
-| Izohchi | Izohlarga javob | 10 (0 ta izoh; Analitik bilan birga) | 0 | faol |
-| Tadqiqotchi | Faktlarni tekshirish | 9 (12-23 19:47: #10 sessiya mavzusi; 12-23: afsonalar + yangiliklar; 12-22: 2 ta mavzuni tekshirdi, sinovsizini to‘xtatdi; rezyume faktlari, Ladders statistikasi ishonchsiz deb belgiladi) | 0 | faol |
-| Kopirayter | Slayd matni, caption, Reel ssenariy | 9 (12-23: #4 yangi kirish, #6 afsonalar) | 1 ("Uyga vazifani"); 12-21 xatosiz, faqat uslub tuzatishlari | faol |
+| Analitik | Windsor raqamlari | 11 | 0 | faol |
+| Izohchi | Izohlarga javob | 11 (0 ta izoh; Analitik bilan birga) | 0 | faol |
+| Tadqiqotchi | Faktlarni tekshirish | 10 (12-24 15:47: #11 mavzusi; 12-23 19:47: #10 sessiya mavzusi; 12-23: afsonalar + yangiliklar; 12-22: 2 ta mavzuni tekshirdi, sinovsizini to‘xtatdi; rezyume faktlari, Ladders statistikasi ishonchsiz deb belgiladi) | 0 | faol |
+| Kopirayter | Slayd matni, caption, Reel ssenariy | 11 (12-24 15:47: #11 va #5 Reel; 12-23: #4 yangi kirish, #6 afsonalar) | 1 ("Uyga vazifani"); 12-21 xatosiz, faqat uslub tuzatishlari | faol |
 | Dizayner | render.py, slaydlar | 11 | 0 | faol |
-| Nazoratchi | Sifat nazorati | 14 (12-23 19:47: #3 yakuniy PASS; 12-23: #3 karusel, #4 va #6 Reel; 12-22 19:47: rezyume Reel PASS; 12-22: isbotsiz "1 daqiqada" da’vosini topdi) | 1 (12-21 da shu da’voni o‘tkazib yuborgan) | faol |
+| Nazoratchi | Sifat nazorati | 15 (12-24 15:47: #4, #5, #11 PASS; 12-23 19:47: #3 yakuniy PASS; 12-23: #3 karusel, #4 va #6 Reel; 12-22 19:47: rezyume Reel PASS; 12-22: isbotsiz "1 daqiqada" da’vosini topdi) | 1 (12-21 da shu da’voni o‘tkazib yuborgan) | faol |
 | Hisobotchi | Haftalik hisobot (yangi, 12-20) | 1 | 1 (keraksiz Artifact chaqiruvi, rad etildi) | faol |
-| Montajchi | Reel video/ovoz (sigma/reel.py) — yangi, 12-21 | 8 (12-23: #4 va #6; rezyume Reel, rang, 0-kadr tuzatildi, ingliz tili Reel) | 0 | faol |
-| Faktchi | Muddatli takliflar va aksiyalarni alohida tekshirish — yangi, 12-24 | 1 (Google AI Plus) | 0 | faol |
+| Montajchi | Reel video/ovoz (sigma/reel.py) — yangi, 12-21 | 10 (12-24 15:47: #11 va #5 Reel; 12-23: #4 va #6; rezyume Reel, rang, 0-kadr tuzatildi, ingliz tili Reel) | 0 | faol |
+| Faktchi | Muddatli takliflar va aksiyalarni alohida tekshirish — yangi, 12-24 | 2 (Google AI Plus, Reel uchun qayta) | 0 | faol |

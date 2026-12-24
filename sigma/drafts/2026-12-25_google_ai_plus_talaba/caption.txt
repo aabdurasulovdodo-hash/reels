@@ -15,7 +15,7 @@ Kerak bo‘ladi:
 
 ⚠️ 12 oydan keyin har oy avtomatik pul yechiladi. Kerak bo‘lmasa, muddat tugashidan oldin bekor qiling va taqvimga hozirdan eslatma qo‘ying.
 
-🔒 Hujjat va karta ma’lumotini faqat rasmiy sahifada kiriting: taklif one.google.com/ai-student sahifasida, talabalik tekshiruvi sheerid.com saytida. Ularni hech kimga, jumladan bizga ham yubormang.
+🔒 Taklif: one.google.com/ai-student. Har doim shu sahifadan boshlang, talabalik tekshiruviga (SheerID) o‘sha yerdan o‘tasiz. Hujjat va karta ma’lumotini faqat rasmiy sahifada kiriting, hech kimga, jumladan bizga ham yubormang.
 
 Halol aytamiz: biz Google vakili emasmiz va bu jarayonni o‘zimiz sinab ko‘rmadik. Qaysi kartalar o‘tishi rasmiy manbada topilmadi. Oilaviy guruhga qo‘shilgan akkauntlarga bu taklif berilmaydi.
 

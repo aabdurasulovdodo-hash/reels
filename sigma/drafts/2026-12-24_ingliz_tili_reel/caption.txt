@@ -2,7 +2,7 @@
 
 To‘g‘risi: “I work in a shop.” “Work” — fe’l, oldiga “am” qo‘yilmaydi. (“I am working” ham to‘g‘ri, lekin u ko‘pincha hozirgi yoki vaqtinchalik ishni bildiradi.)
 
-Bunday xatolar ustida Gemini bilan bepul mashq qilsa bo‘ladi.
+Bunday xatolar ustida Gemini bilan bepul mashq qilsa bo‘ladi (limiti bor).
 
 gemini.google.com saytiga Google akkaunt bilan kiring va shu promptni nusxalab yuboring:
 

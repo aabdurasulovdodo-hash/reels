@@ -1,0 +1,84 @@
+[
+  {
+    "t_start": 0,
+    "t_end": 2.8,
+    "type": "hook",
+    "headline": "Talabamisiz? Oxirgi kun: 31-dekabr!",
+    "highlight": [
+      "31-dekabr"
+    ],
+    "subtitle": "Google AI Plus 1 yil bepul. Shartlari bor"
+  },
+  {
+    "t_start": 2.8,
+    "t_end": 5.8,
+    "type": "puzzle",
+    "label": "Obunada nima bor?",
+    "sentence": "400 GB xotira",
+    "fixed": "Gemini’da 2 baravar yuqori limit",
+    "reason": "Manba: Google blogi"
+  },
+  {
+    "t_start": 5.8,
+    "t_end": 8.8,
+    "type": "puzzle",
+    "label": "Kimga beriladi?",
+    "sentence": "18+ yoshdagi talabalarga",
+    "fixed": "SheerID tekshiruvidan o‘tsa",
+    "reason": "Tasdiqlanishi kafolatlanmagan"
+  },
+  {
+    "t_start": 8.8,
+    "t_end": 11.8,
+    "type": "hook",
+    "headline": "12 oydan keyin pul avtomatik yechiladi",
+    "highlight": [
+      "avtomatik",
+      "yechiladi"
+    ],
+    "highlight_tone": "error",
+    "subtitle": "Boshida to‘lov kartasi shart"
+  },
+  {
+    "t_start": 11.8,
+    "t_end": 15.3,
+    "type": "puzzle",
+    "label": "31-dekabr — oxirgi kun",
+    "sentence": "Hujjat topshirdim",
+    "wrong_word": "topshirdim",
+    "fixed": "Obunani faollashtirdim",
+    "reason": "Tekshiruv bir necha kun cho‘zilishi mumkin"
+  },
+  {
+    "t_start": 15.3,
+    "t_end": 18.3,
+    "type": "hook",
+    "headline": "Faqat rasmiy saytda topshiring",
+    "highlight": [
+      "rasmiy",
+      "saytda"
+    ],
+    "subtitle": "one.google.com/ai-student"
+  },
+  {
+    "t_start": 18.3,
+    "t_end": 21.3,
+    "type": "tip",
+    "headline": "1. Taqvimga eslatma qo‘ying",
+    "subtitle": "Kerak bo‘lmasa, muddatidan oldin bekor qiling"
+  },
+  {
+    "t_start": 21.3,
+    "t_end": 24.8,
+    "type": "tip",
+    "headline": "2. Hujjat va kartani hech kimga yubormang",
+    "subtitle": "Bizga ham. Biz Google vakili emasmiz"
+  },
+  {
+    "t_start": 24.8,
+    "t_end": 27.8,
+    "type": "cta",
+    "headline": "Talaba do‘stingizga yuboring",
+    "subtitle": "O‘zimiz sinab ko‘rmadik. Shartlar post matnida"
+  }
+]

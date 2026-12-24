@@ -1,0 +1,76 @@
+[
+  {
+    "t_start": 0,
+    "t_end": 2.5,
+    "type": "hook",
+    "headline": "AI’ga bunday yozmang!",
+    "highlight": [
+      "bunday",
+      "yozmang"
+    ],
+    "highlight_tone": "error",
+    "stamp_text": "“Yangi yil tabrigi yoz”",
+    "stamp": "YOMON",
+    "subtitle": "Yomon prompt: tabrik quruq chiqishi mumkin"
+  },
+  {
+    "t_start": 2.5,
+    "t_end": 5.5,
+    "type": "puzzle",
+    "label": "Mana shuni qo‘shing",
+    "sentence": "Yangi yil tabrigi yoz",
+    "fixed": "Kimga + bitta umumiy xotira"
+  },
+  {
+    "t_start": 5.5,
+    "t_end": 12,
+    "type": "chat_prompt",
+    "headline": "Yaxshi prompt: 5 ta narsa",
+    "subtitle": "Gemini’da bepul, limiti bor",
+    "prompt_mode": "full",
+    "prompt_size": 54,
+    "prompt_highlight": [
+      "Do‘stim Sardorga",
+      "yozda tog‘da yomg‘irda qoldik",
+      "samimiy, hazil bilan",
+      "3 gap",
+      "Shablon gaplarsiz"
+    ],
+    "prompt_text": "Do‘stim Sardorga Yangi yil tabrigi yoz. Xotira: yozda tog‘da yomg‘irda qoldik. Ohang: samimiy, hazil bilan. Uzunligi: 3 gap. Shablon gaplarsiz."
+  },
+  {
+    "t_start": 12,
+    "t_end": 17,
+    "type": "chat_answer",
+    "answer_style": "chat",
+    "answer_chip": "NAMUNA",
+    "headline": "Shunday tabrik chiqishi mumkin",
+    "subtitle": "Namunani o‘zimiz tuzdik",
+    "answer_lines": [
+      "Sardor, Yangi yiling bilan!",
+      "Yozda tog‘da yomg‘irda qolganimiz hali ham esimda.",
+      "Yangi yilda yana chiqamiz, bu safar soyabon mendan!"
+    ]
+  },
+  {
+    "t_start": 17,
+    "t_end": 19.5,
+    "type": "tip",
+    "headline": "1. Oxirgi gapni o‘zingiz qo‘shing",
+    "subtitle": "AI faqat qoralama yozadi"
+  },
+  {
+    "t_start": 19.5,
+    "t_end": 22.5,
+    "type": "tip",
+    "headline": "2. Telefon raqam va manzil yozmang",
+    "subtitle": "Birovning sirini ham"
+  },
+  {
+    "t_start": 22.5,
+    "t_end": 25.5,
+    "type": "cta",
+    "headline": "Do‘stingizga yuboring",
+    "subtitle": "To‘liq prompt post matnida"
+  }
+]

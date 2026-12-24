@@ -16,8 +16,10 @@ Optional per-scene keys in script.json (defaults = current look):
   chat_prompt: "prompt_mode": "type" (default, typed letter by letter) or "full" (whole prompt
                large and visible from the first frame, held for the scene, no typing),
                "prompt_highlight": [phrases marked one after another; "full" mode only]
+               "prompt_size": largest font size in "full" mode (default 42, shrinks to fit)
   hook: "stamp_text" (text card under the headline) + "stamp" (short verdict, e.g. "AI", slammed
-        onto that card as a red rubber stamp), "highlight_tone": "error" (red instead of mint);
+        onto that card as a red rubber stamp; long words shrink to fit and land under
+        the text), "highlight_tone": "error" (red instead of mint);
         "stamp_title" instead of "stamp_text": generic document (title + blank placeholder lines)
   puzzle: "sentence_stat" / "fixed_stat": number 0..100 -> that card becomes a big count-up "N%"
           with a 10-dot bar (1 dot = 10%) and the text beside it; "sentence_tone" / "fixed_tone":
@@ -358,6 +360,7 @@ class Scene:
 
 class HookScene(Scene):
     STAMP_AT = 0.75                           # the stamp lands here (s after the cut)
+    STAMP_MAX_W = 760                         # longer verdicts ("YOMON") shrink to this width
 
     def __init__(self, d, idx, ctx):
         super().__init__(d, idx, ctx)
@@ -391,6 +394,13 @@ class HookScene(Scene):
         c.block(tb, 0, (300 - tb.height) / 2, align="center")
         self.title = c.sprite(SAFE_L, 350)
         y, m = 690, 40
+        word, size = strip_emoji(d["stamp"]), 330
+
+        def stamp_box(sz):
+            return [v / SS_ for v in font("extrabold", sz).getbbox(word, anchor="la")]
+        while size > 90 and stamp_box(size)[2] - stamp_box(size)[0] + 130 > self.STAMP_MAX_W:
+            size -= 2
+        self.wide = size < 330                # long verdict: text on top, stamp under it
         h = (self.sub.y if self.sub else SAFE_B) - 50 - y
         c = Canvas(CW + 2 * m, h + 2 * m)
         c.rrect((m, m + 12, m + CW, m + h + 12), 40, (0, 0, 0), alpha=0.45, blur=16)
@@ -410,8 +420,8 @@ class HookScene(Scene):
                 c.rrect((50, 146 + i * 56, 50 + w, 146 + i * 56 + 20), 10, MUTED, alpha=0.6)
         else:
             body = fit_block([(w, WHITE) for w in strip_emoji(d["stamp_text"]).split()], "bold", 84,
-                             CW - 80, h - 80, lh=1.2, max_lines=7, min_size=44)
-            c.block(body, 40, (h - body.height) / 2, align="center")
+                             CW - 80, 210 if self.wide else h - 80, lh=1.2, max_lines=7, min_size=44)
+            c.block(body, 40, 32 if self.wide else (h - body.height) / 2, align="center")
         self.body = c.sprite(SAFE_L, y)
         c = Canvas(CW + 2 * m, h + 2 * m)
         c.rrect((m, m, m + CW, m + h), 40, outline=RED, width=4)
@@ -420,9 +430,7 @@ class HookScene(Scene):
         c = Canvas(CW - 24, 6)
         c.rrect((0, 0, CW - 24, 6), 3, VIOLET_LIGHT)
         self.scan = c.sprite(SAFE_L + 12, 0)
-        f = font("extrabold", 330)
-        word = strip_emoji(d["stamp"])
-        box = [v / SS_ for v in f.getbbox(word, anchor="la")]
+        f, box = font("extrabold", size), stamp_box(size)
         w, bh = box[2] - box[0] + 130, box[3] - box[1] + 110
         c = Canvas(w + 2 * m, bh + 2 * m)
         c.rrect((m, m, m + w, m + bh), 44, (52, 20, 44), alpha=0.95, outline=RED, width=16)
@@ -430,7 +438,10 @@ class HookScene(Scene):
         c.text((m + 65 - box[0], m + 55 - box[1]), word, f, RED)
         c.im = c.im.convert("RGBa").rotate(9, Image.BICUBIC, expand=True).convert("RGBA")
         c.w, c.h = round(c.im.size[0] / SS_), round(c.im.size[1] / SS_)
-        self.stamp = c.sprite((W - c.w) / 2, y + (h - c.h) / 2 + (52 if self.doc_title else 0))
+        sy = y + (h - c.h) / 2 + (52 if self.doc_title else 0)
+        if self.wide and not self.doc_title:  # visible stamp edge ~20 px above the card's bottom
+            sy = y + h - 20 - c.h + m
+        self.stamp = c.sprite((W - c.w) / 2, sy)
 
     def draw_stamp(self, fr, lt):
         paste(fr, self.title)
@@ -440,7 +451,7 @@ class HookScene(Scene):
             a = 12 * (1 - hit / 0.3)
             dx, dy = a * math.sin(hit * 75), a * math.cos(hit * 60)
         paste(fr, self.sheet, dx=dx, dy=dy)
-        paste(fr, self.body, 1 - 0.6 * e_out(hit / 0.15), dx=dx, dy=dy)
+        paste(fr, self.body, 1 - (0.0 if self.wide else 0.6) * e_out(hit / 0.15), dx=dx, dy=dy)
         paste(fr, self.doc_title, dx=dx, dy=dy)
         if hit < 0:                           # a plain line reads the text before the verdict
             k = e_inout(lt / self.STAMP_AT)
@@ -529,7 +540,7 @@ class ChatPromptScene(Scene):
         m, padx, pady = 22, 28, 24
         x0, y0 = SAFE_L + m, CARD_TOP + CARD_HEAD + m
         bw, bh = CW - 2 * m, CARD_BOT - m - (54 if note else 0) - y0
-        self.fit_prompt(42, bw - 2 * padx, bh - 2 * pady)
+        self.fit_prompt(d.get("prompt_size", 42), bw - 2 * padx, bh - 2 * pady)
         th = self.lh * (len(self.spans) - 1) + self.asc_desc
         ty = (bh - th) / 2
 
