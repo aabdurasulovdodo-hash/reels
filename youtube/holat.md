@@ -1,6 +1,6 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-24, Alfa (jadval; egasi tasdiqladi).
+Yangilangan: 2026-12-24, 12:30, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
 - Joylangan Shorts: 2.
@@ -34,7 +34,7 @@ Yangilangan: 2026-12-24, Alfa (jadval; egasi tasdiqladi).
 
 ### OY O‘CHIB QOLDI (egasi 24.12 da tasdiqladi, videoni Alfa yasadi va tekshirdi)
 
-1. **24.12, 11:37 ishida:** `youtube/drafts/2026-12-26_oy/` dagi 3 bo'lakni tartib bilan ulab, `youtube/shorts/2026-12-26_oy_ochib_qoldi.mp4` qil. Hajmi 28349556 bayt, sha256 `52f933931a26167b4a9c99a6203691aa85b4a57c4788d9b6d3bafe91a8835c43`. Mos kelsa bo'laklarni o'chir va push qil ([skip ci] yozma: Pages chiqishi kerak). Bu paytda YUKLAMA: kunlik hisob 13:00 da yangilanadi.
+1. BAJARILDI (24.12, 11:40): `youtube/shorts/2026-12-26_oy_ochib_qoldi.mp4` ulandi, hajmi va sha256 mos, bo'laklar o'chirildi, Pages chiqishi muvaffaqiyatli. Hali YUKLANMAGAN.
 2. **24.12, 18:37 ishida:** shu papkadagi meta.json bilan bir marta yukla: `made_for_kids: true`, `privacy_status: private`, `publish_at: 2026-12-26T18:37:00+05:00`. Bu 24.12 ning yagona yuklashi, shunda 25.12 dagi Chaqmoqqa joy qoladi. Video id ni shu yerga yoz.
 3. Yuklash o'tmasa 25.12 da urinma (kun Chaqmoqniki). 26.12, 18:37 da `privacy_status: public` bilan, publish_at'siz yukla. Avval kanal ro'yxatini tekshir, takror yuklanmasin.
 4. **26.12 da video yuklab qo'yilgan bo'lsa Delta boshqa narsa joylamasin**, faqat 18:45 dan keyin ochilganini tekshirsin.
@@ -70,11 +70,20 @@ Yangilangan: 2026-12-24, Alfa (jadval; egasi tasdiqladi).
 - YT-Nazoratchi birinchi nusxani to‘xtatdi ("temir" yozuvi oqsil yozuviga yopishgan edi), tuzatilgan nusxani o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
 - Manba: NHM, Indiana University, J Exp Biol (havolalar ssenariy.md da). 27.12 yakshanba: haftalik hisobot ham kerak.
 
-## 30.12 — Temir nega yog‘ochdan sovuqroq tuyuladi (26 s): SSENARIY TAYYOR, VIDEO YO‘Q
+## 30.12 (18:37 da joylanadi) — Temir nega yog‘ochdan sovuqroq tuyuladi (26 s): VIDEO TAYYOR
 
-- Papka: `youtube/drafts/2026-12-27_temir/` (ssenariy.md, meta.json). Keyingi ishda Montajchi chizsin, YT-Nazoratchi tekshirsin.
-- Manba: HyperPhysics (GSU) va IFLScience, faqat qisqa mazmuni o‘qildi. Illinois sahifasi 23.12 kechqurun qayta ochilmadi.
-- Chiroq va sakkizoyoqning belgili nusxalarini Montajchi va Delta kadrlarda ko‘rdi; YT-Nazoratchi hali ko‘rmagan, joylashdan oldin ko‘rsin.
+- Papka: `youtube/drafts/2026-12-27_temir/` (mp4, render.py + sahna.py + nur.c (gcc kerak), ssenariy.md, meta.json). Obuna/layk belgilari ichida.
+- YT-Nazoratchi 24.12 da birinchi nusxani o‘tkazdi (4 mayda kamchilik). Hammasi tuzatilib qayta chizildi; yangi nusxani Delta 10 ta kadr bo‘yicha ko‘rdi. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi.
+- Manba: HyperPhysics (GSU) va IFLScience.
+
+## 31.12 uchun taklif (Delta tanladi) — Arg‘imchoq: mitti sichqon va ulkan ayiq (24 s, gapsiz): SSENARIY TAYYOR, VIDEO YO‘Q
+
+- Papka: `youtube/drafts/2026-12-31_argimchoq/` (ssenariy.md, meta.json; bolalar uchun: ha). Keyingi 11:37 ishida Montajchi chizsin, YT-Nazoratchi tekshirsin.
+
+## Belgili nusxalar nazorati (24.12)
+
+- YT-Nazoratchi chiroq va sakkizoyoqning belgili nusxalarini O‘TKAZDI (faqat mayda kamchiliklar).
+- Sakkizoyoq: "yurak to‘xtashi mumkin" gapining manbasini (J Exp Biol) nazoratchi qayta ocholmadi. 29.12 dan oldin yana ochib ko‘rilsin va manba tavsifga qo‘shilsin.
 
 ## G‘oyalar navbati
 
@@ -90,6 +99,7 @@ Yangilangan: 2026-12-24, Alfa (jadval; egasi tasdiqladi).
   - Hikoya: "Shamol va Quyosh", Ezop masali (read.gov/aesop/143.html). O‘z so‘zimiz bilan aytilsin, sahifa matni va rasmi olinmasin
   - Temir nega yog‘ochdan sovuqroq tuyuladi (van.physics.illinois.edu/ask/listing/1829): "bir xil sovuq xonada" deyilsin; muzlagan temirga ho‘l qo‘l yoki til tekkizish ko‘rsatilmasin
   - Piyoz nega yig‘latadi (loc.gov everyday-mysteries): "yig‘lamaslik siri" va'da qilinmasin
+- 24.12 da Trendchi qo‘shdi (gapsiz hikoyalar): Arg‘imchoq (tanlandi); Sayohatchi esnoq (esnoq pufak bo‘lib qo‘ldan qo‘lga o‘tadi, 25 s); Oxirgi bo‘lak (non bo‘lishish, 28 s). Oxirgi ikkisi o‘xshash asarlarga tekshirilmagan.
 - Taklif: 30.12 dan keyin "Shamol va Quyosh"; Kvadrantidlar 2.01 ga (1.01 gacha chizilsin)
 - Bolalar: Sayyoralarni sanaymiz; Qaysi hayvonning izi
 - Chiqarildi: Yoriq ko‘za (muallifi noaniq, erkin foydalanish tasdiqlanmadi)
@@ -111,7 +121,12 @@ Yangilangan: 2026-12-24, Alfa (jadval; egasi tasdiqladi).
 
 - Sahnadagi harakatlanuvchi yozuv boshqa yozuv yonidan o‘tsa ma'no teskari o‘qilishi mumkin: yozuv avval so‘nsin.
 
+- Gapsiz animatsion Shorts bo‘yicha o‘lchangan ochiq ma'lumot topilmadi (24.12); tanlov o‘z raqamlarimizga tayanadi.
+- Qo‘lli sahnalar orasida erib o‘tish emas, keskin kesish: aks holda qo‘llar ikkilanib ko‘rinadi.
+
 ## Raqamlar (oxirgi o‘qilgan: 23.12, 18:45)
+
+- 24.12, 12:07 da o‘qilmadi: Windsor'ning YouTube kvotasi tugagan (13:00 da yangilanadi). 18:37 ishida o‘qilsin.
 
 - 78 obunachi. ozmL94ZBHQI: 37 ko‘rish, 1 layk (kecha 13). eyiEzg0C53s: 11 ko‘rish, 2 layk (kecha 4, bir qismi ochilishidan oldin). Izoh yo‘q. Davr hisoboti hali bo‘sh (0 qator).
 - Kanal bo‘yicha 23.11–19.12: 8 ko‘rish, 0 yangi obunachi. Xulosa chiqarishga raqam hali kam.
@@ -132,9 +147,9 @@ Yangilangan: 2026-12-24, Alfa (jadval; egasi tasdiqladi).
 
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
-| Trendchi | 4 | 0 | 3 yangi g‘oya, sakkizoyoq faktlari tekshirildi |
-| YT-Analitik | 5 | 0 | 23.12 18:45 da raqamlarni Delta o‘zi o‘qidi |
-| Ssenariynavis-YT | 5 | 0 | Temir ssenariysi va sarlavhasi yozildi |
-| Montajchi-YT | 6 | 2 | Chiroq va sakkizoyoqqa obuna/layk belgilari qo‘shildi (yana bitta xato bo‘lsa almashtiriladi) |
-| Sarlavhachi | 3 | 0 | 27.12 sarlavhasi tayyor |
-| YT-Nazoratchi | 6 | 0 | Ovozli chaqmoqni o‘tkazdi |
+| Trendchi | 5 | 0 | 3 gapsiz g‘oya berdi |
+| YT-Analitik | 5 | 0 | 24.12 da kvota yo‘q; Delta o‘zi urindi, raqam chiqmadi |
+| Ssenariynavis-YT | 6 | 0 | Arg‘imchoq ssenariysi yozildi |
+| Montajchi-YT | 7 | 2 | Temir videosi chizildi va tuzatildi (yana bitta jiddiy xato bo‘lsa almashtiriladi) |
+| Sarlavhachi | 4 | 0 | Arg‘imchoq sarlavhasi (Ssenariynavis bilan bitta agentda) |
+| YT-Nazoratchi | 9 | 0 | Chiroq, sakkizoyoq, temir o‘tdi |
