@@ -3,7 +3,8 @@
 Oxirgi yangilanish: 2026-12-24 15:47 (Toshkent)
 
 ## EGASIDAN TOPSHIRIQ (24-dek, ochiq)
-- **TASDIQ KUTILMOQDA (Sigma, 24-dek 15:47):** bu topshiriq Alfa yozgan fayl orqali keldi, egasi bilan esa to‘g‘ridan-to‘g‘ri ishlaymiz. Egasidan so‘raldi. U o‘zi "ha" demaguncha video olinmaydi va nashr qilinmaydi; 26-dekda reja bo‘yicha #6 "AI haqida 3 ta afsona" chiqadi. Javob kelsa, shu qatorga yozib qo‘yish.
+- **TASDIQLANDI:** egasi 24-dekabrda Sigma suhbatida to‘g‘ridan-to‘g‘ri "Ha" dedi. 26-dek 19:47 da nashr. "AI haqida 3 ta afsona" keyingi bo‘sh Reel kuniga suriladi.
+- Holat: yakun animatsiyasi, muqova va matn tayyor. Eski nom videoda ko‘rinmadi (5 kadr/s + yakunning har kadri). QOLDI: 26-dek 19:47 nashr, havolani egasiga yozish, keyin shu bo‘limni o‘chirish. Maxfiy so‘z maslahati FTC’dan emas, FBI’dan (ic3.gov/PSA/2024/PSA241203) — manbaga qo‘shildi.
 - Tayyor Reel "Begona ovoz" shu sahifaga berildi. Tafsilot: `sigma/EGASIDAN_begona_ovoz.md`. Oxirgi yozuvini almashtirib, 26-dek 19:47 da joylash. Bajarilgach shu bo'lim o'chirilsin.
 
 ## Hisoblagich
@@ -22,12 +23,13 @@ Oxirgi yangilanish: 2026-12-24 15:47 (Toshkent)
 |---|---|---|---|
 | 24-dek Pa | 4 | Reel "Xatoni 2 soniyada toping" (ingliz tili, 25,5 s; 24-dek kirishga 2→1 sanoq qo‘shildi). Nashr: sigma/reels/2026-12-24_ingliz_tili.mp4 | 2026-12-24_ingliz_tili_reel |
 | 25-dek Ju | 5 | **REEL** "Google AI Plus 1 yil bepul, oxirgi kun 31-dekabr" (27,8 s; karusel o‘rniga, chunki karusellar reach 0–3). Nashr: sigma/reels/2026-12-25_google_ai_plus.mp4 | 2026-12-25_google_ai_plus_reel (zaxira karusel: 2026-12-25_google_ai_plus_talaba — 5-slaydida eski "sheerid.com" bor, ishlatilsa avval tuzatish) |
-| 26-dek Sha | 6 | Reel "AI haqida 3 ta afsona". Nashr: sigma/reels/2026-12-26_ai_afsonalar.mp4 | 2026-12-26_ai_afsonalar_reel |
+| 26-dek Sha | 6 | **Reel "Begona ovoz"** (egasi topshirig‘i, 41,8 s, egasining ovozi; TAYYOR, nazorat PASS). Nashr: sigma/reels/2026-12-26_begona_ovoz.mp4 | 2026-12-26_begona_ovoz_reel |
 | 28-dek Du | 8 | Karusel "Biznes egalari uchun 10 ta prompt" (Yangi yildan oldin chiqsin) | 2026-12-28_biznes_10_prompt |
 | 29-dek Se | 9 | Reel AI-detektorlar. Nashr: sigma/reels/2026-12-29_ai_detektor.mp4 | 2026-12-29_ai_detektor_reel |
 | 30-dek Cho | 10 | Karusel Yangi yil rejasi | 2026-12-30_yangi_yil_rejasi |
 | 31-dek Pa | 11 | Reel "Yangi yil tabrigi" YOMON/YAXSHI prompt (25,5 s). Nashr: sigma/reels/2026-12-31_yangi_yil_tabrigi.mp4 | 2026-12-31_yangi_yil_tabrigi_reel |
 | 1-yan Ju | 12 | Karusel "Sessiyaga 7 kun" | 2027-01-01_sessiya_7_kun |
+| 2-yan Sha | 13 | Reel "AI haqida 3 ta afsona" (26-dekdan surildi; `--dars 13` bilan QAYTA RENDER kerak). Nashr: sigma/reels/2027-01-02_ai_afsonalar.mp4 | 2026-12-26_ai_afsonalar_reel |
 - Raqam nashr tartibi bo‘yicha beriladi. Tartib o‘zgarsa `--dars N` bilan qayta render qilish.
 - 25-dek nashrdan OLDIN: #5 ning Google shartlari (one.google.com/offer/studentoffer8) hali ochiqligini va egasi izoh bergan-bermaganini tekshirish. Taklif to‘xtagan bo‘lsa, #5 o‘rniga biznes karuseli (--dars 5).
 
@@ -38,7 +40,7 @@ Oxirgi yangilanish: 2026-12-24 15:47 (Toshkent)
   - 24-dek 10:47 ASL MANBA OCHILDI: (1) Claude Sonnet 5.6 bepul tarifda, Opus 5.6 pullik (21-dek, claude.com/changelog/claude-opus-5-6-and-sonnet-5-6; Claude O‘zbekistonda rasman bor: support.claude.com/en/articles/8461763) — "eng yaxshi", "cheksiz", "o‘zbekchasi yaxshilandi" demaslik; (2) ChatGPT Voice Live 1.2, 15 yangi ovoz, bepulda ham (18-dek, "shu hafta" emas; O‘zbekiston tasdiqlanmagan); (3) ChatGPT/Codex loyihalariga ovoz qo‘shish — faqat pullik (23-dek); (4) Meta Muse Network (21-dek; O‘zbekistonda yo‘q bo‘lishi mumkin); (5) Hindistonda ChatGPT haftalik foydalanuvchilari eng ko‘p, OpenAI mahsulotlaridan haftasiga 1,2 mlrd+ kishi foydalanadi — faqat ikkilamchi manba (ThePrint, 22-dek).
   - Eski: Nano Banana 3 (8-dek, bepul foydalanuvchilarga ham, 18+; rasmiy) — alohida "sinab ko‘ring" posti uchun yaxshi nomzod. Lyria 4 (15-dek), Helium (18-dek): rasmiy manba ochilmagan, yozmaslik.
 - #11 tayyor. Nano Banana 3 rasm mavzusi rad etildi: natijani ko‘rsata olmaymiz, 18+, o‘zbekcha matn sifati tekshirilmagan.
-- KEYINGI ISH: 24-dek 19:47 — #4 nashr; 25-dek 10:47 — taklif ochiqligini yana tekshirish va #5 nashrga; 26-dek — #7 yangiliklar (Reel variantini ham o‘ylab ko‘rish). Keyin #8, #10, #12 karusellarini Reel’ga aylantirishni #4/#5 natijasiga qarab hal qilish. Ovozli xabar mavzusi — faqat egasi telefonda sinab "ishladi" desa.
+- KEYINGI ISH: 24-dek 19:47 — #4 nashr; 26-dek 19:47 — #6 Begona ovoz nashr; 25-dek 10:47 — taklif ochiqligini yana tekshirish va #5 nashrga; 26-dek — #7 yangiliklar (Reel variantini ham o‘ylab ko‘rish). Keyin #8, #10, #12 karusellarini Reel’ga aylantirishni #4/#5 natijasiga qarab hal qilish. Ovozli xabar mavzusi — faqat egasi telefonda sinab "ishladi" desa.
 - "Rasmni gapirtirish" TO‘XTATILDI: HeyGen bepul — oyiga 3 video, suv belgisi, o‘z ovozini yuklash bepulda yo‘q; D-ID sinovida to‘liq ekranli suv belgisi; Gemini video pullik. Halol "bepul" va’da qilib bo‘lmaydi.
 
 ## Saboqlar
