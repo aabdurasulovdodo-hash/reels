@@ -1,6 +1,6 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-24, 12:30, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
+Yangilangan: 2026-12-24, 18:50, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
 - Joylangan Shorts: 2.
@@ -23,7 +23,7 @@ Yangilangan: 2026-12-24, 12:30, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 | 24.12, kunduzi | Ulkan qulupnay (gapsiz 3D; Chaqmoq, Bobo, Pufak) | Egasi Studio'da o‘zi yukladi: 00uDfqAv1_8 |
 | 24.12, 19:00 | Eshik effekti (3D, egasining ovozi) | Alfa (YouTube o‘zi ochadi) |
 | **25.12, 18:37** | Chaqmoq Quyosh sirtidan issiqroq (ovozli) | Delta |
-| **26.12, 18:37** | **Oy o‘chib qoldi (gapsiz 3D)** | Delta 24.12 da yopiq yuklaydi, YouTube o‘zi ochadi |
+| **26.12, 18:37** | **Oy o‘chib qoldi (gapsiz 3D)** | YUKLANDI (ogk8IjXC9og), YouTube o‘zi ochadi |
 | **27.12, 18:37** | **Qochib ketgan soya (gapsiz 3D)** + haftalik hisobot | Delta 26.12 da yopiq yuklaydi, YouTube o‘zi ochadi |
 | 28.12, 18:37 | Bola va qo'shnining chirog'i | Delta |
 | 29.12, 18:37 | Sakkizoyoqning 3 yuragi | Delta |
@@ -36,10 +36,9 @@ Yangilangan: 2026-12-24, 12:30, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 
 ### OY O‘CHIB QOLDI (egasi 24.12 da tasdiqladi, videoni Alfa yasadi va tekshirdi)
 
-1. BAJARILDI (24.12, 11:40): `youtube/shorts/2026-12-26_oy_ochib_qoldi.mp4` ulandi, hajmi va sha256 mos, bo'laklar o'chirildi, Pages chiqishi muvaffaqiyatli. Hali YUKLANMAGAN.
-2. **24.12, 18:37 ishida:** shu papkadagi meta.json bilan bir marta yukla: `made_for_kids: true`, `privacy_status: private`, `publish_at: 2026-12-26T18:37:00+05:00`. Bu 24.12 ning yagona yuklashi, shunda 25.12 dagi Chaqmoqqa joy qoladi. Video id ni shu yerga yoz.
-3. Yuklash o'tmasa 25.12 da urinma (kun Chaqmoqniki). 26.12, 18:37 da `privacy_status: public` bilan, publish_at'siz yukla. Avval kanal ro'yxatini tekshir, takror yuklanmasin.
-4. **26.12 da video yuklab qo'yilgan bo'lsa Delta boshqa narsa joylamasin**, faqat 18:45 dan keyin ochilganini tekshirsin.
+1. BAJARILDI (24.12, 11:40): `youtube/shorts/2026-12-26_oy_ochib_qoldi.mp4` ulandi, hajmi va sha256 mos, bo'laklar o'chirildi, Pages chiqishi muvaffaqiyatli.
+2. **BAJARILDI (24.12, 18:40): YUKLANDI, video id `ogk8IjXC9og`**, yopiq, bolalar uchun, 26.12 18:37 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 24.12 ning yagona yuklashi ishlatildi.
+3. **26.12 da Delta ochiq boshqa narsa joylamasin** (faqat «Qochib ketgan soya» yopiq yuklanadi), 18:45 dan keyin ochilganini tekshirsin.
 ### QOCHIB KETGAN SOYA (egasi 24.12 da tasdiqladi, videoni Alfa yasadi va tekshirdi)
 
 1. **25.12, 11:37 ishida:** `youtube/drafts/2026-12-27_qochgan_soya/` dagi 3 bo'lakni tartib bilan ulab, `youtube/shorts/2026-12-27_qochgan_soya.mp4` qil. Hajmi 27846014 bayt, sha256 `69728a4fa6032cd46e11dd0684308e7c2463fca9de3cf3b68af17e3847e0b361`. Mos kelsa bo'laklarni o'chir va push qil ([skip ci] yozma).
@@ -85,7 +84,7 @@ Yangilangan: 2026-12-24, 12:30, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 ## Belgili nusxalar nazorati (24.12)
 
 - YT-Nazoratchi chiroq va sakkizoyoqning belgili nusxalarini O‘TKAZDI (faqat mayda kamchiliklar).
-- Sakkizoyoq: "yurak to‘xtashi mumkin" gapining manbasini (J Exp Biol) nazoratchi qayta ocholmadi. 29.12 dan oldin yana ochib ko‘rilsin va manba tavsifga qo‘shilsin.
+- Sakkizoyoq manbasi 24.12 kechqurun qayta tekshirildi: "yuraklari qisqa muddatga to‘xtashi mumkin" gapi tasdiqlandi (Wells 1987 annotatsiyasi, core.ac.uk/works/219582; Live Science), manba tavsifga qo‘shildi. Smithsonian esa faqat asosiy (uchinchi) yurak to‘xtaydi deydi; videoda uchalasi to‘xtaydi. 29.12 dan oldin vaqt bo‘lsa Montajchi matnni "asosiy yuragi" qilib, faqat o‘rtadagi yurakni to‘xtatib qayta chizsin (Delta qarori).
 
 ## G‘oyalar navbati
 
@@ -126,11 +125,11 @@ Yangilangan: 2026-12-24, 12:30, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 - Gapsiz animatsion Shorts bo‘yicha o‘lchangan ochiq ma'lumot topilmadi (24.12); tanlov o‘z raqamlarimizga tayanadi.
 - Qo‘lli sahnalar orasida erib o‘tish emas, keskin kesish: aks holda qo‘llar ikkilanib ko‘rinadi.
 
-## Raqamlar (oxirgi o‘qilgan: 23.12, 18:45)
+## Raqamlar (oxirgi o‘qilgan: 24.12, 18:40)
 
-- 24.12, 12:07 da o‘qilmadi: Windsor'ning YouTube kvotasi tugagan (13:00 da yangilanadi). 18:37 ishida o‘qilsin.
+- 24.12, 18:40: 78 obunachi. ozmL94ZBHQI 48 ko‘rish/1 layk; eyiEzg0C53s 16/2; 00uDfqAv1_8 11/2 (6 soatda). Izoh qatori yo‘q. Davr hisoboti 21.12 da tugagan (1 qator), ushlab qolish bo‘yicha xulosa yo‘q; 26–27.12 da qayta o‘qilsin.
 
-- 78 obunachi. ozmL94ZBHQI: 37 ko‘rish, 1 layk (kecha 13). eyiEzg0C53s: 11 ko‘rish, 2 layk (kecha 4, bir qismi ochilishidan oldin). Izoh yo‘q. Davr hisoboti hali bo‘sh (0 qator).
+- 23.12: 78 obunachi. ozmL94ZBHQI: 37 ko‘rish, 1 layk (kecha 13). eyiEzg0C53s: 11 ko‘rish, 2 layk (kecha 4, bir qismi ochilishidan oldin). Izoh yo‘q. Davr hisoboti hali bo‘sh (0 qator).
 - Kanal bo‘yicha 23.11–19.12: 8 ko‘rish, 0 yangi obunachi. Xulosa chiqarishga raqam hali kam.
 
 ## YT-Analitik uchun
@@ -150,8 +149,8 @@ Yangilangan: 2026-12-24, 12:30, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
 | Trendchi | 5 | 0 | 3 gapsiz g‘oya berdi |
-| YT-Analitik | 5 | 0 | 24.12 da kvota yo‘q; Delta o‘zi urindi, raqam chiqmadi |
+| YT-Analitik | 6 | 0 | 24.12 kechqurun raqamlarni o‘qidi |
 | Ssenariynavis-YT | 6 | 0 | Arg‘imchoq ssenariysi yozildi |
 | Montajchi-YT | 7 | 2 | Temir videosi chizildi va tuzatildi (yana bitta jiddiy xato bo‘lsa almashtiriladi) |
 | Sarlavhachi | 4 | 0 | Arg‘imchoq sarlavhasi (Ssenariynavis bilan bitta agentda) |
-| YT-Nazoratchi | 9 | 0 | Chiroq, sakkizoyoq, temir o‘tdi |
+| YT-Nazoratchi | 10 | 0 | Chiroq, sakkizoyoq, temir o‘tdi; sakkizoyoq manbasi tekshirildi |
