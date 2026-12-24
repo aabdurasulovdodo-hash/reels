@@ -9,9 +9,13 @@ Slide types:
   tool     {num, title, url, use, free, prompt, note?}
   prompts  {title, items: [{num, title, prompt} x2]}
   compare  {title, bad, good, why?}                   YOMON / YAXSHI prompt cards + closing remark
-  facts    {title, items: [{big, text, source} x3]}   research cards, source is always >= 26px
+  facts    {title, items: [{big, text, source?} x3]}  cards; source line (>= 26px) is optional
   cta      {title, subtitle, note?, highlight?}
   text     {title, subtitle | text}                   plain text slide
+Optional "app" (where the prompt is pasted, e.g. "ChatGPT") prints "Qayerga: ChatGPT" on the
+prompt card: on a `prompts` item (or on the slide, as the default for its items), `tool`
+(TAYYOR PROMPT card) and `compare` (YAXSHI card). Without the key nothing is printed.
+On every slide except the cover the headline's cap line sits at HEAD_CAP_Y.
 [bracketed] placeholders are mint in prompts and compare.good. In prompts, compare and facts,
 text that cannot fit raises ValueError. An unknown or missing type raises ValueError before
 any image is written.
@@ -49,6 +53,7 @@ HANDLE = "@har_kuni_ai_uz"
 
 CONTENT_TOP = 196           # below header
 CONTENT_BOT = 1180          # above footer
+HEAD_CAP_Y = 210            # top of the headline's capital letters on all inner slides
 
 _font_cache = {}
 
@@ -303,6 +308,41 @@ def fits(blocks, top=CONTENT_TOP, bot=CONTENT_BOT):
     return sum(b[0] for b in blocks) + sum(b[2] for b in blocks[:-1]) <= bot - top
 
 
+def head_top(tb, inset=0):
+    """Start y of the first block so that headline `tb` (drawn `inset` px below the block's
+    top) has its capital letters at HEAD_CAP_Y, whatever its font size."""
+    return HEAD_CAP_Y - tb.font.getbbox("H", anchor="la")[1] / SS - inset
+
+
+def stack_pinned(blocks, top, bot=CONTENT_BOT, max_extra=24, grow=(), max_grow=48):
+    """Like stack(), but the first block always starts at `top`. Spare height goes to the gaps
+    first, then into the blocks listed in `grow`, whose draw_fn is called as fn(y, extra_h)."""
+    left = max(0, bot - top - sum(b[0] for b in blocks) - sum(b[2] for b in blocks[:-1]))
+    gaps = len(blocks) - 1
+    extra = min(max_extra, left / (gaps + len(grow))) if gaps else 0
+    grown = min(max_grow, (left - extra * gaps) / len(grow)) if grow else 0
+    y = top
+    for i, (h, fn, g) in enumerate(blocks):
+        if i in grow:
+            fn(y, grown)
+            h += grown
+        else:
+            fn(y)
+        y += h + g + extra
+
+
+def app_block(app, maxw, color, size=30):
+    """One-line "Qayerga: <app>" label for a prompt card, or None when there is no app."""
+    app = strip_emoji(app or "")
+    if not app:
+        return None
+    b = TextBlock([("Qayerga:", MUTED)] + tokenize(app, color), "semibold", size, maxw,
+                  max_lines=1, min_size=26)
+    if not block_ok(b, 1):
+        raise ValueError(f"'app' {app!r} does not fit on one line, shorten it")
+    return b
+
+
 def draw_confetti(img, avoid, seed=2027, count=30):
     """Sparse festive dots, dashes and sparks that keep clear of the `avoid` boxes (1x px)."""
     rng = np.random.default_rng(seed)
@@ -467,6 +507,7 @@ def render_tool(img, d, s):
         ub = simple(url, "semibold", max(32, 34 * scale), W - M - tx, VIOLET_LIGHT, lh=1.2,
                     max_lines=2, min_size=28)
         head_h = max(circ, tb.height + 14 + ub.height)
+        top = head_top(tb, (head_h - tb.height - 14 - ub.height) / 2)
 
         def draw_head(y, tb=tb, ub=ub, circ=circ, tx=tx, head_h=head_h):
             cy = y + head_h / 2
@@ -490,8 +531,11 @@ def render_tool(img, d, s):
         pb = simple(strip_emoji(s["prompt"]), "medium", max(34, 40 * scale), inner_w, WHITE,
                     lh=1.36, min_size=34)
         card_h = pad + 30 + 22 + pb.height + pad
+        # 270 = "TAYYOR PROMPT" label and a gap
+        ab = app_block(s.get("app"), inner_w - 270, MINT, 28)
 
-        def draw_card(y, pb=pb, pad=pad, card_h=card_h):
+        def draw_card(y, eh, pb=pb, pad=pad, card_h=card_h, inner_w=inner_w, ab=ab):
+            card_h, pad = card_h + eh, pad + eh / 2
             rrect(d, (M, y, W - M, y + card_h), 28, fill=CARD, outline=CARD_LINE, width=1.5)
             # mint left border (clipped to rounded card)
             m = Image.new("L", img.size, 0)
@@ -502,12 +546,14 @@ def render_tool(img, d, s):
                                             fill=255)
             from PIL import ImageChops
             img.paste(Image.new("RGB", img.size, MINT), (0, 0), ImageChops.multiply(m, strip))
-            lx = M + border + pad
+            lx = W - M - (CW - border - inner_w) / 2 - inner_w
             # label with letter spacing
             x = lx
             for ch in "TAYYOR PROMPT":
                 d.text((p(x), p(y + pad)), ch, font=fl, fill=MINT, anchor="la")
                 x += text_w(fl, ch) + 2.2
+            if ab:
+                ab.draw(d, lx + inner_w - ab.width(), y + pad + fl.getmetrics()[0] / SS - ab.asc)
             pb.draw(d, lx, y + pad + 30 + 22)
 
         blocks = [
@@ -524,9 +570,9 @@ def render_tool(img, d, s):
                 info_dot(d, M, y + (34 * 1.2 - 30) / 2 + 2, 30)
                 nb.draw(d, M + 50, y)
             blocks.append((nb.height, draw_note, 0))
-        if fits(blocks):
+        if fits(blocks, top):
             break
-    stack(blocks, max_extra=24)
+    stack_pinned(blocks, top, max_extra=24, grow=(3,))
 
 
 def render_cta(img, d, s):
@@ -539,7 +585,8 @@ def render_cta(img, d, s):
                     CW - 2 * pad - 8, WHITE, lh=1.36, min_size=34)
         card_h = pad + sb.height + pad
 
-        def draw_card(y, sb=sb, card_h=card_h):
+        def draw_card(y, eh, sb=sb, card_h=card_h):
+            card_h += eh
             rrect(d, (M, y, W - M, y + card_h), 28, fill=CARD, outline=CARD_LINE, width=1.5)
             from PIL import ImageChops
             m = Image.new("L", img.size, 0)
@@ -548,7 +595,7 @@ def render_cta(img, d, s):
             strip = Image.new("L", img.size, 0)
             ImageDraw.Draw(strip).rectangle([p(M), p(y), p(M + 8), p(y + card_h)], fill=255)
             img.paste(Image.new("RGB", img.size, VIOLET), (0, 0), ImageChops.multiply(m, strip))
-            sb.draw(d, M + 8 + pad, y + pad)
+            sb.draw(d, M + 8 + pad, y + pad + eh / 2)
 
         rows = ["Saqlang", "Yuboring", "Izoh qoldiring"]
         fr = font("bold", 40)
@@ -580,9 +627,9 @@ def render_cta(img, d, s):
                 nb.draw(d, M + 50, y)
             blocks.append((nb.height, draw_note, 36))
         blocks.append((rows_h, draw_rows, 0))
-        if fits(blocks):
+        if fits(blocks, head_top(tb)):
             break
-    stack(blocks, max_extra=24)
+    stack_pinned(blocks, head_top(tb), max_extra=24, grow=(2,))
 
 
 class PromptBlock(TextBlock):
@@ -619,23 +666,30 @@ def render_prompts(img, d, s):
     title = strip_emoji(s.get("title", ""))
     border, gap, badge_gap = 8, 30, 22
     ok = False
-    for scale in [i / 100 for i in range(100, 74, -2)]:
+    # a single prompt gets slightly larger text and an airier card, so that it matches the
+    # two-card slides without leaving half of the slide empty
+    single = len(items) == 1
+    body_lh, body_gap = (1.6, 56) if single else (1.36, 22)
+    for scale in [i / 100 for i in range(116 if single else 100, 74, -2)]:
         pad = 36 * max(scale, 0.8)
         badge = 72 * max(scale, 0.85)
         inner_w = CW - border - 2 * pad
-        tb = simple(title, "extrabold", 68 * scale, CW, lh=1.1, max_lines=2,
+        tb = simple(title, "extrabold", 68 * min(scale, 1), CW, lh=1.1, max_lines=2,
                     min_size=48) if title else None
         cards = []
         for it in items:
             hb = simple(strip_emoji(it["title"]), "bold", 42 * scale,
                         inner_w - badge - badge_gap, lh=1.15, max_lines=2, min_size=34)
             pb = PromptBlock(strip_emoji(it["prompt"]), "medium", max(30, 38 * scale),
-                             inner_w, lh=1.36, min_size=30)
-            head_h = max(badge, hb.height)
-            cards.append((it, hb, pb, head_h, pad + head_h + 22 + pb.height + pad))
+                             inner_w, lh=body_lh, min_size=30)
+            ab = app_block(it.get("app", s.get("app")), inner_w - badge - badge_gap,
+                           MINT if len(cards) % 2 == 0 else VIOLET_LIGHT, 30 * scale)
+            head_h = max(badge, hb.height + (4 + ab.height if ab else 0))
+            cards.append((it, hb, pb, head_h, pad + head_h + body_gap + pb.height + pad, ab))
         # equal card heights when there is room for it
         used = (tb.height + 44 if tb else 0) + gap * (len(cards) - 1)
-        room = CONTENT_BOT - CONTENT_TOP - used
+        top = head_top(tb) if tb else CONTENT_TOP
+        room = CONTENT_BOT - top - used
         tallest = max(c[4] for c in cards)
         equal = tallest * len(cards) <= room
         ok = (sum(c[4] for c in cards) <= room
@@ -646,8 +700,9 @@ def render_prompts(img, d, s):
     if not ok:
         raise ValueError(f"prompts slide {title!r}: text does not fit even at 30px, shorten it")
 
-    def draw_card(y, i, card, h):
-        it, hb, pb, head_h, _ = card
+    def draw_card(y, eh, i, card, h):
+        it, hb, pb, head_h, _, ab = card
+        h += eh
         accent, on_accent = (MINT, NAVY_TOP) if i % 2 == 0 else (VIOLET, WHITE)
         rrect(d, (M, y, W - M, y + h), 28, fill=CARD, outline=CARD_LINE, width=1.5)
         m = Image.new("L", img.size, 0)
@@ -656,20 +711,26 @@ def render_prompts(img, d, s):
         strip = Image.new("L", img.size, 0)
         ImageDraw.Draw(strip).rectangle([p(M), p(y), p(M + border), p(y + h)], fill=255)
         img.paste(Image.new("RGB", img.size, accent), (0, 0), ImageChops.multiply(m, strip))
+        y += eh / 2
         x, cy = M + border + pad, y + pad + head_h / 2
         d.ellipse([p(x), p(cy - badge / 2), p(x + badge), p(cy + badge / 2)], fill=accent)
         num = str(it.get("num", i + 1))
         d.text((p(x + badge / 2), p(cy + 1)), num,
                font=font("extrabold", badge * (0.52 if len(num) < 2 else 0.46)),
                fill=on_accent, anchor="mm")
-        hb.draw(d, x + badge + badge_gap, cy - hb.height / 2)
-        pb.draw(d, x, y + pad + head_h + 22)
+        hy = cy - (hb.height + (4 + ab.height if ab else 0)) / 2
+        hb.draw(d, x + badge + badge_gap, hy)
+        if ab:
+            ab.draw(d, x + badge + badge_gap, hy + hb.height + 4)
+        pb.draw(d, x, y + pad + head_h + body_gap)
 
     blocks = [(tb.height, lambda y: tb.draw(d, M, y), 44)] if tb else []
     for i, c in enumerate(cards):
         h = tallest if equal else c[4]
-        blocks.append((h, lambda y, i=i, c=c, h=h: draw_card(y, i, c, h), gap))
-    stack(blocks, max_extra=20)
+        blocks.append((h, lambda y, eh, i=i, c=c, h=h: draw_card(y, eh, i, c, h), gap))
+    first = 1 if tb else 0
+    stack_pinned(blocks, top, max_extra=20, grow=range(first, len(blocks)),
+                 max_grow=150 if single else 48)
 
 
 def render_compare(img, d, s):
@@ -686,13 +747,14 @@ def render_compare(img, d, s):
         tb = simple(title, "extrabold", 68 * scale, CW, lh=1.1, max_lines=2, min_size=48)
         bb = simple(bad, "medium", max(30, 36 * scale), inner_w, (226, 205, 220), lh=1.36,
                     min_size=30)
+        ab = app_block(s.get("app"), inner_w - 240, MINT)   # 240 = icon, "YAXSHI" and a gap
         gb = PromptBlock(good, "medium", max(32, 42 * scale), inner_w, lh=1.38, min_size=32)
         blocks = [
             (tb.height, lambda y: tb.draw(d, M, y), 44),
             (2 * pad + ic + head_gap + bb.height,
-             lambda y: draw_card(y, bb, "YOMON", RED, RED_CARD, RED_LINE), 28),
+             lambda y, eh: draw_card(y, eh, bb, "YOMON", RED, RED_CARD, RED_LINE), 28),
             (2 * pad + ic + head_gap + gb.height,
-             lambda y: draw_card(y, gb, "YAXSHI", MINT, MINT_CARD, MINT_LINE), 36),
+             lambda y, eh: draw_card(y, eh, gb, "YAXSHI", MINT, MINT_CARD, MINT_LINE, ab), 36),
         ]
         ok = block_ok(tb, 2) and block_ok(bb) and block_ok(gb)
         if why:
@@ -703,14 +765,16 @@ def render_compare(img, d, s):
                 info_dot(d, M, y + (wb.size * 1.2 - 30) / 2 + 1, 30)
                 wb.draw(d, M + 50, y)
             blocks.append((wb.height, draw_why, 0))
-        ok = ok and fits(blocks)
+        ok = ok and fits(blocks, head_top(tb))
         if ok:
             break
     if not ok:
         raise ValueError(f"compare slide {title!r}: text does not fit, shorten it")
 
-    def draw_card(y, body, label, accent, fill, line):
-        accent_card(img, d, y, 2 * pad + ic + head_gap + body.height, accent, fill, line, border)
+    def draw_card(y, eh, body, label, accent, fill, line, ab=None):
+        accent_card(img, d, y, 2 * pad + ic + head_gap + body.height + eh, accent, fill, line,
+                    border)
+        y += eh / 2
         x, cy = M + border + pad, y + pad + ic / 2
         cx, k = x + ic / 2, ic * 0.17
         d.ellipse([p(x), p(cy - ic / 2), p(x + ic), p(cy + ic / 2)], fill=accent)
@@ -727,17 +791,19 @@ def render_compare(img, d, s):
         for ch in label:
             d.text((p(lx), p(cy)), ch, font=fl, fill=accent, anchor="lm")
             lx += text_w(fl, ch) + 2.2
+        if ab:
+            ab.draw(d, x + inner_w - ab.width(), cy - ab.height / 2)
         body.draw(d, x, y + pad + ic + head_gap)
 
-    stack(blocks, max_extra=24)
+    stack_pinned(blocks, head_top(tb), max_extra=24, grow=(1, 2))
 
 
 def render_facts(img, d, s):
     """Slide title + research cards: big figure, explanation, small source line."""
     items = s.get("items") or []
     title = strip_emoji(s.get("title", ""))
-    if not items or any(not it.get(k) for it in items for k in ("big", "text", "source")):
-        raise ValueError(f"facts slide {title!r}: every item needs 'big', 'text' and 'source'")
+    if not items or any(not it.get(k) for it in items for k in ("big", "text")):
+        raise ValueError(f"facts slide {title!r}: every item needs 'big' and 'text'")
     border, gap = 8, 18
     for scale in [i / 100 for i in range(100, 74, -2)]:
         pad = 32 * max(scale, 0.8)
@@ -750,36 +816,40 @@ def render_facts(img, d, s):
                         MINT if i % 2 == 0 else VIOLET_LIGHT, lh=1.1, max_lines=1, min_size=44)
             xb = simple(strip_emoji(it["text"]), "medium", max(30, 40 * scale), inner_w,
                         lh=1.32, min_size=30)
-            sb = simple(strip_emoji(it["source"]), "regular", max(26, 28 * scale), inner_w,
-                        MUTED, lh=1.3, max_lines=2, min_size=26)
-            ok = ok and block_ok(bb, 1) and block_ok(xb) and block_ok(sb, 2)
-            cards.append((bb, xb, sb, 2 * pad + bb.height + 8 + xb.height + 12 + sb.height))
+            src = strip_emoji(it.get("source") or "")
+            sb = simple(src, "regular", max(26, 28 * scale), inner_w,
+                        MUTED, lh=1.3, max_lines=2, min_size=26) if src else None
+            ok = ok and block_ok(bb, 1) and block_ok(xb) and (sb is None or block_ok(sb, 2))
+            cards.append((bb, xb, sb, 2 * pad + bb.height + 8 + xb.height
+                          + (12 + sb.height if sb else 0)))
         blocks = [(tb.height, lambda y: tb.draw(d, M, y), 34)]
-        blocks += [(c[3], lambda y, i=i, c=c: draw_card(y, i, c), gap)
+        blocks += [(c[3], lambda y, eh, i=i, c=c: draw_card(y, eh, i, c), gap)
                    for i, c in enumerate(cards)]
-        ok = ok and fits(blocks)
+        ok = ok and fits(blocks, head_top(tb))
         if ok:
             break
     if not ok:
         raise ValueError(f"facts slide {title!r}: text does not fit, shorten it")
 
-    def draw_card(y, i, card):
+    def draw_card(y, eh, i, card):
         bb, xb, sb, h = card
-        accent_card(img, d, y, h, MINT if i % 2 == 0 else VIOLET, border=border)
-        x, y = M + border + pad, y + pad
+        accent_card(img, d, y, h + eh, MINT if i % 2 == 0 else VIOLET, border=border)
+        x, y = M + border + pad, y + pad + eh / 2
         bb.draw(d, x, y)
         xb.draw(d, x, y + bb.height + 8)
-        sb.draw(d, x, y + bb.height + 8 + xb.height + 12)
+        if sb:
+            sb.draw(d, x, y + bb.height + 8 + xb.height + 12)
 
-    stack(blocks, max_extra=16)
+    stack_pinned(blocks, head_top(tb), max_extra=16, grow=range(1, len(blocks)),
+                 max_grow=48 if len(cards) > 2 else 120)
 
 
 def render_generic(img, d, s):
     tb = simple(strip_emoji(s.get("title", "")), "extrabold", 88, CW, lh=1.1, max_lines=4)
     bb = simple(strip_emoji(s.get("subtitle", s.get("text", ""))), "regular", 40, CW, MUTED,
                 lh=1.36, min_size=34)
-    stack([(tb.height, lambda y: tb.draw(d, M, y), 40),
-           (bb.height, lambda y: bb.draw(d, M, y), 0)])
+    stack_pinned([(tb.height, lambda y: tb.draw(d, M, y), 40),
+                  (bb.height, lambda y: bb.draw(d, M, y), 0)], head_top(tb))
 
 
 # ---------------------------------------------------------------- main

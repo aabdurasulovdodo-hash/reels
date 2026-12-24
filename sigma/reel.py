@@ -22,7 +22,10 @@ Optional per-scene keys in script.json (defaults = current look):
   puzzle: "sentence_stat" / "fixed_stat": number 0..100 -> that card becomes a big count-up "N%"
           with a 10-dot bar (1 dot = 10%) and the text beside it; "sentence_tone" / "fixed_tone":
           "error" (red), "ok" (mint, default for fixed) or "neutral" (violet, default for sentence);
-          "fixed_at": seconds after the cut when the solution card appears (default 0.27)
+          "fixed_at": seconds after the cut when the solution card appears (default 0.27);
+          "countdown": N (opening scene only) -> the "?" becomes N, N-1 ... 1, one per second,
+          with a soft tick each ("countdown_tick": false mutes it);
+          "label_accent": phrase of the label coloured yellow
 Optional cover.json keys: "icon": "doc" (default, CV sheet) | "chat" (speech bubbles) |
   "question" (text sheet with a "?" badge),
   "sub_highlight": [words coloured mint in the subtitle] (default ["bepul", "prompt"]).
@@ -82,6 +85,7 @@ CARD_FILL = (20, 28, 64)
 DARK = (8, 12, 30)
 RED = (255, 107, 107)
 RED_LIGHT = (255, 176, 176)
+YELLOW = (255, 214, 64)
 
 
 # ---------------------------------------------------------------- easing
@@ -990,11 +994,20 @@ class PuzzleScene(Scene):
         super().__init__(d, idx, ctx)
         self.solved = bool(d.get("fixed"))
         inner = CW - 2 * self.PAD
-        c = Canvas(CW, self.LABEL_H)
-        tb = fit_block(tokenize(strip_emoji(d.get("label", "")), MINT if self.solved else WHITE),
-                       "extrabold", 108, CW, self.LABEL_H, lh=1.05, max_lines=2, min_size=50)
-        c.block(tb, 0, (self.LABEL_H - tb.height) / 2, align="center")
-        self.label = c.sprite(SAFE_L, self.LABEL_Y)
+        self.count = 0 if self.solved else int(d.get("countdown", 0))
+        lab_y, lab_h = (334, 184) if self.count else (self.LABEL_Y, self.LABEL_H)
+        c = Canvas(CW, lab_h)
+        ltoks = tokenize(strip_emoji(d.get("label", "")), MINT if self.solved else WHITE)
+        acc = strip_emoji(d.get("label_accent", "")).split()
+        if acc:                                # undo the "2 soniyada" glue before matching
+            ltoks = [(x, col) for w, col in ltoks for x in w.split("\u00a0")]
+        for i in range(len(ltoks) - len(acc) + 1 if acc else 0):
+            if [w for w, _ in ltoks[i:i + len(acc)]] == acc:
+                ltoks[i:i + len(acc)] = [("\u00a0".join(acc), YELLOW)]     # never split by a wrap
+                break
+        tb = fit_block(ltoks, "extrabold", 108, CW, lab_h, lh=1.05, max_lines=2, min_size=50)
+        c.block(tb, 0, (lab_h - tb.height) / 2, align="center")
+        self.label = c.sprite(SAFE_L, lab_y)
 
         sent = strip_emoji(d.get("sentence", ""))
         stb = fit_block([(w, WHITE) for w in sent.split()], "bold", 116, inner,
@@ -1048,10 +1061,22 @@ class PuzzleScene(Scene):
             c.ellipse((50, 50, 250, 250), VIOLET)
             c.text((150, 152), "?", font("extrabold", 136), WHITE, anchor="mm")
             self.q = c.sprite((W - 300) / 2, 920)
+            self.digits = []
+            for n in range(self.count, 0, -1):
+                col = RED if n == 1 else YELLOW
+                c = Canvas(400, 400)
+                c.ellipse((50, 58, 350, 358), col, alpha=0.40, blur=20)
+                c.ellipse((50, 50, 350, 350), col)
+                f = font("extrabold", 230)
+                box = f.getbbox(str(n), anchor="la")          # optical centre of the digit
+                c.text((200 - (box[0] + box[2]) / 2 / SS_, 200 - (box[1] + box[3]) / 2 / SS_),
+                       str(n), f, NAVY_TOP)
+                self.digits.append(c.sprite((W - 400) / 2, 888))
+            bar_y = 1306 if self.count else 1270
             tr, fl = Canvas(CW, 16), Canvas(CW, 16)
             tr.rrect((0, 0, CW, 16), 8, WHITE, alpha=0.13)
             fl.rrect((0, 0, CW, 16), 8, VIOLET_LIGHT)
-            self.bar = tr.sprite(SAFE_L, 1270), fl.sprite(SAFE_L, 1270)
+            self.bar = tr.sprite(SAFE_L, bar_y), fl.sprite(SAFE_L, bar_y)
 
     @staticmethod
     def find_words(tb, phrase):
@@ -1095,7 +1120,11 @@ class PuzzleScene(Scene):
         else:
             paste(fr, self.card)
         if not self.solved:
-            paste(fr, self.q, scale=1 + 0.07 * math.sin(lt * 2 * math.pi / 0.9))
+            if self.count:                     # each digit lands big and settles
+                i = int(clamp(math.floor(lt + 1e-6), 0, self.count - 1))
+                paste(fr, self.digits[i], scale=1 + 0.16 * (1 - e_out((lt - i) / 0.4)))
+            else:
+                paste(fr, self.q, scale=1 + 0.07 * math.sin(lt * 2 * math.pi / 0.9))
             paste(fr, self.bar[0])
             w = int(CW * clamp(1 - lt / (self.te - self.ts)))
             if w >= 16:
@@ -1337,7 +1366,20 @@ def measure_lufs(path):
     return float(m[-1]) if m else None
 
 
-def make_music(path, dur, target=-18.0):
+def add_ticks(x, times, sr=44100, amp=0.16):
+    """Soft wood-block tick at every given second, mixed over the finished bed."""
+    tk = np.arange(int(0.09 * sr)) / sr
+    sig = (np.sin(2 * np.pi * 1250 * tk) + 0.35 * np.sin(2 * np.pi * 2900 * tk)) \
+        * np.exp(-tk * 60) * np.minimum(1, tk / 0.001) * amp
+    for tm in times:
+        j = int(round(tm * sr))
+        m = min(len(sig), len(x) - j)
+        if m > 0:
+            x[j:j + m] += sig[:m, None]
+    return np.clip(x, -0.89, 0.89)
+
+
+def make_music(path, dur, target=-18.0, ticks=()):
     x = synth_music(dur)
     x *= 0.3 / max(1e-9, np.abs(x).max())
     write_wav(path, x)
@@ -1350,6 +1392,8 @@ def make_music(path, dur, target=-18.0):
         if peak > 0.89:                     # keep true-ish peak under -1 dBFS
             x *= 0.89 / peak
         write_wav(path, x)
+    if ticks:
+        write_wav(path, add_ticks(x, ticks))
     return measure_lufs(path)
 
 
@@ -1465,7 +1509,9 @@ def render_video(draft, dars, out_name="reel.mp4"):
     with tempfile.TemporaryDirectory(dir=draft) as tmp:
         wav = os.path.join(tmp, "music.wav")
         tmp_out = os.path.join(tmp, "out.mp4")       # swapped in only when finished
-        lufs = make_music(wav, T)
+        ticks = [sc.ts + i for sc in reel.scenes if isinstance(sc, PuzzleScene)
+                 and sc.d.get("countdown_tick", True) for i in range(sc.count)]
+        lufs = make_music(wav, T, ticks=ticks)
         print(f"music: {lufs} LUFS", flush=True)
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
                "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",

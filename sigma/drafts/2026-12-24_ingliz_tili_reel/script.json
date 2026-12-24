@@ -1,13 +1,15 @@
 [
   {
     "t_start": 0,
-    "t_end": 2.5,
+    "t_end": 2.0,
     "type": "puzzle",
-    "label": "Xatoni toping",
-    "sentence": "I am work in a shop."
+    "label": "Xatoni 2 soniyada toping",
+    "sentence": "I am work in a shop.",
+    "label_accent": "2 soniyada",
+    "countdown": 2
   },
   {
-    "t_start": 2.5,
+    "t_start": 2.0,
     "t_end": 6,
     "type": "puzzle",
     "label": "To‘g‘risi",

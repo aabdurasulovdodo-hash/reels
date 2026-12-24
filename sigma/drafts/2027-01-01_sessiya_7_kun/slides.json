@@ -1,0 +1,100 @@
+[
+  {
+    "type": "cover",
+    "title": "Konspektni qayta o‘qiyapsizmi? Sessiyaga 7\u00a0kun: AI sizdan so‘rasin",
+    "highlight": ["7", "so‘rasin"],
+    "subtitle": "Bitta usul: AI savol beradi, siz yoddan javob berasiz. Ichida 5\u00a0ta tayyor prompt."
+  },
+  {
+    "type": "facts",
+    "title": "Nega yoddan javob berish kerak?",
+    "items": [
+      {
+        "big": "61%",
+        "text": "O‘qib, keyin 3\u00a0marta yoddan eslaganlar bir haftadan so‘ng matnning shuncha qismini eslagan.",
+        "source": "Roediger va Karpicke, 2006, 2-tajriba"
+      },
+      {
+        "big": "40%",
+        "text": "Matnni 4\u00a0marta o‘qiganlar esa bir haftadan so‘ng shunchasini eslagan.",
+        "source": "O‘sha tajriba, AQSh talabalari"
+      },
+      {
+        "big": "AI’siz sinalgan",
+        "text": "Tajribada AI ishlatilmagan. Bu rejada AI savol beradi va tekshiradi, eslash esa sizdan. 7\u00a0kunlik reja — amaliy taklif, tajribaning o‘zi emas."
+      }
+    ]
+  },
+  {
+    "type": "prompts",
+    "title": "1-kun: o‘zingizni sinang",
+    "app": "ChatGPT, Gemini yoki Claude",
+    "items": [
+      {
+        "num": 1,
+        "title": "Bilmagan mavzularingizni toping",
+        "prompt": "Fan: [fan nomi]. Mavzular: [ro‘yxat]. Har mavzudan 2 ta savol ber, bittalab. Javobimni kutib, keyin tekshir. Oxirida qaysi mavzularni yaxshi bilmasligimni ro‘yxat qil."
+      }
+    ]
+  },
+  {
+    "type": "prompts",
+    "title": "2–5-kun: konspekt yopiq",
+    "app": "ChatGPT, Gemini yoki Claude",
+    "items": [
+      {
+        "num": 2,
+        "title": "Yangi savollar",
+        "prompt": "Bugungi mavzu: [mavzu]. Menga 5 ta savol ber, bittalab. Men yoddan javob beraman. Javobimni kut, keyin tekshir va xatomni qisqa tushuntir."
+      },
+      {
+        "num": 3,
+        "title": "Xatolar: ertasiga va 2\u00a0kundan keyin",
+        "app": "o‘sha chatga",
+        "prompt": "Oldingi kunlarda xato qilgan savollarim: [ro‘yxat]. Ularni aralashtirib, bittalab qayta so‘ra. Javobni oldindan aytma."
+      }
+    ]
+  },
+  {
+    "type": "prompts",
+    "title": "6–7-kun: sinov va xatolar",
+    "app": "ChatGPT, Gemini yoki Claude",
+    "items": [
+      {
+        "num": 4,
+        "title": "6-kun: sinov imtihoni",
+        "prompt": "[Fan] bo‘yicha sinov imtihoni o‘tkaz. Mavzular: [ro‘yxat]. Shakli: [test yoki yozma]. Savollar soni: [son]. Javoblarimni faqat oxirida tekshir va xatolarimni ro‘yxat qil."
+      },
+      {
+        "num": 5,
+        "title": "7-kun: faqat xatolar",
+        "app": "o‘sha chatga",
+        "prompt": "Sinovdagi xatolarim: [ro‘yxat]. Faqat shular bo‘yicha savol ber, bittalab. Yana xato qilsam, qisqa tushuntir va o‘sha savolni keyinroq qayta so‘ra."
+      }
+    ]
+  },
+  {
+    "type": "facts",
+    "title": "AI ham xato qiladi",
+    "items": [
+      {
+        "big": "Shubhali javob",
+        "text": "AI savoli ham, bahosi ham noto‘g‘ri bo‘lishi mumkin. Darslikdan tekshiring."
+      },
+      {
+        "big": "O‘qituvchingiz qoidasi",
+        "text": "AI haqida qoida qo‘ygan bo‘lsa, unga amal qiling."
+      },
+      {
+        "big": "Imtihonning o‘zida",
+        "text": "Faqat o‘z bilimingizga tayaning."
+      }
+    ]
+  },
+  {
+    "type": "cta",
+    "title": "Saqlang va guruhdoshingizga yuboring",
+    "subtitle": "Bugun 1-promptdan boshlang: konspektni yoping va AI savoliga yoddan javob bering.",
+    "note": "Keyingi AI darsi qaysi mavzuda bo‘lsin? Izohda yozing"
+  }
+]

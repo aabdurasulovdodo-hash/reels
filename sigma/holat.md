@@ -1,41 +1,39 @@
 # Sigma — holat (@har_kuni_ai_uz, Windsor id 17841451185889537)
 
-Oxirgi yangilanish: 2026-12-23 19:47 (Toshkent)
+Oxirgi yangilanish: 2026-12-24 10:47 (Toshkent)
 
 ## Hisoblagich
 - Nashr qilingan postlar: 3
-- Obunachilar: 20 (2026-12-23 19:50, Windsor keshi)
+- Obunachilar: 20 (2026-12-24 10:50, Windsor keshi)
 
 ## Nashr qilinganlar
 | # | Sana | Format | Mavzu | Havola | Reach | Saqlash | Ulashish |
 |---|------|--------|-------|--------|-------|---------|----------|
 | 1 | 2026-12-20 (01:13 Toshkent) | Karusel | ChatGPT'dan o‘zbekcha to‘g‘ri foydalanishning 5 ta qoidasi | https://www.instagram.com/p/DhJKMIDjBnH/ | 3 (22-dek) | 0 | 0 |
-| 2 | 2026-12-22 (19:53 Toshkent) | Reel 32 s | Rezyumeni noldan yozmang (Gemini) | https://www.instagram.com/reel/DhQT63Oh88F/ (media_id 17971071987232335) | 103 (23-dek 19:50; 111 ko‘rish, o‘rtacha 1,8 s) | 0 | 0 |
-| 3 | 2026-12-23 (19:52 Toshkent) | Karusel 9 slayd | Talabalar uchun 7 ta bepul AI vosita | https://www.instagram.com/p/DhS4rBrDXoW/ (media_id 17987778645212806) | — | — | — |
+| 2 | 2026-12-22 (19:53 Toshkent) | Reel 32 s | Rezyumeni noldan yozmang (Gemini) | https://www.instagram.com/reel/DhQT63Oh88F/ (media_id 17971071987232335) | 105 (24-dek 10:50; 112 ko‘rish, o‘rtacha 1,7 s) | 0 | 0 |
+| 3 | 2026-12-23 (19:52 Toshkent) | Karusel 9 slayd | Talabalar uchun 7 ta bepul AI vosita | https://www.instagram.com/p/DhS4rBrDXoW/ (media_id 17987778645212806) | 0 (24-dek 10:50; kechikish yoki tarqalmagan, noma’lum) | 0 | 0 |
 
-## Tayyor qoralamalar
-- **2026-12-24 (Pa) — AI darsi #4**, Reel "AI ingliz tili o‘qituvchingiz bo‘lsa-chi?" — `sigma/drafts/2026-12-24_ingliz_tili_reel/` (reel.mp4 25,5 s, cover.jpg, caption.txt). 23-dek yangi kirish bilan qayta ishlandi ("Xatoni toping" jumboq-hook), nazoratdan o‘tgan. TAYYOR. Nashr: sigma/reels/2026-12-24_ingliz_tili.mp4.
-- **2026-12-25 (Ju) — AI darsi #5**, karusel "Biznes egalari uchun 10 ta tayyor prompt" (7 slayd, Yangi yil aksiyasi bilan — 31-dekabrdan oldin chiqsin) — `sigma/drafts/2026-12-25_biznes_10_prompt/`. TAYYOR.
-- **2026-12-26 (Sha) — AI darsi #6**, Reel "AI haqida 3 ta afsona" (26,5 s) — `sigma/drafts/2026-12-26_ai_afsonalar_reel/`. TAYYOR, nazoratdan o‘tgan. Nashr: sigma/reels/2026-12-26_ai_afsonalar.mp4.
-- **2026-12-28 (Du) — AI darsi #8**, karusel "Yangi yil rejangiz fevralda unutilmasin: 6 ta tayyor prompt" (7 slayd) — `sigma/drafts/2026-12-28_yangi_yil_rejasi/`. TAYYOR, nazoratdan o‘tgan.
-- **2026-12-29 (Se) — AI darsi #9**, Reel "Buni AI yozganmi yoki odam?" (AI-detektorlar, 27 s) — `sigma/drafts/2026-12-29_ai_detektor_reel/`. TAYYOR, nazoratdan o‘tgan. Nashr: sigma/reels/2026-12-29_ai_detektor.mp4.
+## Tayyor qoralamalar (hammasi nazoratdan o‘tgan; sigma/drafts/ ichida)
+| Kun | # | Mavzu | Papka |
+|---|---|---|---|
+| 24-dek Pa | 4 | Reel "Xatoni 2 soniyada toping" (ingliz tili, 25,5 s; 24-dek kirishga 2→1 sanoq qo‘shildi). Nashr: sigma/reels/2026-12-24_ingliz_tili.mp4 | 2026-12-24_ingliz_tili_reel |
+| 25-dek Ju | 5 | Karusel "Google AI Plus 1 yil bepul, oxirgi kun 31-dekabr" (talabalar) | 2026-12-25_google_ai_plus_talaba |
+| 26-dek Sha | 6 | Reel "AI haqida 3 ta afsona". Nashr: sigma/reels/2026-12-26_ai_afsonalar.mp4 | 2026-12-26_ai_afsonalar_reel |
+| 28-dek Du | 8 | Karusel "Biznes egalari uchun 10 ta prompt" (Yangi yildan oldin chiqsin) | 2026-12-28_biznes_10_prompt |
+| 29-dek Se | 9 | Reel AI-detektorlar. Nashr: sigma/reels/2026-12-29_ai_detektor.mp4 | 2026-12-29_ai_detektor_reel |
+| 30-dek Cho | 10 | Karusel Yangi yil rejasi | 2026-12-30_yangi_yil_rejasi |
+| 1-yan Ju | 12 | Karusel "Sessiyaga 7 kun" | 2027-01-01_sessiya_7_kun |
 - Raqam nashr tartibi bo‘yicha beriladi. Tartib o‘zgarsa `--dars N` bilan qayta render qilish.
+- 25-dek nashrdan OLDIN: #5 ning Google shartlari (one.google.com/offer/studentoffer8) hali ochiqligini va egasi izoh bergan-bermaganini tekshirish. Taklif to‘xtagan bo‘lsa, #5 o‘rniga biznes karuseli (--dars 5).
 
-## Reja navbati (hafta ritmiga moslab: Du/Cho/Ju karusel, Se/Pa/Sha Reel, Ya — yangiliklar)
-- 2026-12-24 Pa: Reel ingliz tili (#4, tayyor)
-- 2026-12-25 Ju: karusel biznes promptlari (#5, tayyor)
-- 2026-12-26 Sha: Reel afsonalar (#6, tayyor)
+## Reja navbati (Du/Cho/Ju karusel, Se/Pa/Sha Reel, Ya yangiliklar)
 - 2026-12-27 Ya: karusel "Haftaning AI yangiliklari" (#7) — 26–27-dek yangidan qidirish va asl manbani ochish shart. Nomzodlar (faqat dayjestda ko‘rilgan): Claude Opus 5.6/Sonnet 5.6 (21-dek, anthropic.com/claude-opus-5-6-and-sonnet-5-6); Hindiston ChatGPT’ning eng katta bozori (indiatoday.in, 21-dek)
   - 23-dek qo‘shimcha nomzodlar (asl manba HALI OCHILMAGAN): OpenAI ichki modelni to‘xtatgani (20-dek, openai.com/safety-alignment/misalignment-reports/...), Google o‘chirgan blog posti (TechCrunch, 21-dek), Meta Muse Network (21-dek), Claude konstitutsiyasi (21-dek). Eski, yangilik emas: Gemini’ga chat import (martda chiqqan).
   - 23-dek 15:47: ASL MANBA OCHILDI — Anthropic, Claude konstitutsiyasining 2-versiyasi, CC0 (21-dek, anthropic.com/news/updating-claudes-constitution); OpenAI Voyager dasturi (21-dek, openai.com/index/voyager). Faqat ro‘yxatda ko‘rilgan, maqolasi ochilmagan: Opus 5.6/Sonnet 5.6; Google dekabr (kuni noma’lum): Gemini Helium, Nano Banana 3, Lyria 4 — oddiy foydalanuvchiga qizig‘i shular, 26-dek ochib tekshirish.
-- 2026-12-28 Du: karusel Yangi yil rejasi (#8, tayyor)
-- 2026-12-29 Se: Reel AI-detektorlar (#9, tayyor)
-- 2026-12-30 Cho: karusel (#10) — mavzu tanlandi, faktlar tekshirildi (23-dek), slaydlar hali yo‘q. Hook: "Konspektni qayta o‘qiyapsizmi? Sessiyaga 7 kun: AI sizdan so‘rasin". Bitta usul: AI so‘raydi, siz yoddan javob berasiz.
-  - 7 slayd: 1 cover; 2 nega (61% va 40%); 3 1-kun: mavzular ro‘yxati + test, prompt "Fan: [..]. Mavzular: [..]. Har mavzudan 2 ta savol ber, bittalab. Javobimni kutib, keyin tekshir."; 4 2–5-kun: konspekt yopiq, xatolar ertasi kuni va 2 kundan keyin qaytadi; 5 6-kun sinov imtihoni, 7-kun faqat xatolar; 6 ehtiyot bo‘ling (darslikdan tekshirish, o‘qituvchi qoidasi); 7 CTA.
-  - TASDIQLANGAN: Roediger & Karpicke 2006, 2-tajriba: 1 haftadan keyin 3 marta yoddan eslaganlar 61%, 4 marta o‘qiganlar 40%; 5 daqiqadan keyin esa qayta o‘qish ustun (83/71). AI ishlatilmagan, AQSh talabalari (pubmed 16507066). Dunlosky 2013: o‘zini sinash va oraliqli takror — yuqori foyda; qayta o‘qish — past. ChatGPT Study mode bepulda bor, limitli (chatgpt.com/plans/free). Gemini test/kartochka bor (support.google.com/gemini/answer/16275879), bepulligi o‘sha sahifada aytilmagan.
-  - YOZMASLIK: "AI bilan 61%", "21% oshadi", "reja ilmiy isbotlangan", "qayta o‘qish foydasiz" ("kamroq samarali" deymiz), "sessiya hammada yanvarda".
-  - Alohida nomzod, MUDDATI 31-DEK: Google AI Plus talabalarga 1 yil bepul (140+ bozor; karta talab qiladi, bekor qilinmasa pul yechadi). O‘zbekiston kirishi TASDIQLANMAGAN — 24-dek 10:47 da shartlarini ochib tekshirish, tasdiqlansa 7-yangiliklarga (27-dek) qo‘shish, tasdiqlanmasa yozmaslik.
-- KEYINGI ISH: 24–26-dek #7 yangiliklar; #10 slaydlarini render qilish; 2026-12-31 Pa Reel (#11, Yangi yil ruhida) mavzusi. Ovozli xabar mavzusi — faqat egasi telefonda sinab "ishladi" desa.
+  - 24-dek 10:47 ASL MANBA OCHILDI: (1) Claude Sonnet 5.6 bepul tarifda, Opus 5.6 pullik (21-dek, claude.com/changelog/claude-opus-5-6-and-sonnet-5-6; Claude O‘zbekistonda rasman bor: support.claude.com/en/articles/8461763) — "eng yaxshi", "cheksiz", "o‘zbekchasi yaxshilandi" demaslik; (2) ChatGPT Voice Live 1.2, 15 yangi ovoz, bepulda ham (18-dek, "shu hafta" emas; O‘zbekiston tasdiqlanmagan); (3) ChatGPT/Codex loyihalariga ovoz qo‘shish — faqat pullik (23-dek); (4) Meta Muse Network (21-dek; O‘zbekistonda yo‘q bo‘lishi mumkin); (5) Hindistonda ChatGPT haftalik foydalanuvchilari eng ko‘p, OpenAI mahsulotlaridan haftasiga 1,2 mlrd+ kishi foydalanadi — faqat ikkilamchi manba (ThePrint, 22-dek).
+  - Eski: Nano Banana 3 (8-dek, bepul foydalanuvchilarga ham, 18+; rasmiy) — alohida "sinab ko‘ring" posti uchun yaxshi nomzod. Lyria 4 (15-dek), Helium (18-dek): rasmiy manba ochilmagan, yozmaslik.
+- 2026-12-31 Pa: Reel (#11), Yangi yil ruhida — mavzu hali yo‘q. Nomzod: Nano Banana 3 bilan bepul Yangi yil tabrik rasmi (o‘zbekcha matn sifati tekshirilmagan — va’da qilmaslik).
+- KEYINGI ISH: 24-dek 15:47 — #11 ssenariy va video; 26-dek — #7 yangiliklar slaydlari. Ovozli xabar mavzusi — faqat egasi telefonda sinab "ishladi" desa.
 - "Rasmni gapirtirish" TO‘XTATILDI: HeyGen bepul — oyiga 3 video, suv belgisi, o‘z ovozini yuklash bepulda yo‘q; D-ID sinovida to‘liq ekranli suv belgisi; Gemini video pullik. Halol "bepul" va’da qilib bo‘lmaydi.
 
 ## Saboqlar
@@ -78,14 +76,21 @@ Oxirgi yangilanish: 2026-12-23 19:47 (Toshkent)
 - Karusel uslubi bo‘yicha: 2–8-slaydlarda sarlavha ~50px sakraydi — render.py’da bir xil balandlikka qotirish; vosita prompti qaysi ilovaga yozilishi kartaning o‘zida ko‘rinsin.
 - Gemini Notebook rasmiy chiqish tillari ro‘yxatida o‘zbekcha YO‘Q (support.google.com/gemininotebook/answer/16261963); bepul 100 daftar/50 manba tasdiqlandi (answer/16213268).
 
+- 2026-12-24 10:47, Google AI Plus talabalar taklifi: Google shartlari — 18+, SheerID, to‘lov usuli shart, 12 oydan keyin avtomatik to‘lov, 31-dekabrgacha FAOLLASHTIRISH, oilaviy guruh to‘g‘ri kelmaydi. Rasmiy manzil one.google.com/ai-student, tekshiruv sheerid.com, bir necha daqiqadan bir necha kungacha (support.google.com/googleone/answer/17422238). O‘zbekiston Google sahifasida nomlanmagan: faqat Kun.uz (vazirlikka tayanib) deb yozamiz. Uzcard/Humo o‘tishi NOMA’LUM. aileaders.uz ochilmadi, slaydda tilga olinmagan.
+- Sessiya posti (#12) chegaralari: "AI bilan 61%", "reja ilmiy isbotlangan", "qayta o‘qish foydasiz" demaslik.
+- render.py yangi: sarlavha hamma ichki slaydda bir balandlikda; prompts/compare/tool uchun `app` ("Qayerga: ..."); facts’da `source` ixtiyoriy. reel.py yangi: puzzle `countdown`, `label_accent`, `countdown_tick`.
+- #4 dagi savol: 2 soniyalik sanoq o‘rtacha ko‘rishni 1,7–1,8 s dan oshiradimi — 25–26-dek solishtirish.
+- WebFetch ruxsat so‘rab ochilmasa, avval WebSearch bilan topib, natija havolasini ochish.
+
 ## Yordamchi agentlar (jamoa)
 | Agent | Rol | Bajarilgan | Xatolar | Holat |
 |-------|-----|-----------|---------|-------|
-| Analitik | Windsor raqamlari | 9 | 0 | faol |
-| Izohchi | Izohlarga javob | 9 (0 ta izoh; Analitik bilan birga) | 0 | faol |
-| Tadqiqotchi | Faktlarni tekshirish | 8 (12-23 19:47: #10 sessiya mavzusi; 12-23: afsonalar + yangiliklar; 12-22: 2 ta mavzuni tekshirdi, sinovsizini to‘xtatdi; rezyume faktlari, Ladders statistikasi ishonchsiz deb belgiladi) | 0 | faol |
-| Kopirayter | Slayd matni, caption, Reel ssenariy | 7 (12-23: #4 yangi kirish, #6 afsonalar) | 1 ("Uyga vazifani"); 12-21 xatosiz, faqat uslub tuzatishlari | faol |
-| Dizayner | render.py, slaydlar | 7 | 0 | faol |
-| Nazoratchi | Sifat nazorati | 11 (12-23 19:47: #3 yakuniy PASS; 12-23: #3 karusel, #4 va #6 Reel; 12-22 19:47: rezyume Reel PASS; 12-22: isbotsiz "1 daqiqada" da’vosini topdi) | 1 (12-21 da shu da’voni o‘tkazib yuborgan) | faol |
+| Analitik | Windsor raqamlari | 10 | 0 | faol |
+| Izohchi | Izohlarga javob | 10 (0 ta izoh; Analitik bilan birga) | 0 | faol |
+| Tadqiqotchi | Faktlarni tekshirish | 9 (12-23 19:47: #10 sessiya mavzusi; 12-23: afsonalar + yangiliklar; 12-22: 2 ta mavzuni tekshirdi, sinovsizini to‘xtatdi; rezyume faktlari, Ladders statistikasi ishonchsiz deb belgiladi) | 0 | faol |
+| Kopirayter | Slayd matni, caption, Reel ssenariy | 9 (12-23: #4 yangi kirish, #6 afsonalar) | 1 ("Uyga vazifani"); 12-21 xatosiz, faqat uslub tuzatishlari | faol |
+| Dizayner | render.py, slaydlar | 11 | 0 | faol |
+| Nazoratchi | Sifat nazorati | 14 (12-23 19:47: #3 yakuniy PASS; 12-23: #3 karusel, #4 va #6 Reel; 12-22 19:47: rezyume Reel PASS; 12-22: isbotsiz "1 daqiqada" da’vosini topdi) | 1 (12-21 da shu da’voni o‘tkazib yuborgan) | faol |
 | Hisobotchi | Haftalik hisobot (yangi, 12-20) | 1 | 1 (keraksiz Artifact chaqiruvi, rad etildi) | faol |
-| Montajchi | Reel video/ovoz (sigma/reel.py) — yangi, 12-21 | 7 (12-23: #4 va #6; rezyume Reel, rang, 0-kadr tuzatildi, ingliz tili Reel) | 0 | faol |
+| Montajchi | Reel video/ovoz (sigma/reel.py) — yangi, 12-21 | 8 (12-23: #4 va #6; rezyume Reel, rang, 0-kadr tuzatildi, ingliz tili Reel) | 0 | faol |
+| Faktchi | Muddatli takliflar va aksiyalarni alohida tekshirish — yangi, 12-24 | 1 (Google AI Plus) | 0 | faol |

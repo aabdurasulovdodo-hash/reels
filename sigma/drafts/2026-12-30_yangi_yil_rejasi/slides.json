@@ -9,6 +9,7 @@
   {
     "type": "compare",
     "title": "Umumiy so‘rov — umumiy reja",
+    "app": "ChatGPT, Gemini yoki Claude",
     "bad": "Menga 2027-yil uchun reja tuz",
     "good": "Maqsadim: [ingliz\u00a0tilida\u00a0suhbatlashish]. Hozirgi darajam: [A2]. Kuniga [20\u00a0daqiqa] vaqtim bor. Asosiy to‘sig‘im: [kechqurun\u00a0charchab\u00a0qolaman]. Shularga mos 4 haftalik reja tuz.",
     "why": "Maqsad, daraja, vaqt va to‘siqni o‘zingiz ayting."
@@ -16,6 +17,7 @@
   {
     "type": "prompts",
     "title": "Maqsadni tanlang",
+    "app": "ChatGPT, Gemini yoki Claude",
     "items": [
       {
         "num": 1,
@@ -32,6 +34,7 @@
   {
     "type": "prompts",
     "title": "Rejani aniq qiling",
+    "app": "ChatGPT, Gemini yoki Claude",
     "items": [
       {
         "num": 3,
@@ -48,6 +51,7 @@
   {
     "type": "prompts",
     "title": "Yarim yo‘lda to‘xtamang",
+    "app": "ChatGPT, Gemini yoki Claude",
     "items": [
       {
         "num": 5,

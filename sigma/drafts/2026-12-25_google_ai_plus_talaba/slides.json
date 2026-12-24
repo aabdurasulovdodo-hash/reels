@@ -1,0 +1,110 @@
+[
+  {
+    "type": "cover",
+    "title": "Talabamisiz? Google AI Plus 1\u00a0yil bepul. Oxirgi kun: 31-dekabr",
+    "highlight": ["1", "31-dekabr"],
+    "subtitle": "Shartlari bor: talabalik tasdig‘i va to‘lov kartasi kerak, 1\u00a0yildan keyin pul yechiladi. Avval oxirigacha o‘qing."
+  },
+  {
+    "type": "facts",
+    "title": "Obunada nima bor?",
+    "items": [
+      {
+        "big": "400 GB xotira",
+        "text": "Google Drive, Gmail va Google Photos uchun umumiy joy: ma’ruza, rasm va kurs ishlariga.",
+        "source": "Manba: Google blogi"
+      },
+      {
+        "big": "2 baravar yuqori limit",
+        "text": "Gemini’dan bepul versiyaga qaraganda ko‘proq foydalanasiz. Limit baribir bor.",
+        "source": "Manba: Google blogi"
+      }
+    ]
+  },
+  {
+    "type": "facts",
+    "title": "Kim ariza bera oladi?",
+    "items": [
+      {
+        "big": "18 yosh va undan katta",
+        "text": "Oliy ta’lim muassasasi talabasi. Shaxsiy Google akkaunt kerak, oilaviy guruhga qo‘shilgani to‘g‘ri kelmaydi.",
+        "source": "Manba: Google shartlari"
+      },
+      {
+        "big": "SheerID tekshiruvi",
+        "text": "Talabaligingizni shu xizmat tekshiradi. Ariza tasdiqlanishi kafolatlanmagan.",
+        "source": "Manba: Google shartlari"
+      },
+      {
+        "big": "O‘zbekistondan ham",
+        "text": "O‘zbekistondagi talabalar ham ariza topshira oladi.",
+        "source": "Kun.uz, Raqamli texnologiyalar vazirligiga tayanib, 12-oktabr"
+      }
+    ]
+  },
+  {
+    "type": "facts",
+    "title": "2 ta hujjatni tayyorlang",
+    "items": [
+      {
+        "big": "Talabalik guvohnomasi",
+        "text": "Talaba ekaningizni ko‘rsatadigan hujjat (Student ID)."
+      },
+      {
+        "big": "Ma’lumotnoma",
+        "text": "O‘qish joyingizdan. Unda to‘liq ismingiz, OTM nomi va joriy sana ko‘rinsin."
+      },
+      {
+        "big": "Qayerdan olinadi?",
+        "text": "HEMIS mobil ilovasi, “Hujjatlar” bo‘limidan yuklab olsa bo‘ladi.",
+        "source": "Manba: Qalampir.uz"
+      }
+    ]
+  },
+  {
+    "type": "facts",
+    "title": "Qanday topshiriladi?",
+    "items": [
+      {
+        "big": "1. Taklifni oching",
+        "text": "Gemini ilovasi → profil menyusi → Google\u00a0AI\u00a0Plus\u00a0→ talabalar taklifi."
+      },
+      {
+        "big": "2. Ma’lumot kiriting",
+        "text": "Ism, tug‘ilgan sana va emailni yozing, 2\u00a0ta hujjatni yuklang. Faqat google.com yoki sheerid.com saytida."
+      },
+      {
+        "big": "3. Faollashtiring",
+        "text": "Tasdiq kelgach, to‘lov kartasini faqat google.com sahifasida yoki Google ilovasida kiriting.",
+        "source": "Qadamlar: Qalampir.uz, 21-noyabr. Menyu o‘zgargan bo‘lishi mumkin"
+      }
+    ]
+  },
+  {
+    "type": "facts",
+    "title": "Diqqat: 1 yildan keyin pul yechiladi",
+    "items": [
+      {
+        "big": "Karta shart",
+        "text": "Birinchi 12 oy bepul, lekin obunani faollashtirish uchun to‘lov usuli kerak.",
+        "source": "Manba: Google shartlari"
+      },
+      {
+        "big": "12 oydan keyin",
+        "text": "Obunani bekor qilmasangiz, har oy avtomatik pul yechiladi.",
+        "source": "Manba: Google shartlari"
+      },
+      {
+        "big": "Eslatma qo‘ying",
+        "text": "Faollashtirgan kuningizoq telefon taqvimiga yozing: muddat tugashidan oldin bekor qilish."
+      }
+    ]
+  },
+  {
+    "type": "cta",
+    "title": "Guruhingizga yuboring: 31-dekabr yaqin",
+    "highlight": ["yuboring"],
+    "subtitle": "Obunani 31-dekabrdan kechiktirmay faollashtirish kerak. Hujjat topshirishning o‘zi yetmasligi mumkin: tekshiruv bir necha kun cho‘zilishi mumkin. Bugun topshiring.",
+    "note": "Biz Google vakili emasmiz. Hujjat va karta ma’lumotini bizga yubormang"
+  }
+]

@@ -7,6 +7,7 @@
   {
     "type": "prompts",
     "title": "Sotadigan matnlar",
+    "app": "ChatGPT, Gemini yoki Claude",
     "items": [
       {
         "num": 1,
@@ -23,6 +24,7 @@
   {
     "type": "prompts",
     "title": "Mijoz bilan muloqot",
+    "app": "ChatGPT, Gemini yoki Claude",
     "items": [
       {
         "num": 3,
@@ -39,6 +41,7 @@
   {
     "type": "prompts",
     "title": "Kontent va aksiya",
+    "app": "ChatGPT, Gemini yoki Claude",
     "items": [
       {
         "num": 5,
@@ -48,13 +51,14 @@
       {
         "num": 6,
         "title": "Yangi yil aksiyasi",
-        "prompt": "[Biznes turi] uchun 1 haftada o‘tkazsa bo‘ladigan 3 ta Yangi yil aksiyasini taklif qil. Narx: [so‘m], tannarx: [so‘m], byudjet: [so‘m]. Zarar keltirmasin. Sharti va hisobini ko‘rsat."
+        "prompt": "[Biznes turi] uchun bayram kunlarida o‘tkazsa bo‘ladigan 3 ta Yangi yil aksiyasini taklif qil. Narx: [so‘m], tannarx: [so‘m], byudjet: [so‘m]. Zarar keltirmasin. Sharti va hisobini ko‘rsat."
       }
     ]
   },
   {
     "type": "prompts",
     "title": "Hamkor va jamoa",
+    "app": "ChatGPT, Gemini yoki Claude",
     "items": [
       {
         "num": 7,
@@ -71,6 +75,7 @@
   {
     "type": "prompts",
     "title": "Hisob va tahlil",
+    "app": "ChatGPT, Gemini yoki Claude",
     "items": [
       {
         "num": 9,
