@@ -37,3 +37,8 @@ Files: `sdf.cpp` (3-D renderer, auto-compiled with g++ into /tmp), `engine.py` (
 * U: `frame` man (faceless "Begona", `red` = time the light turns red) | screen (monitor copying a voice line between `t0` and `t1`).
 * B: `"ear": true` = smartphone at his ear, track `smile`. G: `"no_gifts": true`.
 * script `badges`: [{"kind": "sub" | "like", "start", "end", "x", "y"}]; `sfx`: [[time, ring | tap | pop | dial | hit | chime, gain]]; `music`: {"stop", "back", "warm"} (sound_ovozli.py: minor first part, warm end).
+
+## Added 2026-12-24, evening (`sets3.py`)
+* M: own-design chat on the phone in his hand. `chat`: {name, date, old: [[me|him, text]], msgs: [[t, me|him, text]], type: [[t0, t1, text]] (t1 <= 0 = already typed), del: [t0, t1] (letter by letter), typing: [t0, t1], pulse, tap}. Tracks push.
+* B: `who`: dost (friend: mustard cap, green hoodie) | split (both, side by side) | two (back to back; `unsent`: [t, text] = floating unsent message above them, `p0` continues the camera push of the previous shot).
+* script `end_sub`: {start, y}: subscribe button pops in, a 3-D hand presses it at start + 1.05, turns green with a tick and particles. Needs 2.5 s. sfx to add: pop at start, tap at +1.05, chime at +1.13.

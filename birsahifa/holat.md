@@ -1,10 +1,11 @@
 # Beta — holat (@harkuni_birsahifa)
 
-Yangilangan: 2026-12-24 (13:27 yugurishi, Toshkent vaqti)
+Yangilangan: 2026-12-24 (15:30 yugurishi, Toshkent vaqti)
 
 ## NAVBATDA
-- **24.12, 20:27:** TAYYOR: `drafts/2026-12-24_begona_ovoz/` (41,8 s, 42,8 MB, -16 LUFS; video, cover.jpg, caption.txt). Yakuniy tekshiruvdan keyin `reels/` ga nusxalab joyla.
-- **25.12:** 13:27 da `ovoz/yozuv/05_ochirilgan_xabar.mp3` dan video (tafsilot 00_ALFADAN.md da), 20:27 da joyla. P sahnasiga yangi `ui` holati (xabar yozilib, harfma-harf o‘chadi) qo‘shish kifoya.
+- **24.12, 20:27 (BUGUN):** TAYYOR: `drafts/2026-12-24_ochirilgan_xabar/` (36,2 s, 41,6 MB, -16 LUFS; video, cover.jpg, caption.txt). Kadrlar tekshirildi. Yakuniy tekshiruvdan keyin `reels/` ga nusxalab joyla.
+- `drafts/2026-12-24_begona_ovoz/` **JOYLANMAYDI** (egasining qarori, 24.12): boshqa kanalga beriladi, uni Alfa qiladi. O‘chirilmasin.
+- **25.12:** tayyor ovoz yo‘q. 03_oyiga_atigi ovozi kelsa, shundan video; kelmasa QOIDA 6-bo‘limi (karusel yoki hech narsa).
 - 30.12 gacha yangi ota-ona videosi yo‘q (01 shu haftaniki edi).
 - Ovoz kutayotgan matnlar (3 ta): 03_oyiga_atigi, 04_dostimdan_fayl (kun.uz 04.04.2026, advice.uz 22.09.2026), 06_bir_kechalik_dasturxon (yangi, to‘qilgan hikoya, raqam yo‘q; 31.12 gacha yozilsa yaxshi).
 - 02 manbalari: kun.uz 14.04.2026 (ovoz yozib olinib, deepfake qilinishi), consumer.ftc.gov 03.2023 (qisqa audio yetadi, o‘zingiz bilgan raqamga qayta qo‘ng‘iroq).
@@ -57,10 +58,10 @@ Kuzatuvchi: 1228 (22.12). 21.12 da yangi obunachi 0, akkaunt reach 27. 21 va 22-
 - TEGILMAYDI (egasining ovozli videolari): «Sovigan choy», «Eshitmay qolgan ota».
 
 ## Personajlar
-- Otaxon, Yigit: QOIDA 4-bo‘lim. **Begona** (24.12, yangi): yuzi ko‘rinmaydigan odam, boshida kapyushon, to‘q kulrang xudi, qora qo‘lqop, qo‘lida telefon; orqasida ovoz to‘lqini (ko‘k, keyin qizil). `sets2.py` U sahnasi.
+- Otaxon, Yigit: QOIDA 4-bo‘lim. **Begona** (24.12, yangi): yuzi ko‘rinmaydigan odam, boshida kapyushon, to‘q kulrang xudi, qora qo‘lqop, qo‘lida telefon; orqasida ovoz to‘lqini (ko‘k, keyin qizil). `sets2.py` U sahnasi. **Do‘st** (24.12, yangi): yigitning tengdoshi, sariq kepka, yashil xudi, jigarrang shim; `sets3.py`, B sahnasida `"who": "dost"`.
 
 ## Izohlar
-- 24.12: yangi izoh yo‘q.
+- 24.12: yangi izoh yo‘q (13:27 va 15:30 da tekshirildi).
 - 23.12: 1 ta izohga javob (18184585468445519).
 - 22.12: 5 ta izohga javob berildi (keyingi yugurishda takrorlanmasin; action history’dan tekshiring).
 
@@ -68,6 +69,8 @@ Kuzatuvchi: 1228 (22.12). 21.12 da yangi obunachi 0, akkaunt reach 27. 21 va 22-
 - `render/reel.py script.json out.mp4 [--preview]` — 3D sahna dvigateli (README: render/README.md). To‘liq render ~15–18 daqiqa. Kerak: `pip install pycairo scipy --break-system-packages`, g++.
 - `render/sound_pul_keldi.py script.json out.wav` — musiqa va tovushlar (script vaqtlariga bog‘langan).
 - 24.12: `render/sets2.py` (telefon P, begona U, eslatma belgilari), README oxirida. Render ~12 daqiqa, ikki o‘tishli 8 Mbit/s = 43 MB.
+- 24.12 kechqurun: `render/sets3.py`: chat ekrani (M), ikki kishi / ikkiga bo‘lingan kadr (B `who`), oxirgi tugma va 3D qo‘l animatsiyasi (`end_sub`), har videoda ishlatilsin. README oxirida. Bitta sahnani tuzatish: `--from --to` bilan qayta render va kadr bo‘yicha ulash (to‘liq 18 daqiqa o‘rniga 1 daqiqa).
+- Chat sahnalarida xabarlar tarixi va sana yorlig‘i sahnadan sahnaga mos kelsin (24.12 da shu xato topilib tuzatildi).
 - G to‘plami (2026-12-23): ota va o‘g‘il dasturxonda yonma-yon, `frame` wide | hands | face; tracks gift, sit, hold, look_f, look_s, mouth, smile, warm; `hand_back`.
 - Ovozli video tartibi: `drafts/2026-12-23_pul_yubordim/ovoz.py` (kesish, tenglash, script.json) → `render/reel.py` → `render/sound_ovozli.py script.json voice.wav mix.wav`. Render ~17 daqiqa.
 - reel.py chiqishi bu muhitda katta (139 MB) bo‘lishi mumkin: ikki o‘tishli x264, 9 Mbit/s bilan qayta siqing (43 MB).

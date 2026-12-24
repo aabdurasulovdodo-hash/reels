@@ -1,0 +1,1061 @@
+{
+ "duration": 36.166666666666664,
+ "fade_out": 0.2,
+ "shots": [
+  {
+   "set": "M",
+   "start": 0,
+   "xf": 0,
+   "chat": {
+    "old": [
+     [
+      "him",
+      "Ertaga kelasanmi?"
+     ],
+     [
+      "me",
+      "Menga boshqa yozma."
+     ]
+    ],
+    "date": "3 oy oldin",
+    "type": [
+     [
+      -1,
+      0,
+      "Ke"
+     ],
+     [
+      0,
+      0.81,
+      "chir, "
+     ],
+     [
+      0.9300000000000003,
+      2.3,
+      "men nohaq edim"
+     ]
+    ],
+    "pulse": 2.35
+   },
+   "tracks": {
+    "push": [
+     [
+      0,
+      0.3
+     ],
+     [
+      3.6,
+      1.1
+     ]
+    ]
+   }
+  },
+  {
+   "set": "B",
+   "start": 3.64,
+   "xf": 0.1,
+   "frame": "close",
+   "glow_phone": true,
+   "still": true,
+   "phase": 4,
+   "cars": [
+    1.0
+   ],
+   "tracks": {
+    "sad": 0.9,
+    "pitch": 0.16,
+    "read": 1,
+    "push": 0.4
+   }
+  },
+  {
+   "set": "M",
+   "start": 5.0,
+   "xf": 0.1,
+   "phase": 3,
+   "chat": {
+    "old": [
+     [
+      "him",
+      "Ertaga kelasanmi?"
+     ],
+     [
+      "me",
+      "Menga boshqa yozma."
+     ]
+    ],
+    "date": "3 oy oldin",
+    "type": [
+     [
+      -1,
+      0,
+      "Kechir, men nohaq edim"
+     ],
+     [
+      2.02,
+      2.72,
+      "Qalaysan?"
+     ]
+    ],
+    "del": [
+     0.24,
+     1.37
+    ],
+    "msgs": [
+     [
+      3.63,
+      "me",
+      "Qalaysan?"
+     ]
+    ],
+    "tap": 3.55
+   },
+   "tracks": {
+    "push": [
+     [
+      0,
+      0.6
+     ],
+     [
+      2,
+      1.1
+     ]
+    ]
+   }
+  },
+  {
+   "set": "B",
+   "start": 9.48,
+   "xf": 0.12,
+   "who": "dost",
+   "frame": "close",
+   "glow_phone": true,
+   "still": true,
+   "phase": 9,
+   "cars": [
+    0.5
+   ],
+   "tracks": {
+    "sad": 0.7,
+    "pitch": 0.14,
+    "read": 1,
+    "push": 0.3
+   }
+  },
+  {
+   "set": "M",
+   "start": 10.88,
+   "xf": 0.1,
+   "phase": 6,
+   "chat": {
+    "old": [
+     [
+      "me",
+      "Qalaysan?"
+     ]
+    ],
+    "date": "bugun",
+    "typing": [
+     -1,
+     0.18
+    ],
+    "msgs": [
+     [
+      0.18,
+      "him",
+      "Yaxshi."
+     ],
+     [
+      1.18,
+      "him",
+      "O‘zing-chi?"
+     ]
+    ]
+   },
+   "tracks": {
+    "push": 0.7
+   }
+  },
+  {
+   "set": "B",
+   "start": 13.09,
+   "xf": 0.12,
+   "frame": "close",
+   "glow_phone": true,
+   "still": true,
+   "phase": 14,
+   "cars": [
+    2.0
+   ],
+   "tracks": {
+    "sad": 0.5,
+    "pitch": 0.15,
+    "read": 1,
+    "push": 0.5
+   }
+  },
+  {
+   "set": "M",
+   "start": 14.43,
+   "xf": 0.1,
+   "phase": 9,
+   "chat": {
+    "old": [
+     [
+      "me",
+      "Qalaysan?"
+     ],
+     [
+      "him",
+      "Yaxshi."
+     ],
+     [
+      "him",
+      "O‘zing-chi?"
+     ]
+    ],
+    "type": [
+     [
+      -1,
+      0,
+      "Yaxshi."
+     ]
+    ],
+    "msgs": [
+     [
+      0.28,
+      "me",
+      "Yaxshi."
+     ]
+    ],
+    "tap": 0.2
+   },
+   "tracks": {
+    "push": 0.8
+   }
+  },
+  {
+   "set": "B",
+   "start": 15.55,
+   "xf": 0.2,
+   "who": "split",
+   "frame": "close",
+   "glow_phone": true,
+   "still": true,
+   "phase": 17,
+   "cars": [],
+   "tracks": {
+    "sad": 1.0,
+    "pitch": [
+     [
+      0,
+      0.15
+     ],
+     [
+      1.93,
+      0.15
+     ],
+     [
+      2.73,
+      0.24
+     ]
+    ],
+    "read": [
+     [
+      0,
+      1
+     ],
+     [
+      1.93,
+      1
+     ],
+     [
+      2.73,
+      0.6
+     ]
+    ]
+   }
+  },
+  {
+   "set": "B",
+   "start": 19.08,
+   "xf": 0.25,
+   "who": "two",
+   "still": true,
+   "phase": 22,
+   "cars": [
+    2.6
+   ],
+   "tracks": {
+    "sad": 0.8,
+    "pitch": 0.16,
+    "read": 1
+   }
+  },
+  {
+   "set": "B",
+   "start": 23.87,
+   "xf": 0.35,
+   "who": "two",
+   "still": true,
+   "phase": 26.79,
+   "p0": 1.0,
+   "cars": [],
+   "unsent": [
+    0.3,
+    "Kechir, men nohaq edim"
+   ],
+   "tracks": {
+    "sad": 0.8,
+    "pitch": 0.16,
+    "read": 1
+   }
+  },
+  {
+   "set": "B",
+   "start": 27.78,
+   "xf": 0.25,
+   "frame": "close",
+   "glow_phone": true,
+   "still": true,
+   "yaw": 0.42,
+   "phase": 30,
+   "cars": [
+    1.6
+   ],
+   "tracks": {
+    "sad": [
+     [
+      0,
+      0.8
+     ],
+     [
+      1.4,
+      0.3
+     ]
+    ],
+    "pitch": [
+     [
+      0,
+      0.16
+     ],
+     [
+      1.1,
+      0.02
+     ]
+    ],
+    "read": [
+     [
+      0.3,
+      1
+     ],
+     [
+      0.9,
+      0
+     ]
+    ],
+    "look": [
+     [
+      0.3,
+      0
+     ],
+     [
+      1.1,
+      0.5
+     ]
+    ],
+    "gx": [
+     [
+      0.3,
+      -0.2
+     ],
+     [
+      1.0,
+      0
+     ]
+    ],
+    "push": 0.5
+   }
+  },
+  {
+   "set": "M",
+   "start": 30.76,
+   "xf": 0.15,
+   "phase": 12,
+   "chat": {
+    "old": [
+     [
+      "him",
+      "Yaxshi."
+     ],
+     [
+      "him",
+      "O‘zing-chi?"
+     ],
+     [
+      "me",
+      "Yaxshi."
+     ]
+    ],
+    "type": [
+     [
+      -1,
+      0,
+      "Kechir, men nohaq edim"
+     ]
+    ],
+    "pulse": 0,
+    "msgs": [
+     [
+      2.37,
+      "me",
+      "Kechir, men nohaq edim"
+     ]
+    ],
+    "tap": 2.27
+   },
+   "tracks": {
+    "push": 0.6
+   }
+  },
+  {
+   "set": "B",
+   "start": 33.38,
+   "end": 36.166666666666664,
+   "xf": 0.2,
+   "who": "dost",
+   "frame": "close",
+   "glow_phone": true,
+   "still": true,
+   "phase": 36,
+   "cars": [
+    1.2
+   ],
+   "tracks": {
+    "sad": [
+     [
+      0,
+      0.5
+     ],
+     [
+      0.6,
+      0
+     ]
+    ],
+    "pitch": 0.1,
+    "read": [
+     [
+      0,
+      1
+     ],
+     [
+      1.3,
+      1
+     ],
+     [
+      1.7,
+      0.3
+     ]
+    ],
+    "smile": [
+     [
+      0.2,
+      0
+     ],
+     [
+      0.9,
+      0.9
+     ]
+    ],
+    "push": 0.2
+   }
+  }
+ ],
+ "texts": [
+  {
+   "text": "— *Kechir,*",
+   "start": 0,
+   "end": 0.98,
+   "y": 1250,
+   "size": 96,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "men *nohaq* edim,",
+   "start": 0.98,
+   "end": 2.5,
+   "y": 1250,
+   "size": 88,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "deb yozdim.",
+   "start": 2.5,
+   "end": 3.64,
+   "y": 1250,
+   "size": 78,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "O‘qidim.",
+   "start": 3.64,
+   "end": 5.0,
+   "y": 1250,
+   "size": 92,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "*O‘chirdim.*",
+   "start": 5.1,
+   "end": 6.67,
+   "y": 1250,
+   "size": 100,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "— *Qalaysan?*",
+   "start": 7.07,
+   "end": 8.16,
+   "y": 1250,
+   "size": 92,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "deb yubordim.",
+   "start": 8.16,
+   "end": 9.53,
+   "y": 1250,
+   "size": 78,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "U yozdi:",
+   "start": 9.58,
+   "end": 10.88,
+   "y": 1250,
+   "size": 78,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "— *Yaxshi.*",
+   "start": 10.88,
+   "end": 12.01,
+   "y": 1250,
+   "size": 92,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "O‘zing-chi?",
+   "start": 12.01,
+   "end": 13.09,
+   "y": 1250,
+   "size": 92,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Men ham yozdim:",
+   "start": 13.09,
+   "end": 14.43,
+   "y": 1250,
+   "size": 78,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "— *Yaxshi.*",
+   "start": 14.43,
+   "end": 15.55,
+   "y": 1250,
+   "size": 92,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Ikkalamiz ham",
+   "start": 15.85,
+   "end": 17.43,
+   "y": 1250,
+   "size": 78,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "yaxshi *emas* edik.",
+   "start": 17.43,
+   "end": 19.18,
+   "y": 1250,
+   "size": 86,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Ba’zan *ikki odamning*\norasida",
+   "start": 19.38,
+   "end": 21.88,
+   "y": 1250,
+   "size": 68,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "*yo‘l* turmaydi.",
+   "start": 21.88,
+   "end": 24.07,
+   "y": 1250,
+   "size": 88,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Bitta",
+   "start": 24.07,
+   "end": 25.28,
+   "y": 1250,
+   "size": 78,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "*yuborilmagan* xabar\nturadi.",
+   "start": 25.28,
+   "end": 27.98,
+   "y": 1250,
+   "size": 78,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "Sizda ham *shunday*\nxabar *bormi?*",
+   "start": 28.13,
+   "end": 30.74,
+   "y": 1250,
+   "size": 78,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "*Bugun*",
+   "start": 31.03,
+   "end": 32.05,
+   "y": 1250,
+   "size": 100,
+   "plate": true,
+   "color": "white"
+  },
+  {
+   "text": "uni *o‘chirmang.*",
+   "start": 32.05,
+   "end": 33.38,
+   "y": 1250,
+   "size": 92,
+   "plate": true,
+   "color": "white"
+  }
+ ],
+ "badges": [
+  {
+   "kind": "sub",
+   "start": 7.07,
+   "end": 9.22
+  },
+  {
+   "kind": "like",
+   "start": 11.36,
+   "end": 13.07,
+   "y": 285
+  }
+ ],
+ "end_sub": {
+  "start": 33.53,
+  "y": 1240
+ },
+ "sfx": [
+  [
+   0.05,
+   "tap",
+   0.1
+  ],
+  [
+   0.18,
+   "tap",
+   0.1
+  ],
+  [
+   0.31,
+   "tap",
+   0.1
+  ],
+  [
+   0.44,
+   "tap",
+   0.1
+  ],
+  [
+   0.57,
+   "tap",
+   0.1
+  ],
+  [
+   0.7,
+   "tap",
+   0.1
+  ],
+  [
+   0.95,
+   "tap",
+   0.1
+  ],
+  [
+   1.06,
+   "tap",
+   0.1
+  ],
+  [
+   1.17,
+   "tap",
+   0.1
+  ],
+  [
+   1.28,
+   "tap",
+   0.1
+  ],
+  [
+   1.39,
+   "tap",
+   0.1
+  ],
+  [
+   1.5,
+   "tap",
+   0.1
+  ],
+  [
+   1.61,
+   "tap",
+   0.1
+  ],
+  [
+   1.72,
+   "tap",
+   0.1
+  ],
+  [
+   1.83,
+   "tap",
+   0.1
+  ],
+  [
+   1.94,
+   "tap",
+   0.1
+  ],
+  [
+   2.05,
+   "tap",
+   0.1
+  ],
+  [
+   2.16,
+   "tap",
+   0.1
+  ],
+  [
+   5.24,
+   "tap",
+   0.1
+  ],
+  [
+   5.34,
+   "tap",
+   0.1
+  ],
+  [
+   5.44,
+   "tap",
+   0.1
+  ],
+  [
+   5.54,
+   "tap",
+   0.1
+  ],
+  [
+   5.64,
+   "tap",
+   0.1
+  ],
+  [
+   5.74,
+   "tap",
+   0.1
+  ],
+  [
+   5.84,
+   "tap",
+   0.1
+  ],
+  [
+   5.94,
+   "tap",
+   0.1
+  ],
+  [
+   6.04,
+   "tap",
+   0.1
+  ],
+  [
+   6.14,
+   "tap",
+   0.1
+  ],
+  [
+   6.24,
+   "tap",
+   0.1
+  ],
+  [
+   6.34,
+   "tap",
+   0.1
+  ],
+  [
+   7.02,
+   "tap",
+   0.1
+  ],
+  [
+   7.12,
+   "tap",
+   0.1
+  ],
+  [
+   7.22,
+   "tap",
+   0.1
+  ],
+  [
+   7.32,
+   "tap",
+   0.1
+  ],
+  [
+   7.42,
+   "tap",
+   0.1
+  ],
+  [
+   7.52,
+   "tap",
+   0.1
+  ],
+  [
+   7.62,
+   "tap",
+   0.1
+  ],
+  [
+   8.55,
+   "tap",
+   0.3
+  ],
+  [
+   8.63,
+   "pop",
+   0.22
+  ],
+  [
+   11.06,
+   "pop",
+   0.24
+  ],
+  [
+   12.06,
+   "pop",
+   0.2
+  ],
+  [
+   14.71,
+   "pop",
+   0.22
+  ],
+  [
+   24.17,
+   "hit",
+   0.35
+  ],
+  [
+   33.03,
+   "tap",
+   0.35
+  ],
+  [
+   33.13,
+   "pop",
+   0.28
+  ],
+  [
+   33.53,
+   "pop",
+   0.3
+  ],
+  [
+   34.58,
+   "tap",
+   0.6
+  ],
+  [
+   34.66,
+   "chime",
+   0.32
+  ],
+  [
+   7.07,
+   "pop",
+   0.14
+  ],
+  [
+   11.36,
+   "pop",
+   0.14
+  ]
+ ],
+ "voice": {
+  "p1": [
+   [
+    0.08,
+    0.71
+   ]
+  ],
+  "p2": [
+   [
+    1.03,
+    2.25
+   ]
+  ],
+  "p3": [
+   [
+    2.55,
+    3.37
+   ]
+  ],
+  "p4": [
+   [
+    3.92,
+    4.72
+   ]
+  ],
+  "p5": [
+   [
+    5.22,
+    6.12
+   ]
+  ],
+  "p6": [
+   [
+    7.12,
+    7.86
+   ]
+  ],
+  "p7": [
+   [
+    8.21,
+    9.13
+   ]
+  ],
+  "p8": [
+   [
+    9.73,
+    10.71
+   ]
+  ],
+  "p9": [
+   [
+    11.06,
+    11.78
+   ]
+  ],
+  "p10": [
+   [
+    12.06,
+    12.79
+   ]
+  ],
+  "p11": [
+   [
+    13.34,
+    14.27
+   ]
+  ],
+  "p12": [
+   [
+    14.59,
+    15.3
+   ]
+  ],
+  "p13": [
+   [
+    15.9,
+    17.2
+   ]
+  ],
+  "p14": [
+   [
+    17.48,
+    18.83
+   ]
+  ],
+  "p15": [
+   [
+    19.43,
+    23.57
+   ]
+  ],
+  "p17": [
+   [
+    24.12,
+    25.03
+   ]
+  ],
+  "p18": [
+   [
+    25.33,
+    27.53
+   ]
+  ],
+  "p19": [
+   [
+    28.18,
+    30.38
+   ]
+  ],
+  "p20": [
+   [
+    31.08,
+    31.8
+   ]
+  ],
+  "p21": [
+   [
+    32.1,
+    33.08
+   ]
+  ]
+ },
+ "music": {
+  "stop": 5.32,
+  "back": 6.97,
+  "warm": 27.98
+ }
+}
