@@ -1,11 +1,10 @@
 # Beta — holat (@harkuni_birsahifa)
 
-Yangilangan: 2026-12-24 (15:30 yugurishi, Toshkent vaqti)
+Yangilangan: 2026-12-24 (20:27 yugurishi, Toshkent vaqti)
 
 ## NAVBATDA
-- **24.12, 20:27 (BUGUN):** TAYYOR: `drafts/2026-12-24_ochirilgan_xabar/` (36,2 s, 41,6 MB, -16 LUFS; video, cover.jpg, caption.txt). Kadrlar tekshirildi. Yakuniy tekshiruvdan keyin `reels/` ga nusxalab joyla.
 - `drafts/2026-12-24_begona_ovoz/` **JOYLANMAYDI** (egasining qarori, 24.12): boshqa kanalga beriladi, uni Alfa qiladi. O‘chirilmasin.
-- **25.12:** tayyor ovoz yo‘q. 03_oyiga_atigi ovozi kelsa, shundan video; kelmasa QOIDA 6-bo‘limi (karusel yoki hech narsa).
+- **25.12:** tayyor ovoz yo‘q. 03_oyiga_atigi ovozi kelsa, shundan video; kelmasa 13:27 da «MANZIL» seriali (4-8 yanvar) joylari va ikki qahramonini yasash boshlanadi (00_ALFADAN, 10_MANZIL_REJA.md).
 - 30.12 gacha yangi ota-ona videosi yo‘q (01 shu haftaniki edi).
 - Ovoz kutayotgan matnlar (3 ta): 03_oyiga_atigi, 04_dostimdan_fayl (kun.uz 04.04.2026, advice.uz 22.09.2026), 06_bir_kechalik_dasturxon (yangi, to‘qilgan hikoya, raqam yo‘q; 31.12 gacha yozilsa yaxshi).
 - 02 manbalari: kun.uz 14.04.2026 (ovoz yozib olinib, deepfake qilinishi), consumer.ftc.gov 03.2023 (qisqa audio yetadi, o‘zingiz bilgan raqamga qayta qo‘ng‘iroq).
@@ -13,7 +12,8 @@ Yangilangan: 2026-12-24 (15:30 yugurishi, Toshkent vaqti)
 - Joylashdan oldin bugun post bor-yo‘qligini doim tekshiring: 22.12 da boshqa sessiya ham post joylagan.
 
 ## Chiqqan postlar (Beta davri)
-- 23.12 20:45 — 01_pul_yubordim, https://www.instagram.com/reel/DhS-pJ6vajU/ (media 18380769934214506). Raqamlar: ~17 soat (24.12, 13:30): reach 1273, ko‘rish 1559, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,3 s, o‘tkazib yuborish 30,2%; 24 soat — ; 72 soat — .
+- 24.12 20:32 — 05_ochirilgan_xabar, https://www.instagram.com/reel/DhViAfqKFQp/ (media 18199391674401719). 24 soat — ; 72 soat (27.12) — .
+- 23.12 20:45 — 01_pul_yubordim, https://www.instagram.com/reel/DhS-pJ6vajU/ (media 18380769934214506). Raqamlar: ~17 soat (24.12, 13:30): reach 1273, ko‘rish 1559, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,3 s, o‘tkazib yuborish 30,2%; 24 soat (24.12, 20:30): reach 1282, ko‘rish 1578, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,3 s; 72 soat (26.12, 20:45) — .
 
 ## Beta’gacha chiqqan postlar — Windsor, 22.12 (keshdan)
 | Sana | Post | Reach | Ko‘rish | Ulashish | Saqlash | Izoh | O‘rtacha ko‘rish / uzunlik | 3 s da o‘tkazib yuborish |
