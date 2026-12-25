@@ -1,14 +1,14 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-25, 12:20, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
+Yangilangan: 2026-12-25, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
-- Joylangan Shorts: 4 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM). Yopiq kutmoqda: ogk8IjXC9og (26.12).
+- Joylangan Shorts: 5 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo). Yopiq kutmoqda: ogk8IjXC9og (26.12).
   - 2026-12-22 10:34: "Qishda Yer Quyoshga eng yaqin keladi", video id ozmL94ZBHQI, ochiq. Egasi so'rovi bilan Alfa joyladi.
   - 2026-12-22 19:00: "Soat mili nega aynan o‘ngga yuradi?", video id eyiEzg0C53s, ochiq (19:15 da tekshirildi). Alfa joyladi.
 - **23.12 18:50: CHAQMOQ JOYLANMADI.** Windsor xatosi: "daily YouTube upload limit for this team: 1 upload a day". Bugungi yagona yuklashni eshik effekti olgan (15:06 da yuklangan, 24.12 19:00 da ochiladi, id 3IvuKRM7vXM).
 - **Cheklov: Windsor orqali kuniga 1 ta yuklash (Alfa va Delta birga; rejalashtirilgan video ham YUKLANGAN kuni sanaladi).** Hisob Toshkentda 13:00 da yangilanadi. Pullik tarif olinmaydi (pul sarflanmaydi).
-- Egasi chaqmoqni Studio'da o'zi yuklab qo'yishi mumkin: joylashdan oldin kanaldagi sarlavhalar o'qilsin, takror yuklanmasin.
+- **25.12 18:39: CHAQMOQ JOYLANDI, video id `c8TrSw6sPWo`**, ochiq. QAYTA YUKLANMASIN. 25.12 ning yagona yuklashi ishlatildi.
 - Brend yopiq: egasi kanal nomini Ajabo / @ajabo_tv qilib, rasmini o'zi qo'ygan. Logotip va banner yasash shart emas.
 - Windsor'ning YouTube kvotasi 23.12 11:38 da yana tugagan edi (hamma so‘rov xato berdi). U Tinch okeani vaqti bilan yarim tunda, ya'ni Toshkentda 13:00 da yangilanadi: 11:37 ishida raqam chiqmasligi mumkin, 18:37 da o‘qilsin.
 
@@ -22,7 +22,7 @@ Yangilangan: 2026-12-25, 12:20, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 | 23.12, 18:37 | Chaqmoq | CHIQMADI (kunlik yuklash cheklovi) |
 | 24.12, kunduzi | Ulkan qulupnay (gapsiz 3D; Chaqmoq, Bobo, Pufak) | Egasi Studio'da o‘zi yukladi: 00uDfqAv1_8 |
 | 24.12, 19:00 | Eshik effekti (3D, egasining ovozi) | Alfa: CHIQDI (3IvuKRM7vXM, 19:03 da tekshirildi) |
-| **25.12, 18:37** | Chaqmoq Quyosh sirtidan issiqroq (ovozli) | Delta |
+| 25.12, 18:37 | Chaqmoq Quyosh sirtidan issiqroq (ovozli) | Delta: CHIQDI (c8TrSw6sPWo) |
 | **26.12, 18:37** | **Oy o‘chib qoldi (gapsiz 3D)** | YUKLANDI (ogk8IjXC9og), YouTube o‘zi ochadi |
 | **27.12, 18:37** | **Qochib ketgan soya (gapsiz 3D)** + haftalik hisobot | Delta 26.12 da yopiq yuklaydi, YouTube o‘zi ochadi |
 | 28.12, 18:37 | Bola va qo'shnining chirog'i | Delta |
@@ -51,11 +51,11 @@ Yangilangan: 2026-12-25, 12:20, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 - "Bolalar uchun" belgisi sababli bu ikki videoda izohlar yopiq bo'ladi: izohga chaqiriq yozilmasin.
 - **YANGI YO'NALISH (egasi, 24.12):** gapsiz, yozuvsiz, har qaysi davlatda tushunarli, bolalarni ham tortadigan Shorts. Yangi g'oyalarda shunga ustunlik ber; eslatma ham so'zsiz (layk va qo'ng'iroq belgisi).
 - **YANGI QOIDA (egasi, 23.12): har videoning O'RTASIDA obuna va layk eslatmasi chiqsin.** Ikki joyda, 1,5-2,5 s dan: qizil OBUNA BO‘LING tugmasi (bosiladi, OBUNA BO‘LDINGIZ bo'ladi) va alohida joyda layk belgisi. Tepada, kichik, yozuv va asosiy tasvirni to'smasin, birinchi 5 soniyada chiqmasin. Oxirida ham obuna tugmasi bo'lsin. Chiroq va sakkizoyoqqa 23.12 da QO'SHILDI (belgilar.py; faqat toza renderga qo'llansin).
-- **CHAQMOQ TAYYOR:** `youtube/shorts/2026-12-23_chaqmoq.mp4` (egasining ovozi, 32,7 s, sha256 mos keldi, bo'laklar o'chirildi, GitHub Pages'ga chiqdi). Sarlavha, tavsif, teglar: `youtube/drafts/2026-12-23_chaqmoq/meta.json`. Faqat yuklash qoldi.
+- **CHAQMOQ TAYYOR:** `youtube/shorts/2026-12-23_chaqmoq.mp4` (egasining ovozi, 32,7 s, sha256 mos keldi, bo'laklar o'chirildi, GitHub Pages'ga chiqdi). Sarlavha, tavsif, teglar: `youtube/drafts/2026-12-23_chaqmoq/meta.json`. JOYLANDI (25.12, c8TrSw6sPWo).
 - Papka nomidagi sana (2026-12-23_chaqmoq, 2026-12-24_chiroq) eski rejadan qolgan; joylash kuni faqat shu jadvaldan olinadi.
 - Alfa videolarining mavzusi takrorlanmasin: soat yo'nalishi, eshik effekti, oy o‘chib qoldi, qochib ketgan soya, ulkan qulupnay.
 
-## 25.12 (18:37 da joylanadi) — Chaqmoq Quyosh sirtidan issiqroq (32,7 s, ovozli): VIDEO TAYYOR
+## 25.12 — Chaqmoq Quyosh sirtidan issiqroq (32,7 s, ovozli): JOYLANDI (c8TrSw6sPWo)
 
 - YT-Nazoratchi ovozli nusxani 23.12 da o‘tkazdi. Ovoz faqat o‘lchandi (-13 LUFS), eshitilmadi. Mayda: oxirgi "Layk va qo‘ng‘iroqcha" qatori pastki 300 px ichida.
 - Papka: `youtube/drafts/2026-12-23_chaqmoq/` (mp4, render.py, ssenariy.md, meta.json).
@@ -139,7 +139,10 @@ Yangilangan: 2026-12-25, 12:20, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 - Gapsiz animatsion Shorts bo‘yicha o‘lchangan ochiq ma'lumot topilmadi (24.12); tanlov o‘z raqamlarimizga tayanadi.
 - Qo‘lli sahnalar orasida erib o‘tish emas, keskin kesish: aks holda qo‘llar ikkilanib ko‘rinadi.
 
-## Raqamlar (oxirgi o‘qilgan: 24.12, 18:40)
+## Raqamlar (oxirgi o‘qilgan: 25.12, 18:40)
+
+- 25.12, 18:40: 78 obunachi, kanal 85 ko‘rish, 4 ochiq video (chaqmoqdan oldin). Jami: ozmL94ZBHQI 56 ko‘rish/1 layk; eyiEzg0C53s 17/2; 00uDfqAv1_8 12/2; 3IvuKRM7vXM 3/1. Izoh yo‘q. ogk8IjXC9og hali yopiq (to‘g‘ri).
+- Davr hisoboti 22.12 gacha: ozmL94ZBHQI 30 ko‘rish, 12 engaged, 83% ko‘rilgan; eyiEzg0C53s 10 ko‘rish, 5 engaged, 129% ko‘rilgan, 2 ulashish. Yangi obunachi 0. Raqam juda kichik, format bo‘yicha xulosa chiqarilmasin.
 
 - 25.12, 11:39 va 11:44: Windsor kvotasi tugagan, raqam ham, izoh ham, ochiq/yopiq holati ham o‘qilmadi. 18:37 ishida o‘qilsin, avval ogk8IjXC9og hali yopiqmi tekshirilsin.
 
@@ -158,16 +161,16 @@ Yangilangan: 2026-12-25, 12:20, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 
 - Hozir: 1000 obunachi + 4000 soat/12 oy YOKI 10 mln Shorts/90 kun. 2027-02-01 dan yangi arizachilarga 8000 soat yoki 20 mln.
 - O'zbekiston YPP mamlakatlari ro'yxatida yo'q (support.google.com/youtube/answer/7101720).
-- Obunachilar: 78 (21.12 dagi yozuv).
+- Obunachilar: 78 (25.12).
 
 ## Jamoa
 
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
 | Trendchi | 6 | 0 | 3 yangi gapsiz g‘oya berdi |
-| YT-Analitik | 7 | 0 | 25.12: kvota tugagani sababli raqam o‘qilmadi |
+| YT-Analitik | 8 | 0 | 25.12, 18:40: raqamlar o‘qildi |
 | Ssenariynavis-YT | 7 | 0 | Sirli g‘ola ssenariysi |
 | Montajchi-YT | 9 | 3 | Arg‘imchoq (birinchidan o‘tdi) va Sirli g‘ola chizildi. Uchinchi xato: qushning egilishi. Qoida bo‘yicha ALMASHTIRILDI |
 | Montajchi-2 | 1 | 0 | Yangi (25.12): sakkizoyoqni tuzatdi. Keyingi videolarni shu chizadi; brifga "Saboqlar" qo‘shilsin |
 | Sarlavhachi | 5 | 0 | Sirli g‘ola sarlavhasi (Ssenariynavis bilan bitta agentda) |
-| YT-Nazoratchi | 14 | 0 | Arg‘imchoq, sakkizoyoq, soya va Sirli g‘ola tekshirildi |
+| YT-Nazoratchi | 15 | 0 | Chaqmoqni joylashdan oldin qayta tekshirdi: o‘tdi |
