@@ -37,8 +37,16 @@ for t, k, g in S.get('sfx', []):   # [vaqt, tur, balandlik]
     if k == 'pop': add(fx, tone(620, .14, .003, .03) + tone(930, .14, .003, .04) * .6, t, g)
     if k == 'dial': [add(fx, edges(np.sin(2 * np.pi * 425 * np.arange(int(.8 * SR)) / SR), .02, .04), t + 1.6 * j, g * .5) for j in range(1)]
     if k == 'hit': n = int(1.4 * SR); q = np.arange(n) / SR; add(fx, edges(np.sin(2 * np.pi * (46 * q + 6 * (1 - np.exp(-q / .05)))) * np.exp(-q / .35) + nz(rng(6, t), n, 90, 700) * np.exp(-q / .12) * .25, .003, .1), t, g)
+    if k == 'jingle':   # keys
+        for j, (dt, f) in enumerate(((0, 3900), (.05, 5200), (.11, 4400), (.19, 6100), (.24, 4700))): n = int(.5 * SR); add(fx, edges(modes((f, f * 1.51, f * 2.27), (.09, .06, .04), (.5, .3, .2), n), .001, .05), t + dt, g * (1 - .13 * j), .2)
+    if k == 'rise': n = int(1.6 * SR); add(fx, nz(rng(9, t), n, 120, 900) * (np.arange(n) / n) ** 3, t - 1.6, g)
     if k == 'chime': add(fx, chime(), t, g)
 fx += ambience() * .8
+car_in = spans(lambda s: s['set'] == 'T')
+if car_in:   # inside the taxi: engine, tyres, a lamp post swishing past
+    M_ = N + PAD; q = np.arange(M_) / SR; w4 = window(car_in, .2, .2); e = np.sin(2 * np.pi * 41 * q + 2.2 * slow(rng(81), M_, .5, -1, 1)) * .010 + np.sin(2 * np.pi * 82 * q + 3 * slow(rng(82), M_, .6, -1, 1)) * .005
+    for c in range(2): fx[:, c] += w4 * (e + nz(rng(83 + c), M_, 45, 210, 1) * .016 + nz(rng(85 + c), M_, 300, 1100, 1) * .0045 * slow(rng(87), M_, .8, .6, 1.2))
+    for t0 in np.arange(.94, DUR, 2.35): n = int(1.1 * SR); add(fx, nz(rng(88, t0), n, 250, 1500) * np.hanning(n) ** 2 * .012, t0 - .55, 1., .35)
 # ---- musiqa: D major; savol paytida siyrak, "ovozingni kutardim" dan keyin iliqroq
 v = S['voice']; mu = S.get('music')   # {'stop', 'back', 'warm'}: birinchi qism sirli (minor), keyin iliq
 warm, stop, back = (mu['warm'], mu['stop'], mu['back']) if mu else (v['p11'][2][0], v['p6'][0][0] - .1, v['p8'][0][0] - .3)
@@ -50,6 +58,8 @@ def run(a, z, chords, bar, vel, last=False):
         c = chords[(k + (4 - n % 4) % 4 if last else k) % 4]; t = a + k * bar
         for j, (b, m, u) in enumerate(((0, 0, .8), (.03, 4, 1.), (.25, 1, .55), (.5, 3, .75), (.75, 2, .5))): add(P, piano(midi(c[m]), vel * u, min(bar * 1.3, z + .5 - t - b * bar), k * 10 + j), t + b * bar)
         for m in c[:3]: add(Q, strings(midi(m), bar, k * 7 + int(a), .8, .8), t, .8)
+DARK = [('B2', 'F#3', 'D4', 'F#4', 'B4'), ('G2', 'D3', 'B3', 'D4', 'F#4'), ('E2', 'B2', 'G3', 'B3', 'E4'), ('F#2', 'C#3', 'A#3', 'C#4', 'F#4')]
+if mu and mu.get('dark'): CH = WC = DARK
 P, Q = bus(), bus(); run(.03, stop, [('B2', 'F#3', 'D4', 'F#4', 'B4'), ('G2', 'D3', 'B3', 'D4', 'F#4'), ('E2', 'B2', 'G3', 'B3', 'F#4'), ('F#2', 'C#3', 'A3', 'C#4', 'F#4')] if mu else CH, 2.0 if mu else 2.5, .42); run(back, warm, CH, 2.6, .40); run(warm, DUR - .6, WC, 2.3, .55, True)
 P = filt(P, None, 4200); Q = filt(Q, 60, 1500); rv = lambda x: x.std() + 1e-9; m = P + Q * .5 * rv(P) / rv(Q); h = conv(filt(m, 160), ir(rng(71), 2.3, 3., .02, 150, 2400)); m = (m + .33 * h * rv(m) / rv(h))[:N]; m -= .4 * filt(m, None, 110, 1)
 vo = wavfile.read(VOICE)[1].astype(float) / 32768; vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]

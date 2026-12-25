@@ -42,3 +42,8 @@ Files: `sdf.cpp` (3-D renderer, auto-compiled with g++ into /tmp), `engine.py` (
 * M: own-design chat on the phone in his hand. `chat`: {name, date, old: [[me|him, text]], msgs: [[t, me|him, text]], type: [[t0, t1, text]] (t1 <= 0 = already typed), del: [t0, t1] (letter by letter), typing: [t0, t1], pulse, tap}. Tracks push.
 * B: `who`: dost (friend: mustard cap, green hoodie) | split (both, side by side) | two (back to back; `unsent`: [t, text] = floating unsent message above them, `p0` continues the camera push of the previous shot).
 * script `end_sub`: {start, y}: subscribe button pops in, a 3-D hand presses it at start + 1.05, turns green with a tick and particles. Needs 2.5 s. sfx to add: pop at start, tap at +1.05, chime at +1.13.
+
+## Added 2026-12-25 (`sets4.py`, MANZIL serial)
+* T: night taxi. `frame`: front (through the windscreen, TAKSI sign) | driver | rear (the stranger) | mirror (his eyes in the mirror) | lap (bag, trembling hands, brush) | key (`who`: usta | haydovchi, same framing = match cut; `glint` time). `phase` = clock offset of lamps and lights.
+  Tracks: look (driver to the mirror), shock, mouth (driver), mouth_u, eyes, lean (stranger), rise (key), dark, push.
+* script `part`: "1/5" = corner mark. `music.dark`: true = minor to the end. sfx: jingle, rise.

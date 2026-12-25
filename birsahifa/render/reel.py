@@ -2,7 +2,7 @@
 """python3 reel.py script.json out.mp4 [--preview] [--from s --to s] [--still t out.jpg]
 script.json: see README.md in this folder."""
 import sys, os, json, time, argparse, subprocess, tempfile, multiprocessing as mp
-import sets, sets2, sets3, engine
+import sets, sets2, sets3, sets4, engine
 from engine import *
 
 def load(p):
@@ -52,7 +52,7 @@ def frame(sc, i):
         if w < .999: img = img * w + shot_obj(sc, k - 1).frame(t - p['start'], p['end'] - p['start'], i) * (1 - w)
     fo = sc.get('fade_out', 0)
     if fo: img *= smooth(0, fo, sc['duration'] - t)
-    sets2.draw_badges(img, sc, t); draw_texts(img, sc, t); sets3.draw_end(img, sc, t); return to8(img)
+    sets2.draw_badges(img, sc, t); draw_texts(img, sc, t); sets4.draw_part(img, sc, t); sets3.draw_end(img, sc, t); return to8(img)
 def seg(a):
     sc, f0, f1, out, pv = a; vf = ['-vf', 'scale=540:960'] if pv else []; tmp = out + '.tmp.mp4'
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', *vf, '-c:v', 'libx264', '-preset', 'veryfast' if pv else 'medium', '-crf', '23' if pv else '18', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-g', '60', '-threads', '2', tmp], stdin=subprocess.PIPE); t0 = time.time()

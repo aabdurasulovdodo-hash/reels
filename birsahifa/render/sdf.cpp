@@ -142,6 +142,7 @@ static void shade(const Ctx&C,const Act&A,const float*p,const float*n0,const flo
     float cx=l[0]/r-P.c, cy=l[1]/r-.17f; cat=(1-sm(.075f,.115f,sqrtf(cx*cx+cy*cy)))*(l[2]>0); cx=l[0]/r+P.c*.8f; cy=l[1]/r+.16f; cat+=.25f*(1-sm(.03f,.09f,sqrtf(cx*cx+cy*cy)))*(l[2]>0); }
   if(m==6){ for(int i=0;i<3;i++) out[i]=col[i]*emi; return; }
   if(m==1){ float f=fbm(p[0]*2.3f,p[1]*2.3f,p[2]*2.3f,3); col[0]*=.97f+.06f*f; col[1]*=.94f+.12f*f; col[2]*=.92f+.14f*f; }
+  if(m==9){ float f=fbm((p[0]-P.a)*2.4f+3.f,(p[1]-P.b)*2.4f+9.f,(p[2]-P.c)*2.4f+5.f,4); float w=.74f*sm(.37f,.55f,f); col[0]*=1-w; col[1]*=1-w*.96f; col[2]*=1-w*.90f; }  // skin smudged with soot; a,b,c = origin of the pattern
   if(m==2) for(int i=0;i<3;i++) col[i]*=cav; if(m==3) for(int i=0;i<3;i++) col[i]*=cav;
   float v[3]={-rd[0],-rd[1],-rd[2]}; float nv=fmaxf(0,dot(n,v)); float fr=powf(1-nv,4);
   float D[3]={0,0,0},Sp[3]={0,0,0};
@@ -175,7 +176,7 @@ static void traceN(const Ctx&C,const Cam&c,const std::vector<const Prim*>&vis,co
   float bmin[3]={1e9,1e9,1e9},bmax[3]={-1e9,-1e9,-1e9}; bool hitany=false; float eps=.45f/c.F;
   for(int k=0;k<npk;k++){ vf X,Y; memcpy(&X,pk[k].x,64);memcpy(&Y,pk[k].y,64); X=(X-c.cx)/c.F; Y=(Y-c.cy)/c.F; vf dx=c.f[0]+c.r[0]*X-c.u[0]*Y,dy=c.f[1]+c.r[1]*X-c.u[1]*Y,dz=c.f[2]+c.r[2]*X-c.u[2]*Y; vf il=1.f/len3(dx,dy,dz); dx*=il;dy*=il;dz*=il;
     vf t=tn-(vf){}; vi act=(vi){}==0, hit=(vi){}; for(int i=pk[k].n;i<W;i++)act[i]=0;
-    if(!A.v.empty()) for(int s=0;s<90;s++){ vf d=map_<vf>(A,c.o[0]+dx*t,c.o[1]+dy*t,c.o[2]+dz*t); vi h=(d<eps*t)&act; hit|=h; act&=~h; t=act? t+vmax(d*.93f,eps*t*.6f):t; act&=(t<tf); if(!anyv(act))break; }
+    if(!A.v.empty()) for(int s=0;s<200;s++){ vf d=map_<vf>(A,c.o[0]+dx*t,c.o[1]+dy*t,c.o[2]+dz*t); vi h=(d<eps*t)&act; hit|=h; act&=~h; t=act? t+vmax(d*.93f,eps*t*.6f):t; act&=(t<tf); if(!anyv(act))break; }
     T[k]=t;DX[k]=dx;DY[k]=dy;DZ[k]=dz;H[k]=hit; 
     for(int i=0;i<pk[k].n;i++) if(hit[i]){hitany=true; float p[3]={c.o[0]+dx[i]*t[i],c.o[1]+dy[i]*t[i],c.o[2]+dz[i]*t[i]}; for(int j=0;j<3;j++){bmin[j]=fminf(bmin[j],p[j]);bmax[j]=fmaxf(bmax[j],p[j]);} } }
   if(!hitany){ for(int k=0;k<npk;k++)for(int i=0;i<W;i++){rgb[k][i][0]=rgb[k][i][1]=rgb[k][i][2]=rgb[k][i][3]=0;dep[k][i]=1e6;gid[k][i]=-1;} return; }
