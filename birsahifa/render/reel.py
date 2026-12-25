@@ -6,7 +6,7 @@ import sets, sets2, sets3, sets4, engine
 from engine import *
 
 def load(p):
-    sc = json.load(open(p)); sh = sc['shots']
+    sc = json.load(open(p)); sh = sc['shots']; sets4.SLEEVE = sc.get('sleeve', 0)
     for a, b in zip(sh, sh[1:]): a.setdefault('end', b['start'])
     sc.setdefault('duration', sh[-1].get('end')); sh[-1].setdefault('end', sc['duration']); return sc
 

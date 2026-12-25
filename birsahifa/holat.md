@@ -1,12 +1,13 @@
 # Beta — holat (@harkuni_birsahifa)
 
-Yangilangan: 2026-12-25 (10:13 yugurishi, Toshkent vaqti)
+Yangilangan: 2026-12-25 (13:27 yugurishi, Toshkent vaqti)
 
 ## NAVBATDA
 - `drafts/2026-12-24_begona_ovoz/` **JOYLANMAYDI** (egasining qarori, 24.12): boshqa kanalga beriladi, uni Alfa qiladi. O‘chirilmasin.
 - **«MANZIL» seriali: 25, 26, 27, 28, 29-dekabr, 20:27, kuniga bitta qism** (egasining qarori 25.12). Shu kunlarda boshqa post yo‘q.
   - 1-qism: `drafts/2026-12-25_manzil_1/` TAYYOR (30,6 s, video, cover.jpg, caption.txt; 25.12 da tekshirilgan). Bugun 20:27 da yakuniy tekshiruvdan keyin joylanadi.
-  - 2-qism: hali boshlanmagan. 25.12 13:27 da tayyorlansin (`drafts/2026-12-26_manzil_2/`): ovoz.py ni 1-qismnikidan nusxala, sahnalar `sets4.py`. Yangi kerak: yengida qorakuya izi (yaqin plan), telefon/ko‘cha burilishi.
+  - 2-qism: `drafts/2026-12-26_manzil_2/` TAYYOR (38,2 s, 39 MB, video, cover.jpg, caption.txt; 25.12 da tekshirilgan). 26.12 20:27 da yakuniy tekshiruvdan keyin joylanadi (1-qism bugun chiqmasa, hamma kun va caption sanasi bittaga suriladi).
+  - 3-qism: hali boshlanmagan. 26.12 13:27 da tayyorlansin (`drafts/2026-12-27_manzil_3/`): `10_manzil_3.mp3`, ovoz.py ni 2-qismnikidan nusxala. Yangi kerak: telefon (xotiniga qo‘ng‘iroq, javob yo‘q), qop-qora qo‘llar yaqin plan, tormoz, eshik qulfi.
   - 4-5-qism uchun hovli va eshik hali yasalmagan (27-28-dekabr).
   - DIQQAT: 1-qismda Alfa bergan 5,1 s boshlanish «Taksichiman» so‘zini kesib yuborardi (u 3,80 s da). Har qismda birinchi gapni alohida tinglatib (faster-whisper «small», uz va tr) tekshir.
 - 30.12 gacha yangi ota-ona videosi yo‘q (01 shu haftaniki edi).
@@ -67,12 +68,13 @@ Kuzatuvchi: 1228 (22.12). 21.12 da yangi obunachi 0, akkaunt reach 27. 21 va 22-
 - **Haydovchi** (25.12, MANZIL): 35 yosh, qora soch, kalta qora soqol-mo‘ylov, jigarrang charm kurtka, xavfsizlik kamari. **Usta** (25.12, MANZIL): 55 yosh, kulrang mo‘ylov va qosh, qora to‘qima shapka, eski ko‘k ish kurtkasi (2 cho‘ntak), qora sumka (ichidan mo‘ri cho‘tkasi chiqib turadi), qo‘llarida qorakuya izlari. Ikkalasi `sets4.py` da `man()`. Kalit: sariq, uch halqali bosh, «E» tishli (`key()`); haydovchinikida sariq-katak taksi osmasi bor. 5 qismda o‘zgarmaydi. 4-qismgacha caption va izohda is gazi, pech, usta haqida gap yo‘q.
 
 ## Izohlar
-- 25.12: 1 ta izohga javob (17984527506149718).
+- 25.12: 1 ta izohga javob (17984527506149718); 13:27 da yangi izoh yo‘q.
 - 24.12: yangi izoh yo‘q (13:27 va 15:30 da tekshirildi).
 - 23.12: 1 ta izohga javob (18184585468445519).
 - 22.12: 5 ta izohga javob berildi (keyingi yugurishda takrorlanmasin; action history’dan tekshiring).
 
 ## Texnika
+- 25.12 (2-qism): `sets4.py` ga `photo` (bolalar chizgan oila rasmi), `duo` (usta haydovchining qulog‘iga egiladi, `near`), `lap` + `cuff` (yeng), `turn` (ko‘chaga burilish), script `sleeve` (yengda qorakuya; 2-qismdan boshlab 2.3) qo‘shildi; tovush `tick` (burilish chirog‘i). Render 16 daqiqa.
 - 25.12: `render/sets4.py`: T to‘plami (tungi taksi: front | driver | rear | mirror | lap | key), `part` belgisi «1/5»; sound_ovozli.py: T uchun mashina ovozi, `jingle`, `rise`, music `dark`. Muqova: `drafts/2026-12-25_manzil_1/muqova.py N cover.jpg`. sdf.cpp: nur qadamlari 200 (bosh atrofidagi yorug‘ halqa yo‘qoldi).
 - `render/reel.py script.json out.mp4 [--preview]` — 3D sahna dvigateli (README: render/README.md). To‘liq render ~15–18 daqiqa. Kerak: `pip install pycairo scipy --break-system-packages`, g++.
 - `render/sound_pul_keldi.py script.json out.wav` — musiqa va tovushlar (script vaqtlariga bog‘langan).

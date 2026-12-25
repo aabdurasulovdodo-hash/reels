@@ -47,3 +47,7 @@ Files: `sdf.cpp` (3-D renderer, auto-compiled with g++ into /tmp), `engine.py` (
 * T: night taxi. `frame`: front (through the windscreen, TAKSI sign) | driver | rear (the stranger) | mirror (his eyes in the mirror) | lap (bag, trembling hands, brush) | key (`who`: usta | haydovchi, same framing = match cut; `glint` time). `phase` = clock offset of lamps and lights.
   Tracks: look (driver to the mirror), shock, mouth (driver), mouth_u, eyes, lean (stranger), rise (key), dark, push.
 * script `part`: "1/5" = corner mark. `music.dark`: true = minor to the end. sfx: jingle, rise.
+
+## Added 2026-12-25, 2nd part of MANZIL (`sets4.py`)
+* T frames: photo (child's drawing of the family on the dashboard) | duo (both men, track `near` 0..1 = he leans to the driver's ear). lap + `"cuff": 1` = close view of his sleeve. Track `turn` 0..1 (mirror) = the car turns into another street.
+* script `sleeve`: 2.3 = soot smears on the stranger's sleeves (also the noise offset). sfx: tick (turn signal).

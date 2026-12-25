@@ -34,6 +34,8 @@ def _moustache(s, sm_, op, wob):
 def _beanie(s):
     k = mat('#1c1f27', 8, .9, .02, a=9, b=.020, sheen=.35); s.push(T(0, .16, 0) @ Rx(-.10)); s.group(); s.ell((0, .42, -.10), (.955, .90, .97), k); s.box((0, -.22, 0), (2, .55, 2), .02, vary(k, a=0), .02, 1)
     s.group(); s.torus((0, .40, -.09), .90, .115, vary(k, a=12, b=.018), 0, scale=(1, 1.25, 1.02)); s.pop()
+# 1 = soot smears on his sleeves (clue from part 2 on)
+SLEEVE = 0
 def man(s, M, who, t=0., yaw=0., pitch=0., tilt=0., lean=0., rM=None, lM=None, rpose='relax', lpose='relax', belt=False, arms=True, torso=True, **face):
     """seated; hips at the origin, faces +z; rM / lM = hand matrices in world space (his right = -x)"""
     drv = who == 'haydovchi'; J = LEATHER if drv else WORK; sk = vary(SKIN_Y if drv else WX, tex=None); Mt = M @ Rx(lean); s.push(Mt); br = math.sin(t * 1.75)
@@ -49,7 +51,7 @@ def man(s, M, who, t=0., yaw=0., pitch=0., tilt=0., lean=0., rM=None, lM=None, r
             if XM is None: XM = Mt @ chars.frame((-q * .25, -.25, 1), (0, 1, .2), V(q * .62, .28, 1.15))
             X = np.linalg.inv(Mt) @ XM; f = V(0, 1, 0)
             for _ in range(4): el, wr = ik(sh, X[:3, 3] - f * .16, 1.05, .98, (q * .6, -.9, -.3)); f = nrm(wr - el)
-            s.group(); s.cone(sh, el, .36, .285, J); s.cone(el, wr, .285, .21, J, .1); s.group(); s.torus(wr, .16, .07, vary(J, col='#3a1f10' if drv else '#263d60'), 0, rot=chars.frame(f, (0, 0, 1), V(0, 0, 0))); hk = sk if drv else soot(XM[:3, 3]); s.group(); s.cone(wr, X[:3, 3], .12, .11, hk)
+            s.group(); s.cone(sh, el, .36, .285, J); s.cone(el, wr, .285, .21, J if drv or not SLEEVE else vary(J, id=9, tex=None, a=float(wr[0]) + SLEEVE, b=float(wr[1]), c=float(wr[2])), .1);  s.group(); s.torus(wr, .16, .07, vary(J, col='#3a1f10' if drv else '#263d60'), 0, rot=chars.frame(f, (0, 0, 1), V(0, 0, 0))); hk = sk if drv else soot(XM[:3, 3]); s.group(); s.cone(wr, X[:3, 3], .12, .11, hk)
             hand(s, X, q, ps, hk, old=not drv, nail=drv, size=.82)
     s.push(T(0, 3.02, .10) @ Ry(yaw) @ Rx(pitch) @ Rz(tilt) @ Sc(.80)); keep = chars.cap, chars.beard, chars.WHITE_HAIR, chars.SKIN_O; tb = Scene.tbox
     if 'blink' not in face: ph = (t + .7) % 3.3; face['blink'] = max(0, 1 - abs(ph - .1) / .1) if ph < .2 else 0
@@ -85,6 +87,7 @@ def bag(s, M):
     s.pop()
 
 # =============== moving night outside the windows ===============
+import copy
 class Night:
     """defocused street lights passing by the car; v > 0 = the car drives towards +z"""
     def __init__(s, seed=3, n=90, v=13.):
@@ -101,7 +104,7 @@ class Night:
             if x0 >= x1 or y0 >= y1: continue
             dx = np.arange(x0, x1) - X; dy = np.arange(y0, y1) - Y; q = np.sqrt(dx[None] ** 2 + dy[:, None] ** 2); m = np.clip((R - q) / 1.4 + .5, 0, 1) * (.72 + .28 * np.clip(q / max(R, 1), 0, 1) ** 4); f[y0:y1, x0:x1] += (m * br * fog * gain * smooth(5, 11, dd))[..., None].astype(F32) * c * .85
         return cv2.resize(cv2.GaussianBlur(f, (0, 0), 1.1), (cam.w, cam.h), interpolation=cv2.INTER_CUBIC).clip(0)
-NIGHT = Night()
+NIGHT = Night(); NIGHT2 = Night(17, 60); TURN = 1
 SNOWT = [Particles(150, (-7, -1, -4), (7, 9, 26), (0, -1.2, -11), .028, 31, wob=.3), Particles(70, (-5, -1, 3), (5, 8, 9), (.4, -1.6, -5.5), .026, 32, wob=.3)]
 def sweep(t, off=0., per=2.35):
     """street lamp passing over the car: 0..1"""
@@ -116,14 +119,20 @@ def _taksi():
 # =============== T ===============
 class SetT:
     """frame: front | driver | rear | mirror | lap | key. Tracks: look (driver -> mirror 0..1), shock, mouth, lean (stranger), eyes (stranger looks at the mirror), rise (key), dark, push"""
-    TR = dict(look=0., shock=0., mouth=0., mouth_u=0., lean=0., eyes=0., rise=1., dark=0., push=0., down=0.)
+    TR = dict(look=0., shock=0., mouth=0., mouth_u=0., lean=0., eyes=0., rise=1., dark=0., push=0., down=0., turn=0., near=0.)
     def __init__(s, shot): s.shot = shot; s.tr = tracks(shot, s.TR); s.ph = shot.get('phase', 0.); s.fr = shot.get('frame', 'front'); _taksi()
     def frame(s, t, dur, i=0): s.p = t / max(dur, .1); s.v = lambda n: s.tr(n, t); s.T = t + s.ph; s.dk = 1 - .6 * s.v('dark'); return getattr(s, 'f_' + s.fr)(t, i)
     def jig(s, a=1.): T0 = s.T; return V(.018 * noise1(T0 * 2.3, 1) + .05 * noise1(T0 * .4, 3), .030 * noise1(T0 * 3.4, 2), 0) * a
     def out(s, f, i, **k): return finish(f, i, **{**dict(exposure=1.12, bloom=.42, thr=.8, vig=.52, tint=(.98, 1., 1.04), lift=(.005, .010, .028), sat=1.06), **k})
+    def night(s, cam, dof, gain, **k):
+        """track turn 0..1: the old street slides out to the right, a new one slides in"""
+        q = s.v('turn')
+        if q <= .001: return NIGHT.draw(cam, s.T, dof, gain, **k)
+        def yaw(a): c = copy.copy(cam); R_ = Ry(a)[:3, :3]; c.f, c.r, c.u = R_ @ cam.f, R_ @ cam.r, R_ @ cam.u; return c
+        g = 1.05 * (1 if cam.r[0] * cam.f[2] < 0 else 1) * TURN; w = smooth(.15, .85, q); return NIGHT.draw(yaw(g * q), s.T, dof, gain, **k) * (1 - w) + NIGHT2.draw(yaw(g * (q - 1)), s.T, dof, gain, **k) * w
     # --- characters inside the car
     def driver(s, sc, M):
-        t = s.T; L = s.v('look'); sh = s.v('shock'); st = .05 * noise1(t * .7, 9); C = V(0, 1.18, 1.72); R = .92; sc.push(M); sc.group(); W_ = T(*C) @ Rx(-1.12) @ Ry(st * 2); wr = mat('#101116', 7, .45, .07, a=2, b=.01); sc.torus((0, 0, 0), R, .085, wr, rot=W_[:4, :4] @ T(*(-C)) @ T(*C) if False else W_ @ T(0, 0, 0) @ np.eye(4)) if False else sc.add(3, W_, (R, .085), wr, 0, 0, br=R + .1); sc.add(4, W_, (.07, .26, .05), wr, .05, 0, br=.3)
+        t = s.T; L = s.v('look'); sh = s.v('shock'); st = .05 * noise1(t * .7, 9) + .42 * math.sin(math.pi * clamp(s.v('turn'))); C = V(0, 1.18, 1.72); R = .92; sc.push(M); sc.group(); W_ = T(*C) @ Rx(-1.12) @ Ry(st * 2); wr = mat('#101116', 7, .45, .07, a=2, b=.01); sc.torus((0, 0, 0), R, .085, wr, rot=W_[:4, :4] @ T(*(-C)) @ T(*C) if False else W_ @ T(0, 0, 0) @ np.eye(4)) if False else sc.add(3, W_, (R, .085), wr, 0, 0, br=R + .1); sc.add(4, W_, (.07, .26, .05), wr, .05, 0, br=.3)
         for a in (0, math.pi, math.pi / 2): d = W_[:3, :3] @ V(math.cos(a), 0, math.sin(a)); sc.cone(C, C + d * R, .06, .05, wr, .05)
         sc.pop(); hs = []
         for q, a in ((-1, math.pi + .62), (1, -.62)):
@@ -170,8 +179,8 @@ class SetT:
         c = Cam(V(.55, 3.42, 6.2), V(.02, 3.20, 0), 14.5, w, h); f = NIGHT.draw(c, s.T, 1.2, .8, cars=True); a = sweep(s.T); sc = Scene(); sc.ambient((.04, .05, .09), (.02, .02, .026)); sc.light((3.4, 4.4, 3.8), '#ffb566', .22 + 1.3 * a, ref=4, shadow=0); sc.light((-3.6, 3.4, 2.6), '#7f9ff0', .75, ref=3.6, shadow=0); sc.light((1.2, 4.6, -2.6), '#a9c0ff', 1.0, ref=2.4, shadow=0)
         s.usta(sc, np.eye(4), hands=False); s.rearseat(sc, -1.05); o, d = trace(sc, c); over(f, o); return f[:, ::-1]
     def f_mirror(s, t, i):
-        push = s.v('push') + .6 * s.p; j = s.jig(); cam = Cam(V(.25 - .2 * s.p, 3.1, -6.15 + .35 * push) + j, V(0, 2.95, 4) + j * .5, 34); f = NIGHT.draw(cam, s.T, .75, 1.15); a = sweep(s.T); f *= .85
-        hy = int(cam.proj((0, 0, 400))[1]); yy = np.arange(H - hy, dtype=F32)[:, None] / (H - hy); xx = (np.arange(W, dtype=F32)[None] / W - .5); n_ = cv2.resize(fbm(68, 120, .16, .10, 0, -s.T * 5, 2, 3), (W, H - hy), interpolation=cv2.INTER_CUBIC); rd = np.exp(-(xx / (.10 + .75 * yy)) ** 2) * np.exp(-((yy - .36) / .24) ** 2) * np.clip(yy * 6, 0, 1) ** 1.5; f[hy:] *= (1 - .75 * smooth(0, 1, 1) * np.clip(yy * 9, 0, 1))[..., None]; f[hy:] += (rd * (.35 + .9 * n_))[..., None] * np.array([1., .86, .62], F32) * .24 + (np.clip(yy * 9, 0, 1) * (.02 + .03 * n_))[..., None] * np.array([.6, .75, 1.2], F32)
+        push = s.v('push') + .6 * s.p; j = s.jig(); cam = Cam(V(.25 - .2 * s.p, 3.1, -6.15 + .35 * push) + j, V(0, 2.95, 4) + j * .5, 34); f = s.night(cam, .75, 1.15); a = sweep(s.T); tn = s.v('turn'); f *= .85
+        hy = int(cam.proj((0, 0, 400))[1]); yy = np.arange(H - hy, dtype=F32)[:, None] / (H - hy); xx = (np.arange(W, dtype=F32)[None] / W - .5); n_ = cv2.resize(fbm(68, 120, .16, .10, 0, -s.T * 5, 2, 3), (W, H - hy), interpolation=cv2.INTER_CUBIC); rd = sum(w_ * np.exp(-((xx - o_) / (.10 + .75 * yy)) ** 2) for w_, o_ in ((1 - tn, 1.5 * tn), (tn, 1.5 * (tn - 1)))) * np.exp(-((yy - .36) / .24) ** 2) * np.clip(yy * 6, 0, 1) ** 1.5; f[hy:] *= (1 - .75 * smooth(0, 1, 1) * np.clip(yy * 9, 0, 1))[..., None]; f[hy:] += (rd * (.35 + .9 * n_))[..., None] * np.array([1., .86, .62], F32) * .24 + (np.clip(yy * 9, 0, 1) * (.02 + .03 * n_))[..., None] * np.array([.6, .75, 1.2], F32)
         SNOWT[0].draw(f, cam, s.T, np.array([.6, .66, .8]) * .8, 9, .05, streak=.2)
         sc = Scene(); sc.ambient((.05, .06, .10), (.03, .028, .034)); sc.light((-3, 4.5, -2), '#ffb566', .25 + .9 * a, ref=3.5, shadow=0); sc.light((3, 3, -2), '#7f9ff0', .5, ref=3.5, shadow=0)
         M = T(0, 3.75, .9) @ Rx(.05 + .01 * noise1(s.T * 3, 5)) @ Ry(.05); hw, hh = .98, .42; sc.push(M); sc.group(); sc.box((0, 0, .06), (hw + .07, hh + .07, .10), .16, mat('#17181e', 0, .35, .08)); sc.group(); sc.cone((0, .3, .15), (0, 1.3, .7), .09, .11, TRIM); sc.pop()
@@ -184,7 +193,7 @@ class SetT:
         o3 = (M @ V(0, 0, -.055, 1))[:3]; ux, uy = M[:3, 0], M[:3, 1]; im = wplane(np.dstack([r, _BG['mm']]).astype(F32), H_plane(cam, o3 + ux * hw + uy * hh, -ux, -uy) @ np.diag([2 * hw / mw, 2 * hh / mh, 1.]), border=cv2.BORDER_CONSTANT, interp=cv2.INTER_AREA); al = im[..., 3:]; f *= 1 - al; f += im[..., :3] * al * 1.05 + al * .006
         return s.out(f, i, vig=.55)
     def f_lap(s, t, i):
-        push = s.v('push') + .6 * s.p; j = s.jig(.8); cam = Cam(V(1.0 - .5 * s.p, 4.1, 7.0 - .7 * push) + j, V(.10, .30, .80) + j * .6, 31); f = np.zeros((H, W, 3), F32); f[:] = lin('#0a0d16').astype(F32); a = sweep(s.T); k = s.dk; T0 = s.T
+        push = s.v('push') + .6 * s.p; j = s.jig(.8); cam = Cam(V(1.0 - .5 * s.p, 4.1, 7.0 - .7 * push) + j, V(.10, .30, .80) + j * .6, 31); cam = Cam(V(-1.5 + .5 * s.p, 4.0, 6.6 - .6 * push) + j, V(-.78, .92, .75) + j * .6, 27) if s.shot.get('cuff') else cam; f = np.zeros((H, W, 3), F32); f[:] = lin('#0a0d16').astype(F32); a = sweep(s.T); k = s.dk; T0 = s.T
         sc = Scene(); sc.ambient((.05, .06, .105), (.025, .024, .03)); sc.light((3.2, 5.0, 3.6), '#ffb566', .22 + 1.15 * a, ks=7, ref=4.2); sc.light((-3.6, 4.2, 2.6), '#7f9ff0', .75, ref=4, shadow=0)
         tr = lambda n: .020 * math.sin(T0 * 41 + n * 2) + .014 * math.sin(T0 * 57 + n); B = T(0, .62, 1.32) @ Rx(.10); hs = []
         for q in (-1, 1): hs.append(chars.frame(nrm(V(-q * .60, -.30, .62)), nrm(V(q * .10, .90, .42)), V(q * .72 - .12 + tr(q), 1.42 + tr(q + 3), 1.10 + .5 * tr(q + 5))))
@@ -215,6 +224,42 @@ class SetT:
         u = (t - s.shot.get('glint', .9)) / .5
         if 0 < u < 1: x, y, z = cam.proj(g + V(.05, .75, .1)); q = math.sin(math.pi * u); glow_disc(f, x, y, 120, np.array([1., .85, .55]) * .38 * q)
         return s.out(f, i, bloom=.5, thr=.9)
+    def f_photo(s, t, i):
+        """a child's drawing of the family, clipped to the dashboard"""
+        _rasm(); push = s.v('push') + .6 * s.p; j = s.jig(.5); cam = Cam(V(.55 - .5 * s.p, 1.0, 8.6 - .8 * push) + j, V(0, .12, 0) + j * .6, 32); f = NIGHT.draw(Cam((0, 3, 0), (.3, 2.75, 3), 34), s.T, 1.5, .9); a = sweep(s.T)
+        sc = Scene(); sc.ambient((.07, .08, .13), (.035, .032, .04)); sc.light((2.6, 3.6, 4.4), '#ffbe78', .55 + 1.1 * a, ks=8, ref=4.6); sc.light((-3.0, 2.0, 3.4), '#7f9ff0', .7, ref=3.8, shadow=0); sc.light((-1.5, -.9, 1.6), '#6fd6ff', .35, ref=1.2, shadow=0)
+        w = .025 * math.sin(s.T * 2.1) + .012 * noise1(s.T * 5, 4); M = T(0, .52, 0) @ Rx(-.16 + w) @ Rz(.045); sc.push(M); sc.group(); sc.box((0, 0, 0), (1.22, .92, .012), .01, mat('#ffffff', 0, .9, .02, tex='rasm', tm=1, uv=(1 / 2.44, 1 / 1.84, .5, .5))); sc.group(); sc.box((.05, .93, .03), (.13, .10, .06), .03, STEEL); sc.pop()
+        sc.group(); sc.box((0, -1.35, .25), (4.5, .75, 1.1), .28, TRIM); sc.group(); sc.box((0, -1.02, 1.36), (1.5, .10, .02), .02, mat('#2a2d36', 0, .4, .1))
+        o, d = live(sc, cam); over(f, o); return s.out(f, i, exposure=1.2)
+    def f_duo(s, t, i):
+        """he leans forward to the driver's ear (track near 0..1)"""
+        push = s.v('push') + .5 * s.p; n = s.v('near'); j = s.jig(.8); cam = Cam(V(-.95 + .3 * s.p, 3.25, 8.3 - .6 * push) + j, V(-.55, 2.45, 0) + j * .6, 38); f = NIGHT.draw(cam, s.T, 1.5, 1.)
+        sc = Scene(); s.lights(sc, 1.05); s.driver(sc, T(.30, 0, 0)); s.seat(sc, .30, -1.0); sc.light((-2.6, 3.6, 1.6), '#ffc58a', .10 + .9 * n * (.35 + .65 * sweep(s.T)), ref=2.6, shadow=0)
+        s.usta(sc, T(-1.62, .12, -4.4 + 2.2 * n), lean=.05 + .30 * n, hands=False, yaw=.34 * n, pitch=.10 - .32 * n, gx=.75 * n, gy=.10 + .25 * n); s.rearseat(sc, -5.9); sc.group(); sc.box((0, 4.46, -3.0), (3.6, .10, 4.4), .08, mat('#2c2e36', 7, .9, a=1, b=.01))
+        o, d = live(sc, cam); over(f, o); s.glassfx(f, i); return s.out(f, i)
+def _rasm():
+    if 'rasm' in TEX.names: return
+    r = np.random.default_rng(4); sf, c = canvas(980, 740, '#f6efdf'); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
+    def ln(p, col, w=9, close=False, fill=None):
+        q = []
+        for a, b in zip(p, p[1:] + (p[:1] if close else [])): n = max(2, int(math.dist(a, b) / 22)); q += [(a[0] + (b[0] - a[0]) * k / n + r.normal() * 1.6, a[1] + (b[1] - a[1]) * k / n + r.normal() * 1.6) for k in range(n)]
+        if not close: q.append(p[-1])
+        if fill:   # crayon hatching
+            c.save(); c.new_path(); [c.line_to(*z) for z in q]; c.close_path(); c.clip(); xs = [z[0] for z in q]; ys = [z[1] for z in q]; c.set_source_rgba(*hexa(fill, .75)); c.set_line_width(9); h = max(ys) - min(ys)
+            for x in np.arange(min(xs) - h, max(xs), 11): c.move_to(x + r.normal() * 2, max(ys)); c.line_to(x + h + r.normal() * 2, min(ys)); c.stroke()
+            c.restore()
+        c.new_path(); [c.line_to(*z) for z in q]; c.close_path() if close else None; c.set_source_rgba(*hexa(col)); c.set_line_width(w); c.stroke()
+    circ = lambda x, y, R: [(x + R * math.cos(k / 22 * 6.283), y + R * math.sin(k / 22 * 6.283)) for k in range(22)]
+    ln([(30, 640), (950, 632)], '#4a9a4a', 14)
+    ln([(90, 330), (400, 330), (400, 636), (90, 636)], '#7a4a2a', 9, True, '#f2c97a'); ln([(60, 335), (245, 170), (430, 335)], '#a8322a', 11, True, '#d9583f'); ln([(205, 636), (205, 480), (290, 480), (290, 636)], '#5a3a20', 8, True, '#8a5a34'); ln([(115, 385), (185, 385), (185, 450), (115, 450)], '#3a5aa0', 7, True, '#ffe36a'); ln([(310, 385), (380, 385), (380, 450), (310, 450)], '#3a5aa0', 7, True, '#ffe36a')
+    ln(circ(850, 120, 52), '#f0a81e', 9, True, '#ffd23a'); [ln([(850 + 68 * math.cos(k * .785), 120 + 68 * math.sin(k * .785)), (850 + 98 * math.cos(k * .785), 120 + 98 * math.sin(k * .785))], '#f0a81e', 8) for k in range(8)]
+    def man_(x, h, col, hair, skirt, long=False):
+        y = 632; R = h * .15; hy = y - h + R; ln(circ(x, hy, R), '#5a3a28', 7, True, '#f7cfa6'); b = hy + R; w = h * .17; ln([(x - w * .5, b), (x + w * .5, b), (x + w * (1.35 if skirt else .7), y - h * .22), (x - w * (1.35 if skirt else .7), y - h * .22)], col, 8, True, col)
+        for q in (-1, 1): ln([(x + q * w * .4, y - h * .22), (x + q * w * .45, y)], '#3a3a4a', 8); ln([(x + q * w * .5, b + h * .07), (x + q * w * 1.7, b + h * .20)], '#c98f62', 8); ln(circ(x + q * R * .36, hy - R * .1, 2.5), '#1a1a22', 5, True)
+        ln([(x - R * .45, hy + R * .35), (x - R * .1, hy + R * .58), (x + R * .15, hy + R * .58), (x + R * .45, hy + R * .32)], '#c0392b', 6); ln([(x + R * 1.02 * math.cos(a), hy + R * 1.02 * math.sin(a)) for a in np.linspace(3.3, 6.12, 12)], hair, 15)
+        if long: [ln([(x + q * R * .98, hy - R * .1), (x + q * R * 1.2, hy + R * 1.5)], hair, 13) for q in (-1, 1)]
+    man_(520, 300, '#4a7ac0', '#20160f', False); man_(655, 280, '#d0477a', '#2a1a12', True, True); man_(780, 185, '#3a9a5a', '#20160f', False); man_(885, 155, '#e08a2a', '#2a1a12', True, True)
+    TEX.add('rasm', surf2arr(sf))
 sets.SETS['T'] = SetT
 
 # =============== serial marks: "1/5" in the corner, "Davomi ertaga" over the end animation ===============

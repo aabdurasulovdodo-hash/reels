@@ -40,6 +40,7 @@ for t, k, g in S.get('sfx', []):   # [vaqt, tur, balandlik]
     if k == 'jingle':   # keys
         for j, (dt, f) in enumerate(((0, 3900), (.05, 5200), (.11, 4400), (.19, 6100), (.24, 4700))): n = int(.5 * SR); add(fx, edges(modes((f, f * 1.51, f * 2.27), (.09, .06, .04), (.5, .3, .2), n), .001, .05), t + dt, g * (1 - .13 * j), .2)
     if k == 'rise': n = int(1.6 * SR); add(fx, nz(rng(9, t), n, 120, 900) * (np.arange(n) / n) ** 3, t - 1.6, g)
+    if k == 'tick': [add(fx, tone(f_, .05, .001, .006) + tone(f_ * .43, .05, .001, .010), t + .36 * j, g * (1. if j % 2 == 0 else .7)) for j, f_ in enumerate((1500, 1150) * 3)]   # turn signal
     if k == 'chime': add(fx, chime(), t, g)
 fx += ambience() * .8
 car_in = spans(lambda s: s['set'] == 'T')
