@@ -1,0 +1,30 @@
+Sessiya oldidan nima ko‘proq esda qoldiradi: qayta o‘qishmi yoki yoddan eslash? 👇
+
+Konspektni yoping: AI savol beradi, siz yoddan javob berasiz. [Qavs] ichini to‘ldiring va ChatGPT, Gemini yoki Claude’ga yuboring.
+
+1️⃣ 1-kun: bilmagan mavzularni toping
+Fan: [fan nomi]. Mavzular: [ro‘yxat]. Har mavzudan 2 ta savol ber, bittalab. Javobimni kutib, keyin tekshir. Oxirida qaysi mavzularni yaxshi bilmasligimni ro‘yxat qil.
+
+2️⃣ 2–5-kun: yangi savollar (videodagi)
+Bugungi mavzu: [mavzu]. Menga 5 ta savol ber, bittalab. Men yoddan javob beraman. Javobimni kut, keyin tekshir va xatomni qisqa tushuntir.
+
+3️⃣ Xatolar: ertasiga va 2 kundan keyin, o‘sha chatga
+Oldingi kunlarda xato qilgan savollarim: [ro‘yxat]. Ularni aralashtirib, bittalab qayta so‘ra. Javobni oldindan aytma.
+
+4️⃣ 6-kun: sinov imtihoni
+[Fan] bo‘yicha sinov imtihoni o‘tkaz. Mavzular: [ro‘yxat]. Shakli: [test yoki yozma]. Savollar soni: [son]. Javoblarimni faqat oxirida tekshir va xatolarimni ro‘yxat qil.
+
+5️⃣ 7-kun: faqat xatolar, o‘sha chatga
+Sinovdagi xatolarim: [ro‘yxat]. Faqat shular bo‘yicha savol ber, bittalab. Yana xato qilsam, qisqa tushuntir va o‘sha savolni keyinroq qayta so‘ra.
+
+Raqamlar qayerdan? Matnni o‘qib, 3 marta yoddan eslaganlar bir haftadan so‘ng uning 61 foizini, 4 marta o‘qiganlar 40 foizini eslagan. 5 daqiqadan keyin esa qayta o‘qiganlar oldinda edi. Tajriba AQSh talabalari bilan, AI’siz o‘tgan. 7 kunlik reja — amaliy taklif.
+Manba: Roediger va Karpicke, 2006.
+
+⚠️ AI xato qilishi mumkin: darslikdan tekshiring, o‘qituvchingiz qoidasiga amal qiling.
+Videodagi suhbat — o‘zimiz tuzgan namuna.
+
+📌 Saqlab qo‘ying, 7 kun kerak bo‘ladi
+📤 Guruhdoshingizga yuboring
+💬 Qaysi fandan imtihoningiz bor? Izohda yozing
+
+#suniyintellekt #talabalar #sessiya #imtihon #chatgpt

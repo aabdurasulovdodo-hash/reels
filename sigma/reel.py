@@ -13,6 +13,7 @@ Optional per-scene keys in script.json (defaults = current look):
   chat_answer: "answer_chip" (default "NAMUNA", "" hides it),
                "answer_style": "document" (default: bold 1st line + divider after the 2nd)
                                or "chat" (all lines equal, no divider)
+               "answer_size": largest font size in "chat" style (default 46, shrinks to fit)
   chat_prompt: "prompt_mode": "type" (default, typed letter by letter) or "full" (whole prompt
                large and visible from the first frame, held for the scene, no typing),
                "prompt_highlight": [phrases marked one after another; "full" mode only]
@@ -803,7 +804,7 @@ class ChatAnswerScene(Scene):
             blocks = []
             for i, s in enumerate(self.lines):
                 toks, wt = self.styled(i, s)
-                size = (42 if i == 0 and self.document else (46 if not self.document else 33)) * scale
+                size = (42 if i == 0 and self.document else (self.d.get("answer_size", 46) if not self.document else 33)) * scale
                 indent = 26 if s.startswith("•") else 0
                 tb = TextBlock(toks, wt, size, maxw - indent, lh=1.28, min_size=size)
                 tb.lines = wrap_tokens(toks, tb.font, maxw - indent)   # natural wrap

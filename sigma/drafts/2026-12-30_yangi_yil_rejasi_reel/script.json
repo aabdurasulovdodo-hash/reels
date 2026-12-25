@@ -1,0 +1,79 @@
+[
+  {
+    "t_start": 0,
+    "t_end": 3,
+    "type": "puzzle",
+    "label": "Bu rejada 3 narsa yetishmaydi. Toping!",
+    "label_accent": "3 narsa",
+    "sentence": "2027-yilda ko‘proq kitob o‘qiyman",
+    "countdown": 3
+  },
+  {
+    "t_start": 3,
+    "t_end": 6,
+    "type": "puzzle",
+    "label": "Javob: aniqlik yo‘q",
+    "sentence": "2027-yilda ko‘proq kitob o‘qiyman",
+    "wrong_word": "ko‘proq",
+    "fixed": "Qachon? Qayerda? Qancha?",
+    "fixed_at": 0.6
+  },
+  {
+    "t_start": 6,
+    "t_end": 9,
+    "type": "hook",
+    "headline": "“Agar… unda…” qolipini ishlating",
+    "highlight": [
+      "Agar",
+      "unda"
+    ],
+    "subtitle": "Agar shu bo‘lsa, unda shuni qilaman"
+  },
+  {
+    "t_start": 9,
+    "t_end": 16,
+    "type": "chat_prompt",
+    "headline": "Tayyor prompt",
+    "prompt_note": "",
+    "prompt_mode": "full",
+    "prompt_size": 54,
+    "prompt_highlight": [
+      "[har kuni 10 bet o‘qish]",
+      "“Agar… bo‘lsa, unda… qilaman”",
+      "vaqti va joyi bilan"
+    ],
+    "prompt_text": "Maqsadim: [har kuni 10 bet o‘qish]. Kun tartibim: [qisqacha]. “Agar… bo‘lsa, unda… qilaman” shaklida 3 ta reja tuz: vaqti va joyi bilan."
+  },
+  {
+    "t_start": 16,
+    "t_end": 20.3,
+    "type": "chat_answer",
+    "answer_style": "chat",
+    "answer_size": 64,
+    "answer_chip": "NAMUNA",
+    "headline": "Javob namunasi",
+    "subtitle": "3 rejadan biri",
+    "answer_lines": [
+      "Agar kechki ovqatni tugatsam,",
+      "unda divanda 10 bet o‘qiyman."
+    ]
+  },
+  {
+    "t_start": 20.3,
+    "t_end": 23.5,
+    "type": "hook",
+    "headline": "Bunday rejalar maqsadga erishishga yordam bergan",
+    "highlight": [
+      "yordam",
+      "bergan"
+    ],
+    "subtitle": "94 ta sinov sharhi, 2006"
+  },
+  {
+    "t_start": 23.5,
+    "t_end": 26.2,
+    "type": "cta",
+    "headline": "Saqlang va do‘stingizga yuboring",
+    "subtitle": "Promptlar post matnida"
+  }
+]

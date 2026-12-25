@@ -1,0 +1,82 @@
+[
+  {
+    "t_start": 0,
+    "t_end": 3,
+    "type": "puzzle",
+    "label": "Sessiya yaqin. Qaysi usul ko‘proq esda qoldiradi?",
+    "label_accent": "Sessiya yaqin.",
+    "sentence": "Qayta o‘qish yoki yoddan eslash?",
+    "countdown": 3
+  },
+  {
+    "t_start": 3,
+    "t_end": 7.3,
+    "type": "puzzle",
+    "label": "Bir haftadan keyin matndan esda qolgani",
+    "sentence": "qayta o‘qiganlarda",
+    "sentence_stat": 40,
+    "fixed": "yoddan eslaganlarda",
+    "fixed_stat": 61,
+    "fixed_at": 1.2,
+    "reason": "AI’siz tajriba, 2006"
+  },
+  {
+    "t_start": 7.3,
+    "t_end": 10.0,
+    "type": "hook",
+    "headline": "Konspektni yoping. AI\u00a0sizdan so‘rasin",
+    "highlight": [
+      "yoping",
+      "so‘rasin"
+    ],
+    "subtitle": "Siz yoddan javob bering"
+  },
+  {
+    "t_start": 10.0,
+    "t_end": 17.0,
+    "type": "chat_prompt",
+    "headline": "AI’ga shuni yuboring",
+    "prompt_note": "",
+    "prompt_mode": "full",
+    "prompt_size": 54,
+    "prompt_highlight": [
+      "5 ta savol ber, bittalab",
+      "yoddan javob beraman",
+      "xatomni qisqa tushuntir"
+    ],
+    "prompt_text": "Bugungi mavzu: [mavzu]. Menga 5 ta savol ber, bittalab. Men yoddan javob beraman. Javobimni kut, keyin tekshir va xatomni qisqa tushuntir."
+  },
+  {
+    "t_start": 17.0,
+    "t_end": 21.3,
+    "type": "chat_answer",
+    "answer_style": "chat",
+    "answer_size": 52,
+    "answer_chip": "NAMUNA",
+    "headline": "Suhbat namunasi",
+    "answer_lines": [
+      "Savol: Uchburchak burchaklari yig‘indisi nechchi?",
+      "Siz: 360°",
+      "Xato: 180° bo‘ladi.",
+      "360° — to‘rtburchakda."
+    ]
+  },
+  {
+    "t_start": 21.3,
+    "t_end": 23.8,
+    "type": "hook",
+    "headline": "AI ham xato qiladi",
+    "highlight": [
+      "xato"
+    ],
+    "highlight_tone": "error",
+    "subtitle": "Javobni darslikdan tekshiring"
+  },
+  {
+    "t_start": 23.8,
+    "t_end": 26.5,
+    "type": "cta",
+    "headline": "Saqlang va guruhdoshingizga yuboring",
+    "subtitle": "Promptlar post matnida"
+  }
+]
