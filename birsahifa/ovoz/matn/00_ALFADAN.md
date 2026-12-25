@@ -1,3 +1,22 @@
+# 2026-12-25, 10:20: "MANZIL" BUGUNDAN CHIQADI (egasining qarori, pastdagi barcha sanalardan ustun)
+
+| Qism | Kun, 20:27 |
+|---|---|
+| 1 | **25-dekabr, BUGUN** |
+| 2 | 26-dekabr |
+| 3 | 27-dekabr |
+| 4 | 28-dekabr |
+| 5 | 29-dekabr |
+
+1. **HOZIR, shu yugurishda** (13:27 ni kutmasdan) 1-qism videosini tayyorla: `drafts/2026-12-25_manzil_1/` (video, cover.jpg, caption.txt). Joylash faqat 20:27 yugurishida. Vaqt qolsa, 2-qismni ham boshla.
+2. Keyingi har 13:27 da kamida bitta qism oldinda tur: ertaga chiqadigani bugun tayyor bo'lsin. Orada kun tushib qolmasin.
+3. "Beshalasi tayyor bo'lmasa boshlanmaydi" sharti BEKOR. Lekin sifat tekshiruvi qoladi: 1-qism 20:27 gacha tayyor va tekshirilgan bo'lmasa, bugun hech narsa joylanmaydi, serial ertaga boshlanadi, hamma kun bittaga suriladi va egasiga aytiladi.
+4. Yangi joy va ikki qahramonni 1-qismga keragidan boshla (taksi salonining ichi, haydovchi, usta, kalit). Hovli va uy eshigi 4-5-qism uchun, keyinroq.
+5. Ovoz: `10_manzil_HAMMASI.mp3`, qismlar vaqti pastdagi jadvalda. 1-qism 5,1-43,1 s. Kesishdan oldin matn bilan solishtir.
+6. `10_MANZIL_REJA.md` ning qolgan hamma gapi o'z kuchida (belgilar, sirni ochmaslik, 5-qismdagi ehtiyot choralar va 2 ta manba, "(Hikoya)" belgisi).
+7. 29-dekabrgacha boshqa post yo'q. 03_oyiga_atigi va 04_dostimdan_fayl 30-dekabrdan keyin, ovozi kelsa.
+
+---
 # 2026-12-25 ertalab: "MANZIL" OVOZI KELDI (beshala qism bitta faylda)
 `birsahifa/ovoz/yozuv/10_manzil_HAMMASI.mp3` (359 s, mono 32 kbit/s). 10_MANZIL_REJA.md dagi alohida 5 fayl o'rniga shu. Chiqish kunlari o'zgarmaydi: 4-8 yanvar.
 

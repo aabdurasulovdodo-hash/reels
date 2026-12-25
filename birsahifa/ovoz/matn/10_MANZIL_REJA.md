@@ -1,8 +1,8 @@
 # "MANZIL": 5 qismli serial (egasi tasdiqladi, 2026-12-24)
 
-**Matn:** `10_manzil.txt`. O'zgartirilmaydi. **Ovoz:** `ovoz/yozuv/10_manzil_1.*` ... `10_manzil_5.*` (Alfa qo'yadi, 30-dekabrgacha kutilyapti).
-**Chiqishi:** 4, 5, 6, 7, 8-yanvar 2027 (dushanba-juma), 20:27, kuniga bitta qism. Shu besh kunda boshqa post yo'q.
-**Asosiy shart:** beshala qism 3-yanvar kechgacha tayyor va tekshirilgan bo'ladi. Bittasi tayyor bo'lmasa, serial BOSHLANMAYDI, boshlanish keyingi dushanbaga suriladi. Orada kun tushib qolmasin.
+**Matn:** `10_manzil.txt`. O'zgartirilmaydi. **Ovoz:** `ovoz/yozuv/10_manzil_1.*` ... `10_manzil_5.*` (keldi).
+**Chiqishi (egasi 25.12 da o'zgartirdi):** 25, 26, 27, 28, 29-dekabr 2026, 20:27, kuniga bitta qism. Shu besh kunda boshqa post yo'q.
+**Shart:** har qism chiqishidan oldin tayyor va tekshirilgan bo'ladi, imkoni boricha bir kun oldinda. Batafsil: `00_ALFADAN.md` boshida.
 
 ## Hozirdan yasaladi (ovoz kutilmaydi)
 Ovozsiz kunlarda va bo'sh vaqtda, `render/` ichida:
