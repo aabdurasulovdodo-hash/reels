@@ -1,12 +1,12 @@
 # Beta — holat (@harkuni_birsahifa)
 
-Yangilangan: 2026-12-25 (13:27 yugurishi, Toshkent vaqti)
+Yangilangan: 2026-12-25 (20:27 yugurishi, Toshkent vaqti)
 
 ## NAVBATDA
 - `drafts/2026-12-24_begona_ovoz/` **JOYLANMAYDI** (egasining qarori, 24.12): boshqa kanalga beriladi, uni Alfa qiladi. O‘chirilmasin.
 - **«MANZIL» seriali: 25, 26, 27, 28, 29-dekabr, 20:27, kuniga bitta qism** (egasining qarori 25.12). Shu kunlarda boshqa post yo‘q.
-  - 1-qism: `drafts/2026-12-25_manzil_1/` TAYYOR (30,6 s, video, cover.jpg, caption.txt; 25.12 da tekshirilgan). Bugun 20:27 da yakuniy tekshiruvdan keyin joylanadi.
-  - 2-qism: `drafts/2026-12-26_manzil_2/` TAYYOR (38,2 s, 39 MB, video, cover.jpg, caption.txt; 25.12 da tekshirilgan). 26.12 20:27 da yakuniy tekshiruvdan keyin joylanadi (1-qism bugun chiqmasa, hamma kun va caption sanasi bittaga suriladi).
+  - 1-qism: CHIQDI, 25.12 20:33 (pastda).
+  - 2-qism: `drafts/2026-12-26_manzil_2/` TAYYOR (38,2 s, 39 MB, video, cover.jpg, caption.txt; 25.12 da tekshirilgan). 26.12 20:27 da yakuniy tekshiruvdan keyin joylanadi.
   - 3-qism: hali boshlanmagan. 26.12 13:27 da tayyorlansin (`drafts/2026-12-27_manzil_3/`): `10_manzil_3.mp3`, ovoz.py ni 2-qismnikidan nusxala. Yangi kerak: telefon (xotiniga qo‘ng‘iroq, javob yo‘q), qop-qora qo‘llar yaqin plan, tormoz, eshik qulfi.
   - 4-5-qism uchun hovli va eshik hali yasalmagan (27-28-dekabr).
   - DIQQAT: 1-qismda Alfa bergan 5,1 s boshlanish «Taksichiman» so‘zini kesib yuborardi (u 3,80 s da). Har qismda birinchi gapni alohida tinglatib (faster-whisper «small», uz va tr) tekshir.
@@ -17,7 +17,8 @@ Yangilangan: 2026-12-25 (13:27 yugurishi, Toshkent vaqti)
 - Joylashdan oldin bugun post bor-yo‘qligini doim tekshiring: 22.12 da boshqa sessiya ham post joylagan.
 
 ## Chiqqan postlar (Beta davri)
-- 24.12 20:32 — 05_ochirilgan_xabar, https://www.instagram.com/reel/DhViAfqKFQp/ (media 18199391674401719). 24 soat — ; ~14 soat (25.12, 10:45): reach 1531, ko‘rish 1773, ulashish 11, saqlash 1, izoh 3 (1 tasi o‘zimizniki), o‘rtacha 10,1 s, o‘tkazib yuborish 46,6%; 72 soat (27.12) — .
+- 25.12 20:33 — MANZIL 1-qism, https://www.instagram.com/reel/DhYG4y_zC4F/ (media 18036040607901194). 24 soat (26.12, 20:33) — ; 72 soat (28.12) — .
+- 24.12 20:32 — 05_ochirilgan_xabar, https://www.instagram.com/reel/DhViAfqKFQp/ (media 18199391674401719). 24 soat (25.12, 20:30): reach 1545, ulashish 11, saqlash 1, izoh 3; ~14 soat (25.12, 10:45): reach 1531, ko‘rish 1773, ulashish 11, saqlash 1, izoh 3 (1 tasi o‘zimizniki), o‘rtacha 10,1 s, o‘tkazib yuborish 46,6%; 72 soat (27.12) — .
 - 23.12 20:45 — 01_pul_yubordim, https://www.instagram.com/reel/DhS-pJ6vajU/ (media 18380769934214506). Raqamlar: ~17 soat (24.12, 13:30): reach 1273, ko‘rish 1559, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,3 s, o‘tkazib yuborish 30,2%; 24 soat (24.12, 20:30): reach 1282, ko‘rish 1578, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,3 s; 72 soat (26.12, 20:45) — .
 
 ## Beta’gacha chiqqan postlar — Windsor, 22.12 (keshdan)
