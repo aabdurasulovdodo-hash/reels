@@ -6,7 +6,7 @@ Kimga: 18 yosh va undan katta, oliy ta’lim muassasasi talabalariga. Talabalikn
 
 O‘zbekistondagi talabalar ham ariza topshira olishi haqida Kun.uz (12-oktabr) Raqamli texnologiyalar vazirligiga, Gazeta.uz (20-noyabr) Ta’lim va ilm-fan vazirligiga tayanib yozgan.
 
-Gazeta.uz yozgan tartib: HEMIS’dan talabalik guvohnomasi (Student ID) va o‘qish joyidan ma’lumotnoma, keyin to‘lov kartasi.
+Gazeta.uz yozgan tartib: HEMIS’dan talabalik guvohnomasi (Student ID) va o‘qish joyidan ma’lumotnoma olinadi, Gemini ilovasida ariza beriladi, tasdiqlangach to‘lov kartasi kiritiladi.
 
 ⏳ Obunani 31-dekabrdan kechiktirmay FAOLLASHTIRISH kerak. Hujjat topshirishning o‘zi yetmasligi mumkin: tekshiruv ba’zan bir necha kun davom etadi. Bugun topshiring.
 

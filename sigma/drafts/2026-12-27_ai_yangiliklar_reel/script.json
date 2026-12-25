@@ -1,0 +1,73 @@
+[
+  {
+    "t_start": 0,
+    "t_end": 3,
+    "type": "puzzle",
+    "label": "3 ta AI yangiligi: qaysi biri bizda bepul?",
+    "label_accent": "bizda bepul?",
+    "sentence": "Meta Muse, ChatGPT yoki Claude?",
+    "countdown": 3
+  },
+  {
+    "t_start": 3,
+    "t_end": 6.8,
+    "type": "hook",
+    "headline": "1. Meta Muse Network",
+    "highlight": [
+      "1"
+    ],
+    "stamp_text": "Reja va eslatmani yaqiningiz Muse’i bilan kelishadi",
+    "stamp": "NOANIQ",
+    "subtitle": "Narxi va O‘zbekistonda borligi tasdiqlanmagan"
+  },
+  {
+    "t_start": 6.8,
+    "t_end": 10.6,
+    "type": "hook",
+    "headline": "2. ChatGPT Work va Codex",
+    "highlight": [
+      "2"
+    ],
+    "stamp_text": "Matndan tovush, musiqa va nutq yaratadi",
+    "stamp": "PULLIK",
+    "subtitle": "O‘zbekistonda borligi tasdiqlanmagan"
+  },
+  {
+    "t_start": 10.6,
+    "t_end": 15.3,
+    "type": "puzzle",
+    "label": "3. Claude: tasdiqlangan",
+    "sentence": "Sonnet 5.6 bepul tarifda bor",
+    "fixed": "Claude O‘zbekistonda rasman ochiq",
+    "fixed_at": 0.9,
+    "reason": "Bepul limit cheklangan. Opus 5.6 faqat pullik"
+  },
+  {
+    "t_start": 15.3,
+    "t_end": 19.3,
+    "type": "puzzle",
+    "label": "Bugun sinab ko‘ring",
+    "sentence": "“Shu matnni 5 gapda tushuntir”",
+    "fixed": "2 ta AI’ga bering va solishtiring",
+    "fixed_at": 1.2,
+    "reason": "To‘liq prompt post matnida"
+  },
+  {
+    "t_start": 19.3,
+    "t_end": 22.0,
+    "type": "hook",
+    "headline": "AI ham xato qiladi",
+    "highlight": [
+      "xato"
+    ],
+    "highlight_tone": "error",
+    "subtitle": "Muhim faktni asl manbadan tekshiring"
+  },
+  {
+    "t_start": 22.0,
+    "t_end": 25.0,
+    "type": "cta",
+    "headline": "Saqlang va do‘stingizga yuboring",
+    "subtitle": "Keyingi mavzu qanday bo‘lsin? Izohda yozing"
+  }
+]

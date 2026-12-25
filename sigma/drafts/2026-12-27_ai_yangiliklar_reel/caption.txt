@@ -1,0 +1,32 @@
+Shu haftaning 3 ta AI yangiligidan qaysi biri bizda bepul? 👇
+
+1. Meta Muse Network (21-dekabr)
+Muse yordamchingiz siz ishongan odamning Muse’i bilan reja va eslatmalarni kelishib oladi. Nimani ulashishni o‘zingiz tanlaysiz.
+❔ Narxi va O‘zbekistonda borligi tasdiqlanmagan.
+
+2. ChatGPT Work va Codex (23-dekabr)
+Matndan tovush effektlari, fon tovushlari, cholg‘u musiqasi va nutq yaratadi. Veb va kompyuter ilovasida ishlaydi.
+💳 Faqat pullik tariflarda. O‘zbekistonda borligi tasdiqlanmagan.
+
+3. Claude Sonnet 5.6 (21-dekabr)
+✅ Bepul tarifda bor, Claude O‘zbekistonda rasman ochiq. Bepul foydalanish cheklangan. Opus 5.6 esa faqat pullik.
+
+Demak, uchtasidan bepul va O‘zbekistonda borligi tasdiqlangani — Claude Sonnet 5.6.
+
+Bugun sinab ko‘ring: shu promptni o‘zingiz ishlatadigan 2 ta AI’ga yuboring va javoblarni solishtiring:
+
+Quyidagi matnni 5 gapda, oddiy o‘zbek tilida tushuntir. Matnda yo‘q faktni qo‘shma. Oxirida men tekshirishim kerak bo‘lgan 2 ta joyni yoz. Matn: [matningiz]
+
+AI ham xato qiladi: muhim faktni asl manbadan tekshiring. Shaxsiy yoki maxfiy matnni yubormang.
+
+Manbalar:
+• claude.com/changelog/claude-opus-5-6-and-sonnet-5-6
+• support.claude.com/en/articles/8461763
+• help.openai.com (ChatGPT release notes)
+• about.fb.com (Muse Network)
+
+📌 Saqlab qo‘ying, promptni keyin sinab ko‘rasiz
+📤 AI’ga qiziqadigan do‘stingizga yuboring
+💬 Keyingi mavzu qanday bo‘lsin? Izohda yozing
+
+#suniyintellekt #aiyangiliklar #claude #chatgpt #aiuz
