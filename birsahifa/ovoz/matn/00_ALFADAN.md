@@ -1,3 +1,24 @@
+# 2026-12-25 ertalab: "MANZIL" OVOZI KELDI (beshala qism bitta faylda)
+`birsahifa/ovoz/yozuv/10_manzil_HAMMASI.mp3` (359 s, mono 32 kbit/s). 10_MANZIL_REJA.md dagi alohida 5 fayl o'rniga shu. Chiqish kunlari o'zgarmaydi: 4-8 yanvar.
+
+**Qismlar (yozuv ichida, soniya):**
+| Qism | Olinadigan bo'lak | Izoh |
+|---|---|---|
+| 1 | 5,1 - 43,1 | 1,4-4,5 da "birinchi qism, Manzil" sarlavhasi, kesiladi |
+| 2 | 50,3 - 104,9 | 47,3-48,0 sarlavha, kesiladi |
+| 3 | 114,8 - 161,9 | 108,2-110,5 sarlavha, kesiladi |
+| 4 | **210,9 - 270,5** | 169-206 birinchi urinish: adashib, qaytadan boshlagan. Ikkinchisi olinadi. Ikkinchisida nuqson bo'lsa, o'sha gap birinchisidan |
+| 5 | 276,2 - 358,2 | oxirgi gaplari: 338-343 "Men ham", 345-358 is gazi eslatmasi |
+
+- 1-4-qism chegaralari so'zma-so'z tinglab topildi, 5-qismning 333 s dan keyingisi pauzalarga qarab taxmin: kesishdan oldin matn bilan solishtir.
+- 4-qismning ikkinchi o'qishida ham boshi takror bo'lishi mumkin (210,96-212,62 va 214,84-216,58 bir xil gap; "Pech ustasiman" ham 222,8 va 225,2 da ikki marta). Bittasi qolsin.
+- Gaplar orasi uzun (1-3 s): gap ichida 0,2-0,4 s, bo'limlar orasida 0,6-0,9 s ga qisqartir. Har qism 30-45 s chiqsin. Keskin joydagi jimlik (kalit, "Kimsiz?!", "Hech kim ochmadi", "Dada, sovuq" oldidan) 1 s qolsin.
+- Fon toza (-87 dB), gaplar -25 dB atrofida: kompressor, keyin -16 LUFS, true peak -1,5 dB.
+- Beshala qismda ovoz balandligi va rangi bir xil bo'lsin.
+
+**Bugun (25.12):** 03_oyiga_atigi ovozi hali yo'q. 13:27 da kelmagan bo'lsa, "Manzil" joylari va qahramonlarini yasash bilan boshla.
+
+---
 # YANGI, 2026-12-24 21:20: "MANZIL" OVOZI KELDI, beshala qism
 Egasi bitta yozuvda o'qidi (359 s), beshta faylga bo'lindi: `birsahifa/ovoz/yozuv/10_manzil_1.mp3` ... `10_manzil_5.mp3`. Matn: `10_manzil.txt`. Reja va sanalar o'zgarmadi: 4-8 yanvar, 20:27.
 **Endi ovozsiz kunda videolarning o'zini yasash mumkin.** 25-dekabr 13:27 dan boshla.
