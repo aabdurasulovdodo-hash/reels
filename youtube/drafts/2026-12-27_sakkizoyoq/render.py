@@ -21,7 +21,7 @@ CAPS = [
     "Uchinchisi qonni|*butun tanaga*|tarqatadi",
     "Qonidagi oqsilda|temir emas, *mis* bor",
     "Kislorod olganda|qon *ko‘k* tusga kiradi",
-    "Keskin suzganda|yuraklari qisqa muddatga|*to‘xtashi mumkin*",
+    "Keskin suzganda asosiy|yuragi qisqa muddatga|*to‘xtashi mumkin*",
     "Dengizda shunday|bir jonzot bor…",
 ]
 CAPS = [s.replace('~', NB) for s in CAPS]
@@ -164,8 +164,7 @@ def motes(c, t):
 def bump(x): return math.sin(math.pi * x ** .72) ** 2 if 0 < x < 1 else 0.
 def beats(t):
     n = math.floor(t); u = t - n
-    if n == 21: return 0., 0.
-    return bump((u - .02) / .48), bump((u - .34) / .50)
+    return bump((u - .02) / .48), 0. if n == 21 else bump((u - .34) / .50)   # scene 7: only the central heart pauses
 def awake(t): return 1 - ss(t, 20.72, 21.0) * (1 - ss(t, 21.95, 22.25))
 
 
@@ -325,7 +324,7 @@ def octopus(c, t, x, y, sc, rot=0., J=0., q=0., glass=.62, hs=1., hc=1., vs=.55,
     ao = .95 * va * (1 - .45 * gillflow)
     vessel(c, AUP, 6, 2.2, COB, ao * .9); vessel(c, AORT, 8 + 3 * flow, 7 + 3 * flow, COB, ao)
     if flow > .003: drops(c, AORT, t, 210, 58, 5.5, 5.5, COBL, flow, front, 0, -int(262 // 58) * 0); drops(c, AUP, t, 100, 40, 4, 2, COBL, flow)
-    for sg in (-1, 1): organ(c, sg * HS[0] * sqx, HS[1], 21, bs * aw * (.35 + .65 * hs), hs * (.42 + .58 * aw), sg * .35)
+    for sg in (-1, 1): organ(c, sg * HS[0] * sqx, HS[1], 21, bs * (.35 + .65 * hs), hs, sg * .35)
     organ(c, *HC, 28, bc * aw * (.25 + .75 * hc), hc * (.42 + .58 * aw), .15)
     # glassy sheen, rim and mantle edge
     c.save(); mantle_path(c, qq); c.clip(); c.save(); c.translate(-78, -128); c.rotate(-.75); c.scale(1, .36); glow(c, 0, 0, 78, (1, .93, .84), .55); c.restore()
@@ -543,14 +542,14 @@ def audio():
     def thump(f, L=.42, d=9.):
         x = np.arange(int(L * SR)) / SR; return (np.sin(TAU * (f * x + 1.6 * (1 - np.exp(-x * 26)))) + .45 * np.sin(TAU * (2 * f * x + 2 * (1 - np.exp(-x * 26))))) * np.exp(-x * d) * np.minimum(x / .008, 1) * np.clip((L - x) / .08, 0, 1)
     for n_ in range(26):
-        if n_ == 21: continue
         t0 = n_ + .02; gs, gc = .20, .20                              # scenes 1, 8
         if 3 <= t0 < 6.4: gs, gc = .34, .06
         elif 6.4 <= t0 < 9: gs, gc = .10, .05
         elif 9 <= t0 < 12.5: gs, gc = .07, .40
         elif 12.5 <= t0 < 19.2: gs, gc = .05, .06
         elif 19.2 <= t0 < 23: gs, gc = .30, .30
-        put(thump(74), t0 + .03, -.45, gs, .3); put(thump(78), t0 + .09, .45, gs * .9, .3); put(thump(58, .6, 6.5), t0 + .36, 0, gc, .35)
+        put(thump(74), t0 + .03, -.45, gs, .3); put(thump(78), t0 + .09, .45, gs * .9, .3)
+        if n_ != 21: put(thump(58, .6, 6.5), t0 + .36, 0, gc, .35)     # the central heart is silent while it pauses
     put(sweep(2.6, 300, 900, .4), 3.6, -.3, .020); put(sweep(2.4, 320, 1000, .4), 4.1, .3, .020)                            # 2 flow
     put(sweep(1.4, 400, 1500, .6), 5.8, 0, .026)
     for i, k in enumerate((74, 79, 81, 86, 83, 79, 86)): put(bell(k, 2.0, .6), 6.55 + .40 * i, (-1) ** i * .45, .062, 1.1)   # 3 chime per docking
