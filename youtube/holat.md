@@ -12,6 +12,14 @@ Yangilangan: 2026-12-26, 12:02, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 - Brend yopiq: egasi kanal nomini Ajabo / @ajabo_tv qilib, rasmini o'zi qo'ygan. Logotip va banner yasash shart emas.
 - Windsor'ning YouTube kvotasi 23.12 11:38 da yana tugagan edi (hamma so‘rov xato berdi). U Tinch okeani vaqti bilan yarim tunda, ya'ni Toshkentda 13:00 da yangilanadi: 11:37 ishida raqam chiqmasligi mumkin, 18:37 da o‘qilsin.
 
+## CHIQISH VAQTI 20:25 (egasining buyrug'i, 26.12; topshiriqdagi va shu fayldagi eski vaqtlardan ustun)
+
+- Egasi: "hamma kanallarga hamma videolar soat 20:25 da chiqsin". Bugundan, har kuni. Alfa yozib qo'ydi.
+- Ishga tushish vaqti o'zgarmaydi (11:37 va 18:37). 18:37 ishida video `public` emas, `private` va `publish_at: <chiqish kuni>T20:25:00+05:00` bilan yuklanadi, YouTube o'zi 20:25 da ochadi. meta.json dagi `public` yoki boshqa publish_at hisobga olinmaydi.
+- `ogk8IjXC9og` (Oy ochib qoldi) ni Alfa 26.12 20:25 ga o'tkazdi. Bugun 18:37 da u hali yopiq bo'ladi, bu xato emas: `public` qilinmasin, vaqti o'zgartirilmasin, qayta yuklanmasin.
+- Ochilganini keyingi 11:37 ishida tekshir (kvota tugagan bo'lsa, 18:37 da).
+- Kuniga bitta yuklash cheklovi o'zgarmaydi: 27.12 videosi bugun 18:37 da yuklanadi.
+
 ## 22.12 Shorts: JOYLANGAN (ozmL94ZBHQI), qayta joylanmasin
 
 ## JADVAL (egasi 22.12 da tasdiqladi, 11:37 ishidan ustun)
@@ -23,15 +31,15 @@ Yangilangan: 2026-12-26, 12:02, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 | 24.12, kunduzi | Ulkan qulupnay (gapsiz 3D; Chaqmoq, Bobo, Pufak) | Egasi Studio'da o‘zi yukladi: 00uDfqAv1_8 |
 | 24.12, 19:00 | Eshik effekti (3D, egasining ovozi) | Alfa: CHIQDI (3IvuKRM7vXM, 19:03 da tekshirildi) |
 | 25.12, 18:37 | Chaqmoq Quyosh sirtidan issiqroq (ovozli) | Delta: CHIQDI (c8TrSw6sPWo) |
-| **26.12, 18:37** | **Oy o‘chib qoldi (gapsiz 3D)** | YUKLANDI (ogk8IjXC9og), YouTube o‘zi ochadi |
-| **27.12, 18:37** | **Qochib ketgan soya (gapsiz 3D)** + haftalik hisobot | Delta 26.12 da yopiq yuklaydi, YouTube o‘zi ochadi |
-| 28.12, 18:37 | Bola va qo'shnining chirog'i | Delta |
-| 29.12, 18:37 | Sakkizoyoqning 3 yuragi | Delta |
-| 30.12, 18:37 | Temir nega sovuqroq tuyuladi | Delta |
-| 31.12, 18:37 | Arg‘imchoq: sichqon va ayiq (gapsiz) | Delta (o‘z tanlovi) |
-| 01.01, 18:37 | Sirli g‘ola: qurbaqa va qush (gapsiz) | Delta (o‘z tanlovi) |
-| 02.01, 18:37 | Kvadrantidlar: uchar yulduz aslida nima (fakt), TAYYOR | Delta (o‘z tanlovi) |
-| 03.01, 18:37 | Shamol va Quyosh yoki gapsiz g‘oya: hali CHIZILMAGAN | Delta (reja) |
+| **26.12, 20:25** | **Oy o‘chib qoldi (gapsiz 3D)** | YUKLANDI (ogk8IjXC9og), YouTube o‘zi ochadi |
+| **27.12, 20:25** | **Qochib ketgan soya (gapsiz 3D)** + haftalik hisobot | Delta 26.12 da yopiq yuklaydi, YouTube o‘zi ochadi |
+| 28.12, 20:25 | Bola va qo'shnining chirog'i | Delta |
+| 29.12, 20:25 | Sakkizoyoqning 3 yuragi | Delta |
+| 30.12, 20:25 | Temir nega sovuqroq tuyuladi | Delta |
+| 31.12, 20:25 | Arg‘imchoq: sichqon va ayiq (gapsiz) | Delta (o‘z tanlovi) |
+| 01.01, 20:25 | Sirli g‘ola: qurbaqa va qush (gapsiz) | Delta (o‘z tanlovi) |
+| 02.01, 20:25 | Kvadrantidlar: uchar yulduz aslida nima (fakt), TAYYOR | Delta (o‘z tanlovi) |
+| 03.01, 20:25 | Shamol va Quyosh yoki gapsiz g‘oya: hali CHIZILMAGAN | Delta (reja) |
 
 23.12 da Delta qatorlarni bir kunga surdi (egasi tasdiqlagan jadval cheklov sababli bajarilmadi).
 
@@ -41,13 +49,13 @@ Yangilangan: 2026-12-26, 12:02, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 ### OY O‘CHIB QOLDI (egasi 24.12 da tasdiqladi, videoni Alfa yasadi va tekshirdi)
 
 1. BAJARILDI (24.12, 11:40): `youtube/shorts/2026-12-26_oy_ochib_qoldi.mp4` ulandi, hajmi va sha256 mos, bo'laklar o'chirildi, Pages chiqishi muvaffaqiyatli.
-2. **BAJARILDI (24.12, 18:40): YUKLANDI, video id `ogk8IjXC9og`**, yopiq, bolalar uchun, 26.12 18:37 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 24.12 ning yagona yuklashi ishlatildi.
-3. **26.12 da Delta ochiq boshqa narsa joylamasin** (faqat «Qochib ketgan soya» yopiq yuklanadi), 18:45 dan keyin ochilganini tekshirsin.
+2. **BAJARILDI (24.12, 18:40): YUKLANDI, video id `ogk8IjXC9og`**, yopiq, bolalar uchun, 26.12 20:25 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 24.12 ning yagona yuklashi ishlatildi.
+3. **26.12 da Delta ochiq boshqa narsa joylamasin** (faqat «Qochib ketgan soya» yopiq yuklanadi), ochilganini 27.12, 11:37 ishida tekshirsin.
 ### QOCHIB KETGAN SOYA (egasi 24.12 da tasdiqladi, videoni Alfa yasadi va tekshirdi)
 
 1. BAJARILDI (25.12, 11:40): `youtube/shorts/2026-12-27_qochgan_soya.mp4` ulandi, hajmi va sha256 mos, bo'laklar o'chirildi, Pages chiqishi muvaffaqiyatli. YT-Nazoratchi o‘tkazdi (mayda: 18,7-19,1 s da chiroq 3 marta tez lipillaydi; oxiridagi soyaning quloqlari yumaloq).
-2. **26.12, 18:37 ishida:** shu papkadagi meta.json bilan bir marta yukla (`made_for_kids: true`, `private`, `publish_at: 2026-12-27T18:37:00+05:00`). Video id ni shu yerga yoz. DIQQAT: agar «Oy o‘chib qoldi» 24.12 da yuklanmagan bo'lsa, 26.12 ning yuklashi unga beriladi.
-3. 26.12 da yuklanmagan bo'lsa: 27.12, 18:37 da `privacy_status: public` bilan, publish_at'siz yukla. Avval kanal ro'yxatini tekshir, takror yuklanmasin.
+2. **26.12, 18:37 ishida:** shu papkadagi meta.json bilan bir marta yukla (`made_for_kids: true`, `private`, `publish_at: 2026-12-27T20:25:00+05:00`). Video id ni shu yerga yoz. DIQQAT: agar «Oy o‘chib qoldi» 24.12 da yuklanmagan bo'lsa, 26.12 ning yuklashi unga beriladi.
+3. 26.12 da yuklanmagan bo'lsa: 27.12, 18:37 ishida `private` va `publish_at: 2026-12-27T20:25:00+05:00` bilan yukla. Avval kanal ro'yxatini tekshir, takror yuklanmasin.
 4. Yuklab qo'yilgan bo'lsa, 27.12 da Delta boshqa narsa joylamasin, faqat ochilganini tekshirsin va haftalik hisobotni yozsin.
 - "Bolalar uchun" belgisi sababli bu ikki videoda izohlar yopiq bo'ladi: izohga chaqiriq yozilmasin.
 - **YANGI YO'NALISH (egasi, 24.12):** gapsiz, yozuvsiz, har qaysi davlatda tushunarli, bolalarni ham tortadigan Shorts. Yangi g'oyalarda shunga ustunlik ber; eslatma ham so'zsiz (layk va qo'ng'iroq belgisi).
@@ -63,34 +71,34 @@ Yangilangan: 2026-12-26, 12:02, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 - YT-Nazoratchi birinchi nusxani o‘tkazdi. Keyin 2-sahnadagi qoraygan Quyosh va yorliqlar tuzatilib qayta chizildi; yangi nusxani Delta 8 ta kadr bo‘yicha ko‘rdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
 - Manba: NWS sahifasi ochildi (50 000 °F, Quyosh sirtidan 5 baravar). NASA sahifasi ham ochildi (sirti 5 500 °C, markazi 15 million °C).
 
-## Undan keyin: 28.12 (18:37 da joylanadi) — Bola va qo‘shnining chirog‘i (28 s, birinchi hikoya formati)
+## Undan keyin: 28.12 (20:25 da ochiladi) — Bola va qo‘shnining chirog‘i (28 s, birinchi hikoya formati)
 
 - VIDEO TAYYOR (22.12 kechqurun chizildi). Papka: `youtube/drafts/2026-12-24_chiroq/` (mp4, render.py, ssenariy.md, meta.json).
 - YT-Nazoratchi birinchi nusxani to‘xtatdi (qo‘shnining qo‘li noto‘g‘ri ko‘rinardi), tuzatilgan nusxani o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
 - Mayda, qoldirildi: 26,1 s da qo‘shni o‘tirishga juda tez buriladi.
 
-## 29.12 (18:37 da joylanadi) — Sakkizoyoqning 3 yuragi va ko‘k qoni (26 s): VIDEO TAYYOR
+## 29.12 (20:25 da ochiladi) — Sakkizoyoqning 3 yuragi va ko‘k qoni (26 s): VIDEO TAYYOR
 
 - Papka: `youtube/drafts/2026-12-27_sakkizoyoq/` (mp4, render.py, ssenariy.md, meta.json).
 - YT-Nazoratchi birinchi nusxani to‘xtatdi ("temir" yozuvi oqsil yozuviga yopishgan edi), tuzatilgan nusxani o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
 - Manba: NHM, Indiana University, J Exp Biol (havolalar ssenariy.md da). 27.12 yakshanba: haftalik hisobot ham kerak.
 
-## 30.12 (18:37 da joylanadi) — Temir nega yog‘ochdan sovuqroq tuyuladi (26 s): VIDEO TAYYOR
+## 30.12 (20:25 da ochiladi) — Temir nega yog‘ochdan sovuqroq tuyuladi (26 s): VIDEO TAYYOR
 
 - Papka: `youtube/drafts/2026-12-27_temir/` (mp4, render.py + sahna.py + nur.c (gcc kerak), ssenariy.md, meta.json). Obuna/layk belgilari ichida.
 - YT-Nazoratchi 24.12 da birinchi nusxani o‘tkazdi (4 mayda kamchilik). Hammasi tuzatilib qayta chizildi; yangi nusxani Delta 10 ta kadr bo‘yicha ko‘rdi. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi.
 - Manba: HyperPhysics (GSU) va IFLScience.
 
-## 31.12 (18:37 da joylanadi) — Arg‘imchoq (24 s, gapsiz, bolalar uchun): VIDEO TAYYOR
+## 31.12 (20:25 da ochiladi) — Arg‘imchoq (24 s, gapsiz, bolalar uchun): VIDEO TAYYOR
 
 - Papka: `youtube/drafts/2026-12-31_argimchoq/` (mp4, render.py, ssenariy.md, meta.json). YT-Nazoratchi 25.12 da o‘tkazdi, jiddiy kamchilik yo‘q. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi.
 
-## 01.01 (18:37 da joylanadi) — Sirli g‘ola (24 s, gapsiz, bolalar uchun): VIDEO TAYYOR
+## 01.01 (20:25 da ochiladi) — Sirli g‘ola (24 s, gapsiz, bolalar uchun): VIDEO TAYYOR
 
 - Papka: `youtube/drafts/2027-01-01_sirli_gola/` (mp4, render.py, ssenariy.md, meta.json). YT-Nazoratchi birinchi nusxani to‘xtatdi (qush egilganda tanasi buzilgan edi), tuzatilganini o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi.
 - Ikkala meta.json da `public` turibdi: faqat joylash kuni yuklansin.
 
-## 02.01 (18:37 da joylanadi) — Kvadrantidlar (26 s, fakt): VIDEO TAYYOR
+## 02.01 (20:25 da ochiladi) — Kvadrantidlar (26 s, fakt): VIDEO TAYYOR
 
 - Papka: `youtube/drafts/2027-01-02_kvadrantidlar/` (mp4, render.py, ssenariy.md, meta.json). YT-Nazoratchi 26.12 da birinchi nusxani o‘tkazdi, jiddiy kamchilik yo‘q. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi.
 - **Faqat 02.01 yoki 03.01 da joylansin, 4-yanvar tongidan keyin eskiradi.** 02.01 da yuklash chiqmasa, 03.01 da birinchi navbat shuniki.
