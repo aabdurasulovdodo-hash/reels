@@ -1,0 +1,24 @@
+# MANZIL: «sirli» tovush, o‘lchovlar (Alfa tekshirishi uchun)
+
+Qilinishi: `render/sound_ovozli.py script.json voice.wav out.wav --sirli` (kod `render/sound_sirli.py`; parametrlari script.json dagi `"sirli"`). `--sirli` siz boshqa videolarning tovushi avvalgidek. **O‘lchandi, eshitilmadi.**
+Musiqa va pianino yo‘q: mashina ichining g‘uvillashi, juda past sekin suzuvchi tovush (37-290 Hz), sekin ko‘tariladigan past torlar, bo‘g‘iq yurak urishi.
+
+## 2-qism (26.12, 38,17 s): tovush almashtirildi, tasvir oqimi bit-ma-bit o‘sha (sha256 bir xil), ovoz siljishi 0,0 ms
+| O‘lchov | Qiymat |
+|---|---|
+| Umumiy | -16,0 LUFS, true peak -2,8 dB |
+| Ovoz fondan baland, 23 ta gapning eng kami | 16,5 dB (talab 14) |
+| Xuddi shu, har 0,2 s oynada (gap bor joyda) | eng kami 15,0; o‘rtachasi 22,3 dB |
+| Fon spektri (umumiyga nisbatan) | 20-120 Hz -3,3; 120-400 Hz -3,3; 400-1500 Hz -11,7; 1,5 kHz dan yuqori -31,3 dB |
+| 1,5 kHz dan yuqori, eng baland 0,2 s | -47,3 dB (ovoz -21,7 dB) |
+
+| Effekt | Vaqti, s |
+|---|---|
+| Kalit jingillashi (bo‘g‘iq) | 1,56 |
+| Deyarli bo‘sh joylar (faqat g‘uvillash) | 5,2-7,6; 18,2-19,8; 25,8-27,4 |
+| Torlar ko‘tarilishi | 10,4-14,9; 20,3-25,0; 28,2-35,0 |
+| 1-zarba («Hammasi uxlab yotibdi» dan keyin) | ko‘tarilish 14,68-14,99; jimlik 15,01-15,17; zarba 15,17: cho‘qqi -10,9 dB (ovozniki -3,1), 62% quvvati 120-400 Hz |
+| Burilish chirog‘i | 18,22-20,4, har 0,42 s |
+| Yurak urishi | 20,4-25,2 (60→72); 29,9-34,75 (72→84 zarba/daqiqa) |
+| 2-zarba («kech bo‘ladi» dan keyin) | ko‘tarilish 34,84-35,09; jimlik 35,11-35,26; zarba 35,26: cho‘qqi -9,8 dB, 66% 120-400 Hz |
+Zarba va ko‘tarilishlar birorta so‘zni yopmaydi. Jimlikda daraja -140 dB dan past.

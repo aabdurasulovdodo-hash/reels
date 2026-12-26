@@ -11,6 +11,7 @@ from scipy.ndimage import minimum_filter1d
 SR = 48000; S = json.load(open(SCRIPT)); DUR = float(S['duration']); N = int(round(DUR * SR)); PAD = SR * 4; SH = S['shots']
 for i, s in enumerate(SH): s['e'] = s.get('end', SH[i + 1]['start'] if i + 1 < len(SH) else DUR)
 exec(cut('# ---------- helpers', '# ---------- cues')); exec(cut('# ================= effects', 'stem = {}; last')); exec(cut('# ---------- ambiences', "fx['amb'] = ")); exec(cut('def mtof', 'A0 = next')); exec(cut('def limit', 'gain = .16'))
+if '--sirli' in sys.argv: exec(open(os.path.join(HERE, 'sound_sirli.py')).read()); sys.exit()   # MANZIL 2-5: sirli muhit, musiqa yo'q
 inside = spans(lambda s: s['set'] != 'B'); WI, WO = window(inside), window(spans(lambda s: s['set'] == 'B'))
 fx = bus()
 for q, s in enumerate(SH):
