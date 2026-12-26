@@ -11,6 +11,9 @@ Oxirgi yangilanish: 2026-12-26 10:47 (Toshkent)
 - Egasi 25-dekabrda videoni ko'rib, "Ha, Sigma'ga ber" dedi (Alfa yozib qo'ydi). Tafsilot: `sigma/EGASIDAN_luna_tikan.md`. Muqova va matn: `sigma/drafts/luna_tikan_1_reel/`.
 - QAROR (26-dek): 28-dek 19:47. Video yig'ildi, sha256 mos: sigma/reels/2026-12-28_luna_tikan.mp4; muqova tayyor; caption tuzatildi. Nashrda is_ai_generated=true (Luna ovozi AI). "Mijoz qimmat dedi" 4-yanvarga (#15) surildi. Joylangach havolani egasiga yozish, keyin shu bo'limni o'chirish.
 
+## EGASIDAN TOPSHIRIQ (26-dek, ochiq): "Do'stimdan kelgan fayl"
+- Egasi 26-dekabrda videoni ko'rib, Sigmaga berishni aytdi (Alfa yozib qo'ydi). Tafsilot: `sigma/EGASIDAN_taklifnoma.md`. Video bo'laklari va matn: `sigma/drafts/taklifnoma_reel/`.
+- Taklif: 29-dek 19:47. Kunni o'zing hal qilib, egasiga yoz. Muqova va matn faktlari hali tekshirilmagan. Joylangach havolani egasiga yozish, keyin shu bo'limni o'chirish.
 ## Hisoblagich
 - Nashr qilingan postlar: 5
 - Obunachilar: 20 (2026-12-26 10:50, Windsor)
