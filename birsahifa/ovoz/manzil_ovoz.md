@@ -22,3 +22,22 @@ Musiqa va pianino yo‘q: mashina ichining g‘uvillashi, juda past sekin suzuvc
 | Yurak urishi | 20,4-25,2 (60→72); 29,9-34,75 (72→84 zarba/daqiqa) |
 | 2-zarba («kech bo‘ladi» dan keyin) | ko‘tarilish 34,84-35,09; jimlik 35,11-35,26; zarba 35,26: cho‘qqi -9,8 dB, 66% 120-400 Hz |
 Zarba va ko‘tarilishlar birorta so‘zni yopmaydi. Jimlikda daraja -140 dB dan past.
+
+## 3-qism (26.12, 35,77 s)
+| O‘lchov | Qiymat |
+|---|---|
+| Umumiy | -16,1 LUFS, true peak -2,6 dB |
+| Ovoz fondan baland, 20 ta gapning eng kami | 16,6 dB |
+| Har 0,2 s oynada | eng kami 15,0; o‘rtachasi 22,1 dB |
+| Fon spektri | 20-120 Hz -3,7; 120-400 Hz -3,3; 400-1500 Hz -10,0; 1,5 kHz dan yuqori -34,8 dB |
+| 1,5 kHz dan yuqori, eng baland 0,2 s | -53,5 dB (ovoz -22,3 dB) |
+
+| Effekt | Vaqti, s |
+|---|---|
+| Go‘shakdagi bo‘g‘iq gudok | 8,80; 11,62 |
+| 1-zarba («Qop-qora» dan keyin) | ko‘tarilish 20,35-20,58; jimlik 20,60-20,73; zarba 20,73: cho‘qqi -11,1 dB (ovozniki -3,1), 65% 120-400 Hz |
+| Tormoz (chiyillashsiz) | 22,28 |
+| Eshik qulfi | 24,05 |
+| Deyarli to‘liq jimlik («Kimsiz?!» oldidan) | 24,5-25,0 |
+| 2-zarba («o‘sha uyda edim» dan keyin) | ko‘tarilish 32,20-32,47; jimlik 32,49-32,67; zarba 32,67: cho‘qqi -9,5 dB, 68% 120-400 Hz |
+Torlar va yurak urishi vaqtlari: `drafts/2026-12-27_manzil_3/script.json`, `"sirli"` (`swell`, `heart`). Zarbalar so‘zni yopmaydi. O‘lchandi, eshitilmadi.

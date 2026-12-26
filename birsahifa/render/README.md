@@ -51,3 +51,9 @@ Files: `sdf.cpp` (3-D renderer, auto-compiled with g++ into /tmp), `engine.py` (
 ## Added 2026-12-25, 2nd part of MANZIL (`sets4.py`)
 * T frames: photo (child's drawing of the family on the dashboard) | duo (both men, track `near` 0..1 = he leans to the driver's ear). lap + `"cuff": 1` = close view of his sleeve. Track `turn` 0..1 (mirror) = the car turns into another street.
 * script `sleeve`: 2.3 = soot smears on the stranger's sleeves (also the noise offset). sfx: tick (turn signal).
+
+## Added 2026-12-26, 3rd part of MANZIL (`sets5.py`, `sound_sirli.py`)
+* K: the driver's phone calling "Xotinim". `ui`: [[time, call | miss]], `n` (missed-call number), `tap`. Captions at y 1385+.
+* T frames: pedal (`press` = boot hits the brake) | lock (`press` = door knob drops, red light). lap + `"hands": 1` = close view of both hands, track `lamp` 0..1 = light on them.
+* T shot options: `"soot": 1` = his hands are black with soot (parts 3-5); `"still": 1` = the car stands (use phase .94 for good light); `"brake"`: second when it starts to stop. Tracks: bow (he lowers his head), dive (both lean forward).
+* `sound_ovozli.py script.json voice.wav out.wav --sirli [--stems]`: atmosphere for MANZIL 2-5, parameters in script `"sirli"` (see the head of `sound_sirli.py`); prints the measurements. Extra sfx: dial, brake, lock, knock, key, door.

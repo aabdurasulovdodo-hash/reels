@@ -2,7 +2,7 @@
 """python3 reel.py script.json out.mp4 [--preview] [--from s --to s] [--still t out.jpg]
 script.json: see README.md in this folder."""
 import sys, os, json, time, argparse, subprocess, tempfile, multiprocessing as mp
-import sets, sets2, sets3, sets4, engine
+import sets, sets2, sets3, sets4, sets5, engine
 from engine import *
 
 def load(p):

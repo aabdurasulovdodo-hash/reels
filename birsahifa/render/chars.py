@@ -111,7 +111,7 @@ def hand(s, M, side, pose, skin, old=False, nail=True, size=1.):
     if old:
         for i, x in enumerate((.10, 0, -.1)): s.cone((side * x * .5, .1, .088), (side * x, .40, .088), .012, .016, vary(skin, col='#b07a66'), .035)
     if nail:
-        s.group(); nm = mat('#e2ab90', 0, .3, .06, sss=.6)
+        s.group(); nm = mat(nail if isinstance(nail, str) else '#e2ab90', 0, .3, .06, sss=.6)
         for c, d, n, r in nails:
             y = nrm(d); z = nrm(n - y * n.dot(y)); m = np.eye(4); m[:3, 0] = np.cross(y, z); m[:3, 1] = y; m[:3, 2] = z; m[:3, 3] = c + z * r * .72
             s.add(0, m, (r * .66, r * .85, r * .34), nm, 0, 0, br=r)

@@ -143,6 +143,7 @@ static void shade(const Ctx&C,const Act&A,const float*p,const float*n0,const flo
   if(m==6){ for(int i=0;i<3;i++) out[i]=col[i]*emi; return; }
   if(m==1){ float f=fbm(p[0]*2.3f,p[1]*2.3f,p[2]*2.3f,3); col[0]*=.97f+.06f*f; col[1]*=.94f+.12f*f; col[2]*=.92f+.14f*f; }
   if(m==9){ float f=fbm((p[0]-P.a)*2.4f+3.f,(p[1]-P.b)*2.4f+9.f,(p[2]-P.c)*2.4f+5.f,4); float w=.74f*sm(.37f,.55f,f); col[0]*=1-w; col[1]*=1-w*.96f; col[2]*=1-w*.90f; }  // skin smudged with soot; a,b,c = origin of the pattern
+  if(m==10){ float q[3]={(p[0]-P.a),(p[1]-P.b),(p[2]-P.c)}; float f=fbm(q[0]*3.3f+3.f,q[1]*3.3f+9.f,q[2]*3.3f+5.f,4),g=fbm(q[0]*13.f,q[1]*13.f,q[2]*13.f+2.f,3); float w=(.955f+.035f*sm(.30f,.52f,f+.25f*(g-.5f)))*sm(.10f,.36f,len3(q[0],q[1],q[2])+.25f*(f-.45f)); float c=.014f+.022f*g; for(int i=0;i<3;i++) col[i]=col[i]*(1-w)+c*w; S.sss*=1-w; rough=rough*(1-w)+.80f*w; }  // hands covered with soot: matt charcoal, skin shows through in places
   if(m==2) for(int i=0;i<3;i++) col[i]*=cav; if(m==3) for(int i=0;i<3;i++) col[i]*=cav;
   float v[3]={-rd[0],-rd[1],-rd[2]}; float nv=fmaxf(0,dot(n,v)); float fr=powf(1-nv,4);
   float D[3]={0,0,0},Sp[3]={0,0,0};

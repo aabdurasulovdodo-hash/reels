@@ -1,15 +1,17 @@
 # Beta — holat (@harkuni_birsahifa)
 
-Yangilangan: 2026-12-25 (20:27 yugurishi, Toshkent vaqti)
+Yangilangan: 2026-12-26 (13:27 yugurishi, Toshkent vaqti)
 
 ## NAVBATDA
 - `drafts/2026-12-24_begona_ovoz/` **JOYLANMAYDI** (egasining qarori, 24.12): boshqa kanalga beriladi, uni Alfa qiladi. O‘chirilmasin.
 - **«MANZIL» seriali: 25, 26, 27, 28, 29-dekabr, 20:27, kuniga bitta qism** (egasining qarori 25.12). Shu kunlarda boshqa post yo‘q.
   - 1-qism: CHIQDI, 25.12 20:33 (pastda).
-  - 2-qism: `drafts/2026-12-26_manzil_2/` TAYYOR (38,2 s, 39 MB, video, cover.jpg, caption.txt; 25.12 da tekshirilgan). 26.12 20:27 da yakuniy tekshiruvdan keyin joylanadi.
-  - 3-qism: hali boshlanmagan. 26.12 13:27 da tayyorlansin (`drafts/2026-12-27_manzil_3/`): `10_manzil_3.mp3`, ovoz.py ni 2-qismnikidan nusxala. Yangi kerak: telefon (xotiniga qo‘ng‘iroq, javob yo‘q), qop-qora qo‘llar yaqin plan, tormoz, eshik qulfi.
+  - 2-qism: `drafts/2026-12-26_manzil_2/` TAYYOR, 26.12 da yangi «sirli» tovush qo‘yildi (o‘lchovlar `ovoz/manzil_ovoz.md`, tasvir o‘zgarmagan; eskisi git tarixida, 7d89444). 26.12 20:27 da yakuniy tekshiruvdan keyin joylanadi.
+  - 3-qism: `drafts/2026-12-27_manzil_3/` TAYYOR (35,8 s, 36,5 MB, video, cover.jpg, caption.txt; «sirli» tovush). 27.12 20:27 da joylanadi.
+  - 4-qism: 27.12 13:27 da tayyorlansin (`drafts/2026-12-28_manzil_4/`), `10_manzil_4.mp3` 44 s dan keyin; ovoz.py ni 3-qismnikidan nusxala, tovush `--sirli`.
   - 4-5-qism uchun hovli va eshik hali yasalmagan (27-28-dekabr).
   - DIQQAT: 1-qismda Alfa bergan 5,1 s boshlanish «Taksichiman» so‘zini kesib yuborardi (u 3,80 s da). Har qismda birinchi gapni alohida tinglatib (faster-whisper «small», uz va tr) tekshir.
+- **30.12 20:27: YO‘LDAMAN** (`drafts/2026-12-30_yoldaman/`, ALFADAN.md bo‘yicha, is_ai_generated: true, oldin emas). MANZIL 29.12 da tugamasa, keyingi bo‘sh kunga suriladi. AI ovozi istisnosi faqat shu videoga.
 - 30.12 gacha yangi ota-ona videosi yo‘q (01 shu haftaniki edi).
 - Ovoz kutayotgan matnlar (3 ta): 03_oyiga_atigi, 04_dostimdan_fayl (kun.uz 04.04.2026, advice.uz 22.09.2026), 06_bir_kechalik_dasturxon (yangi, to‘qilgan hikoya, raqam yo‘q; 31.12 gacha yozilsa yaxshi).
 - 02 manbalari: kun.uz 14.04.2026 (ovoz yozib olinib, deepfake qilinishi), consumer.ftc.gov 03.2023 (qisqa audio yetadi, o‘zingiz bilgan raqamga qayta qo‘ng‘iroq).
@@ -17,7 +19,7 @@ Yangilangan: 2026-12-25 (20:27 yugurishi, Toshkent vaqti)
 - Joylashdan oldin bugun post bor-yo‘qligini doim tekshiring: 22.12 da boshqa sessiya ham post joylagan.
 
 ## Chiqqan postlar (Beta davri)
-- 25.12 20:33 — MANZIL 1-qism, https://www.instagram.com/reel/DhYG4y_zC4F/ (media 18036040607901194). 24 soat (26.12, 20:33) — ; 72 soat (28.12) — .
+- 25.12 20:33 — MANZIL 1-qism, https://www.instagram.com/reel/DhYG4y_zC4F/ (media 18036040607901194). ~17 soat (26.12, 13:30): reach 1358, ko‘rish 1850, ulashish 0, saqlash 1, izoh 2 (1 tasi o‘zimizniki), o‘rtacha 14,1 s, o‘tkazib yuborish 37,4%; 24 soat (26.12, 20:33) — ; 72 soat (28.12) — .
 - 24.12 20:32 — 05_ochirilgan_xabar, https://www.instagram.com/reel/DhViAfqKFQp/ (media 18199391674401719). 24 soat (25.12, 20:30): reach 1545, ulashish 11, saqlash 1, izoh 3; ~14 soat (25.12, 10:45): reach 1531, ko‘rish 1773, ulashish 11, saqlash 1, izoh 3 (1 tasi o‘zimizniki), o‘rtacha 10,1 s, o‘tkazib yuborish 46,6%; 72 soat (27.12) — .
 - 23.12 20:45 — 01_pul_yubordim, https://www.instagram.com/reel/DhS-pJ6vajU/ (media 18380769934214506). Raqamlar: ~17 soat (24.12, 13:30): reach 1273, ko‘rish 1559, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,3 s, o‘tkazib yuborish 30,2%; 24 soat (24.12, 20:30): reach 1282, ko‘rish 1578, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,3 s; 72 soat (26.12, 20:45) — .
 
@@ -69,12 +71,14 @@ Kuzatuvchi: 1228 (22.12). 21.12 da yangi obunachi 0, akkaunt reach 27. 21 va 22-
 - **Haydovchi** (25.12, MANZIL): 35 yosh, qora soch, kalta qora soqol-mo‘ylov, jigarrang charm kurtka, xavfsizlik kamari. **Usta** (25.12, MANZIL): 55 yosh, kulrang mo‘ylov va qosh, qora to‘qima shapka, eski ko‘k ish kurtkasi (2 cho‘ntak), qora sumka (ichidan mo‘ri cho‘tkasi chiqib turadi), qo‘llarida qorakuya izlari. Ikkalasi `sets4.py` da `man()`. Kalit: sariq, uch halqali bosh, «E» tishli (`key()`); haydovchinikida sariq-katak taksi osmasi bor. 5 qismda o‘zgarmaydi. 4-qismgacha caption va izohda is gazi, pech, usta haqida gap yo‘q.
 
 ## Izohlar
+- 26.12 13:30: javob talab qiladigan yangi izoh yo‘q (bitta emoji, o‘z akkauntimizga o‘xshaydi).
 - 25.12: 1 ta izohga javob (17984527506149718); 13:27 da yangi izoh yo‘q.
 - 24.12: yangi izoh yo‘q (13:27 va 15:30 da tekshirildi).
 - 23.12: 1 ta izohga javob (18184585468445519).
 - 22.12: 5 ta izohga javob berildi (keyingi yugurishda takrorlanmasin; action history’dan tekshiring).
 
 ## Texnika
+- 26.12: `render/sets5.py` (telefon K, pedal, qulf, `soot`, `still`, `lamp`, `bow`) va `render/sound_sirli.py` (`--sirli`), README oxirida. 3-qismdan boshlab ustaning qo‘llari qop-qora: hamma T kadrda `soot: 1`. Mashina 3-qism oxirida to‘xtagan (`still: 1`). Render 12 daqiqa.
 - 25.12 (2-qism): `sets4.py` ga `photo` (bolalar chizgan oila rasmi), `duo` (usta haydovchining qulog‘iga egiladi, `near`), `lap` + `cuff` (yeng), `turn` (ko‘chaga burilish), script `sleeve` (yengda qorakuya; 2-qismdan boshlab 2.3) qo‘shildi; tovush `tick` (burilish chirog‘i). Render 16 daqiqa.
 - 25.12: `render/sets4.py`: T to‘plami (tungi taksi: front | driver | rear | mirror | lap | key), `part` belgisi «1/5»; sound_ovozli.py: T uchun mashina ovozi, `jingle`, `rise`, music `dark`. Muqova: `drafts/2026-12-25_manzil_1/muqova.py N cover.jpg`. sdf.cpp: nur qadamlari 200 (bosh atrofidagi yorug‘ halqa yo‘qoldi).
 - `render/reel.py script.json out.mp4 [--preview]` — 3D sahna dvigateli (README: render/README.md). To‘liq render ~15–18 daqiqa. Kerak: `pip install pycairo scipy --break-system-packages`, g++.

@@ -11,7 +11,8 @@ BRASS = mat('#d9a441', 0, .22, .55, emi=.05)
 STEEL = mat('#b9bec8', 0, .22, .5, emi=.03)
 WX = vary(SKIN_O, col='#b98a6c')
 SOOT = vary(WX, col='#b0866b', tex=None, id=9)   # his hands: smudges of soot (a clue, explained in part 4)
-def soot(o): return vary(SOOT, a=float(o[0]), b=float(o[1]), c=float(o[2]))
+SOOTY = 0   # shot 'soot': 1 = his hands are pitch-black (part 3)
+def soot(o): return vary(SOOT, id=10 if SOOTY else 9, a=float(o[0]), b=float(o[1]), c=float(o[2]))
 
 # =============== the two men ===============
 def _hair(s):
@@ -52,7 +53,7 @@ def man(s, M, who, t=0., yaw=0., pitch=0., tilt=0., lean=0., rM=None, lM=None, r
             X = np.linalg.inv(Mt) @ XM; f = V(0, 1, 0)
             for _ in range(4): el, wr = ik(sh, X[:3, 3] - f * .16, 1.05, .98, (q * .6, -.9, -.3)); f = nrm(wr - el)
             s.group(); s.cone(sh, el, .36, .285, J); s.cone(el, wr, .285, .21, J if drv or not SLEEVE else vary(J, id=9, tex=None, a=float(wr[0]) + SLEEVE, b=float(wr[1]), c=float(wr[2])), .1);  s.group(); s.torus(wr, .16, .07, vary(J, col='#3a1f10' if drv else '#263d60'), 0, rot=chars.frame(f, (0, 0, 1), V(0, 0, 0))); hk = sk if drv else soot(XM[:3, 3]); s.group(); s.cone(wr, X[:3, 3], .12, .11, hk)
-            hand(s, X, q, ps, hk, old=not drv, nail=drv, size=.82)
+            hand(s, X, q, ps, hk, old=not drv, nail=drv or ('#8d6d5b' if SOOTY else False), size=.82)
     s.push(T(0, 3.02, .10) @ Ry(yaw) @ Rx(pitch) @ Rz(tilt) @ Sc(.80)); keep = chars.cap, chars.beard, chars.WHITE_HAIR, chars.SKIN_O; tb = Scene.tbox
     if 'blink' not in face: ph = (t + .7) % 3.3; face['blink'] = max(0, 1 - abs(ph - .1) / .1) if ph < .2 else 0
     try:
@@ -116,13 +117,20 @@ def _taksi():
             for j in range(2): c.set_source_rgba(*hexa('#15161b' if (i + j) % 2 else '#fff3cc')); c.rectangle(i * 40, 160 + j * 20, 40, 20); c.fill()
         ctext(c, 'TAKSI', 320, 132, 138, '#15161b'); TEX.add('taksi', surf2arr(sf))
 
+def clock(shot, t, ph):
+    """scenery time. shot 'brake': second when the car starts to stop (0.8 s); 'still': 1 = the car stands"""
+    if shot.get('still'): return ph
+    b = shot.get('brake')
+    if b is None or t < b: return ph + t
+    u = min(1, (t - b) / .8); return ph + b + .8 * (u - u * u / 2)
 # =============== T ===============
 class SetT:
     """frame: front | driver | rear | mirror | lap | key. Tracks: look (driver -> mirror 0..1), shock, mouth, lean (stranger), eyes (stranger looks at the mirror), rise (key), dark, push"""
-    TR = dict(look=0., shock=0., mouth=0., mouth_u=0., lean=0., eyes=0., rise=1., dark=0., push=0., down=0., turn=0., near=0.)
+    TR = dict(look=0., shock=0., mouth=0., mouth_u=0., lean=0., eyes=0., rise=1., dark=0., push=0., down=0., turn=0., near=0., bow=0., lamp=-1., dive=0.)
     def __init__(s, shot): s.shot = shot; s.tr = tracks(shot, s.TR); s.ph = shot.get('phase', 0.); s.fr = shot.get('frame', 'front'); _taksi()
-    def frame(s, t, dur, i=0): s.p = t / max(dur, .1); s.v = lambda n: s.tr(n, t); s.T = t + s.ph; s.dk = 1 - .6 * s.v('dark'); return getattr(s, 'f_' + s.fr)(t, i)
-    def jig(s, a=1.): T0 = s.T; return V(.018 * noise1(T0 * 2.3, 1) + .05 * noise1(T0 * .4, 3), .030 * noise1(T0 * 3.4, 2), 0) * a
+    def frame(s, t, dur, i=0): s.p = t / max(dur, .1); s.v = lambda n: s.tr(n, t); s.A = t + s.ph; s.T = clock(s.shot, t, s.ph); globals()['SOOTY'] = s.shot.get('soot', 0); s.dk = 1 - .6 * s.v('dark'); return getattr(s, 'f_' + s.fr)(t, i)
+    def jig(s, a=1.):
+        T0 = s.A; a = a * (.25 if s.shot.get('still') else 1) ; return V(.018 * noise1(T0 * 2.3, 1) + .05 * noise1(T0 * .4, 3), .030 * noise1(T0 * 3.4, 2), 0) * a
     def out(s, f, i, **k): return finish(f, i, **{**dict(exposure=1.12, bloom=.42, thr=.8, vig=.52, tint=(.98, 1., 1.04), lift=(.005, .010, .028), sat=1.06), **k})
     def night(s, cam, dof, gain, **k):
         """track turn 0..1: the old street slides out to the right, a new one slides in"""
@@ -132,19 +140,19 @@ class SetT:
         g = 1.05 * (1 if cam.r[0] * cam.f[2] < 0 else 1) * TURN; w = smooth(.15, .85, q); return NIGHT.draw(yaw(g * q), s.T, dof, gain, **k) * (1 - w) + NIGHT2.draw(yaw(g * (q - 1)), s.T, dof, gain, **k) * w
     # --- characters inside the car
     def driver(s, sc, M):
-        t = s.T; L = s.v('look'); sh = s.v('shock'); st = .05 * noise1(t * .7, 9) + .42 * math.sin(math.pi * clamp(s.v('turn'))); C = V(0, 1.18, 1.72); R = .92; sc.push(M); sc.group(); W_ = T(*C) @ Rx(-1.12) @ Ry(st * 2); wr = mat('#101116', 7, .45, .07, a=2, b=.01); sc.torus((0, 0, 0), R, .085, wr, rot=W_[:4, :4] @ T(*(-C)) @ T(*C) if False else W_ @ T(0, 0, 0) @ np.eye(4)) if False else sc.add(3, W_, (R, .085), wr, 0, 0, br=R + .1); sc.add(4, W_, (.07, .26, .05), wr, .05, 0, br=.3)
+        t = s.A; L = s.v('look'); sh = s.v('shock'); st = .05 * noise1(t * .7, 9) + .42 * math.sin(math.pi * clamp(s.v('turn'))); C = V(0, 1.18, 1.72); R = .92; sc.push(M); sc.group(); W_ = T(*C) @ Rx(-1.12) @ Ry(st * 2); wr = mat('#101116', 7, .45, .07, a=2, b=.01); sc.torus((0, 0, 0), R, .085, wr, rot=W_[:4, :4] @ T(*(-C)) @ T(*C) if False else W_ @ T(0, 0, 0) @ np.eye(4)) if False else sc.add(3, W_, (R, .085), wr, 0, 0, br=R + .1); sc.add(4, W_, (.07, .26, .05), wr, .05, 0, br=.3)
         for a in (0, math.pi, math.pi / 2): d = W_[:3, :3] @ V(math.cos(a), 0, math.sin(a)); sc.cone(C, C + d * R, .06, .05, wr, .05)
         sc.pop(); hs = []
         for q, a in ((-1, math.pi + .62), (1, -.62)):
             p = C + W_[:3, :3] @ V(math.cos(a) * R, 0, math.sin(a) * R); y = nrm(V(-q * .30, .42, .85)); z = nrm(V(q * .42, .78, -.45)); hs.append(M @ chars.frame(y, z, p - y * .42 + nrm(z - y * z.dot(y)) * .17))
         gp = dict(f=[(.75, .95, .6), (.80, 1.0, .6), (.85, 1.0, .6), (.9, 1.05, .6)], th=(.55, .8, .5), sp=.05)
-        man(sc, M, 'haydovchi', t, yaw=-.30 * L + .04 * noise1(t * .5, 5), pitch=.05 - .10 * L + .02 * noise1(t * .9, 6), rM=hs[0], lM=hs[1], rpose=gp, lpose=gp, belt=True, gx=-.85 * L + .12 * noise1(t * .8, 7) * (1 - L), gy=.35 * L, brow=.15 + .85 * sh, brow_in=.45 * (1 - sh) + .35 * sh, mouth=max(s.v('mouth') * (.35 + .65 * abs(math.sin(t * 13.))), .30 * sh), squint=-.25 * sh)
+        man(sc, M, 'haydovchi', t, lean=.16 * s.v('dive'), yaw=-.30 * L + .04 * noise1(t * .5, 5), pitch=.05 - .10 * L + .02 * noise1(t * .9, 6), rM=hs[0], lM=hs[1], rpose=gp, lpose=gp, belt=True, gx=-.85 * L + .12 * noise1(t * .8, 7) * (1 - L), gy=.35 * L, brow=.15 + .85 * sh, brow_in=.45 * (1 - sh) + .35 * sh, mouth=max(s.v('mouth') * (.35 + .65 * abs(math.sin(t * 13.))), .30 * sh), squint=-.25 * sh)
     def seat(s, sc, x, z, y=0.):
         sc.group(); sc.tbox((x, 1.15 + y, z), (1.02, 1.55, .28), .24, .88, SEAT, rot=Rx(-.06)); sc.group(); sc.box((x, 3.12 + y, z - .10), (.52, .34, .19), .16, SEAT, rot=Rx(-.04)); 
         for q in (-1, 1): sc.cone((x + q * .22, 2.6 + y, z - .05), (x + q * .22, 3.0 + y, z - .08), .035, .035, STEEL)
     def usta(s, sc, M, hands=True, **k):
-        t = s.T; mu = s.v('mouth_u') * (.35 + .65 * abs(math.sin(t * 12.))); e = s.v('eyes'); tr = .012 * math.sin(t * 47)
-        man(sc, M, 'usta', t, **{**dict(yaw=.10 * e + .03 * noise1(t * .4, 15), pitch=.24 - .20 * e + .02 * noise1(t * .5, 16), lean=.05 + .20 * s.v('lean'), gx=.25 * e, gy=-.35 + .55 * e, brow=.1, brow_in=.55, mouth=mu, arms=hands), **k})
+        t = s.A; mu = s.v('mouth_u') * (.35 + .65 * abs(math.sin(t * 12.))); e = s.v('eyes'); tr = .012 * math.sin(t * 47)
+        man(sc, M, 'usta', t, **{**dict(yaw=.10 * e + .03 * noise1(t * .4, 15), pitch=.24 - .20 * e + .30 * s.v('bow') + .02 * noise1(t * .5, 16), lean=.05 + .20 * s.v('lean') + .22 * s.v('dive'), gx=.25 * e, gy=-.35 + .55 * e - .35 * s.v('bow'), brow=.1, brow_in=.55, mouth=mu, arms=hands), **k})
     def rearseat(s, sc, z):
         sc.group(); sc.box((0, 1.0, z), (3.6, 1.62, .34), .26, SEAT, rot=Rx(-.10)); sc.group(); sc.box((0, 2.52, z - 1.0), (3.6, .10, .9), .05, TRIM)
         for x in (-1.25, 1.5): sc.group(); sc.box((x, 2.86, z - .22), (.55, .30, .20), .16, SEAT)
@@ -193,8 +201,8 @@ class SetT:
         o3 = (M @ V(0, 0, -.055, 1))[:3]; ux, uy = M[:3, 0], M[:3, 1]; im = wplane(np.dstack([r, _BG['mm']]).astype(F32), H_plane(cam, o3 + ux * hw + uy * hh, -ux, -uy) @ np.diag([2 * hw / mw, 2 * hh / mh, 1.]), border=cv2.BORDER_CONSTANT, interp=cv2.INTER_AREA); al = im[..., 3:]; f *= 1 - al; f += im[..., :3] * al * 1.05 + al * .006
         return s.out(f, i, vig=.55)
     def f_lap(s, t, i):
-        push = s.v('push') + .6 * s.p; j = s.jig(.8); cam = Cam(V(1.0 - .5 * s.p, 4.1, 7.0 - .7 * push) + j, V(.10, .30, .80) + j * .6, 31); cam = Cam(V(-1.5 + .5 * s.p, 4.0, 6.6 - .6 * push) + j, V(-.78, .92, .75) + j * .6, 27) if s.shot.get('cuff') else cam; f = np.zeros((H, W, 3), F32); f[:] = lin('#0a0d16').astype(F32); a = sweep(s.T); k = s.dk; T0 = s.T
-        sc = Scene(); sc.ambient((.05, .06, .105), (.025, .024, .03)); sc.light((3.2, 5.0, 3.6), '#ffb566', .22 + 1.15 * a, ks=7, ref=4.2); sc.light((-3.6, 4.2, 2.6), '#7f9ff0', .75, ref=4, shadow=0)
+        push = s.v('push') + .6 * s.p; j = s.jig(.8); cam = Cam(V(1.0 - .5 * s.p, 4.1, 7.0 - .7 * push) + j, V(.10, .30, .80) + j * .6, 31); cam = Cam(V(-1.5 + .5 * s.p, 4.0, 6.6 - .6 * push) + j, V(-.78, .92, .75) + j * .6, 27) if s.shot.get('cuff') else Cam(V(.35 - .5 * s.p, 5.3, 5.2 - .8 * push) + j, V(-.10, 1.05, 1.15) + j * .6, 27) if s.shot.get('hands') else cam; f = np.zeros((H, W, 3), F32); f[:] = lin('#0a0d16').astype(F32); a = sweep(s.T) if s.v('lamp') < 0 else s.v('lamp'); k = s.dk; T0 = s.A
+        sc = Scene(); sc.ambient((.05, .06, .105), (.025, .024, .03)); sc.light((3.2, 5.0, 3.6), '#ffd2a0' if s.shot.get('soot') else '#ffb566', .22 + (1.9 if s.shot.get('soot') else 1.15) * a, ks=7, ref=4.2); sc.light((-3.6, 4.2, 2.6), '#7f9ff0', .75, ref=4, shadow=0)
         tr = lambda n: .020 * math.sin(T0 * 41 + n * 2) + .014 * math.sin(T0 * 57 + n); B = T(0, .62, 1.32) @ Rx(.10); hs = []
         for q in (-1, 1): hs.append(chars.frame(nrm(V(-q * .60, -.30, .62)), nrm(V(q * .10, .90, .42)), V(q * .72 - .12 + tr(q), 1.42 + tr(q + 3), 1.10 + .5 * tr(q + 5))))
         s.usta(sc, np.eye(4), lean=.02, rM=hs[0], lM=hs[1], rpose='flat', lpose='flat'); tr_ = mat('#23262f', 7, .85, .02, a=1, b=.09, sheen=.2)
