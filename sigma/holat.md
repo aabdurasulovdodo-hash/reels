@@ -2,6 +2,12 @@
 
 Oxirgi yangilanish: 2026-12-26 10:47 (Toshkent)
 
+## POST VAQTI 20:25 (egasining buyrug'i, 26-dek; eski 19:47 dan ustun)
+- Egasi: "hamma kanallarga hamma videolar soat 20:25 da chiqsin". Bugundan, har kuni. Alfa yozib qo'ydi.
+- Ishga tushish vaqti endi 10:05, 15:05 va 20:05. Topshiriqdagi "10:47", "15:47", "19:47" ishlari shularga to'g'ri keladi: nashr ishi 20:05 da boshlanadi. Shu fayldagi va EGASIDAN fayllaridagi hamma "19:47" endi 20:25 deb o'qiladi, kunlar o'zgarmaydi.
+- 20:05 ishida avval hammasini tayyorla (push, GitHub Pages, muqova, matn, tekshiruv), keyin Toshkent vaqti bilan 20:25 ni kut va postni 20:25 da joyla, oldin emas. Tayyor bo'lmasa, tayyor bo'lishi bilan joyla va egasiga ayt.
+- Bugun, 26-dek: "Begona ovoz" 20:25 da. Bu bo'lim doimiy, o'chirilmasin.
+
 ## EGASIDAN TOPSHIRIQ (24-dek, ochiq)
 - **TASDIQLANDI:** egasi 24-dekabrda Sigma suhbatida to‘g‘ridan-to‘g‘ri "Ha" dedi. 26-dek 19:47 da nashr. "AI haqida 3 ta afsona" keyingi bo‘sh Reel kuniga suriladi.
 - Holat: yakun animatsiyasi, muqova va matn tayyor. Eski nom videoda ko‘rinmadi (5 kadr/s + yakunning har kadri). QOLDI: 26-dek 19:47 nashr, havolani egasiga yozish, keyin shu bo‘limni o‘chirish. Maxfiy so‘z maslahati FTC’dan emas, FBI’dan (ic3.gov/PSA/2024/PSA241203) — manbaga qo‘shildi.
