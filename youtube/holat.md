@@ -1,9 +1,9 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-26, 12:02, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
+Yangilangan: 2026-12-26, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
-- Joylangan Shorts: 5 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo). Yopiq kutmoqda: ogk8IjXC9og (26.12).
+- Joylangan Shorts: 5 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo). Yopiq kutmoqda: ogk8IjXC9og (26.12, 20:25) va 0G5fRq64fv8 (27.12, 20:25).
   - 2026-12-22 10:34: "Qishda Yer Quyoshga eng yaqin keladi", video id ozmL94ZBHQI, ochiq. Egasi so'rovi bilan Alfa joyladi.
   - 2026-12-22 19:00: "Soat mili nega aynan o‘ngga yuradi?", video id eyiEzg0C53s, ochiq (19:15 da tekshirildi). Alfa joyladi.
 - **23.12 18:50: CHAQMOQ JOYLANMADI.** Windsor xatosi: "daily YouTube upload limit for this team: 1 upload a day". Bugungi yagona yuklashni eshik effekti olgan (15:06 da yuklangan, 24.12 19:00 da ochiladi, id 3IvuKRM7vXM).
@@ -32,7 +32,7 @@ Yangilangan: 2026-12-26, 12:02, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 | 24.12, 19:00 | Eshik effekti (3D, egasining ovozi) | Alfa: CHIQDI (3IvuKRM7vXM, 19:03 da tekshirildi) |
 | 25.12, 18:37 | Chaqmoq Quyosh sirtidan issiqroq (ovozli) | Delta: CHIQDI (c8TrSw6sPWo) |
 | **26.12, 20:25** | **Oy o‘chib qoldi (gapsiz 3D)** | YUKLANDI (ogk8IjXC9og), YouTube o‘zi ochadi |
-| **27.12, 20:25** | **Qochib ketgan soya (gapsiz 3D)** + haftalik hisobot | Delta 26.12 da yopiq yuklaydi, YouTube o‘zi ochadi |
+| **27.12, 20:25** | **Qochib ketgan soya (gapsiz 3D)** + haftalik hisobot | YUKLANDI (0G5fRq64fv8), YouTube o‘zi ochadi |
 | 28.12, 20:25 | Bola va qo'shnining chirog'i | Delta |
 | 29.12, 20:25 | Sakkizoyoqning 3 yuragi | Delta |
 | 30.12, 20:25 | Temir nega sovuqroq tuyuladi | Delta |
@@ -54,8 +54,8 @@ Yangilangan: 2026-12-26, 12:02, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 ### QOCHIB KETGAN SOYA (egasi 24.12 da tasdiqladi, videoni Alfa yasadi va tekshirdi)
 
 1. BAJARILDI (25.12, 11:40): `youtube/shorts/2026-12-27_qochgan_soya.mp4` ulandi, hajmi va sha256 mos, bo'laklar o'chirildi, Pages chiqishi muvaffaqiyatli. YT-Nazoratchi o‘tkazdi (mayda: 18,7-19,1 s da chiroq 3 marta tez lipillaydi; oxiridagi soyaning quloqlari yumaloq).
-2. **26.12, 18:37 ishida:** shu papkadagi meta.json bilan bir marta yukla (`made_for_kids: true`, `private`, `publish_at: 2026-12-27T20:25:00+05:00`). Video id ni shu yerga yoz. DIQQAT: agar «Oy o‘chib qoldi» 24.12 da yuklanmagan bo'lsa, 26.12 ning yuklashi unga beriladi.
-3. 26.12 da yuklanmagan bo'lsa: 27.12, 18:37 ishida `private` va `publish_at: 2026-12-27T20:25:00+05:00` bilan yukla. Avval kanal ro'yxatini tekshir, takror yuklanmasin.
+2. **BAJARILDI (26.12, 18:42): YUKLANDI, video id `0G5fRq64fv8`**, yopiq, bolalar uchun, 27.12 20:25 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 26.12 ning yagona yuklashi ishlatildi.
+3. Ochilganini 28.12, 11:37 ishida tekshir (27.12, 18:37 da u hali yopiq bo‘ladi, bu xato emas).
 4. Yuklab qo'yilgan bo'lsa, 27.12 da Delta boshqa narsa joylamasin, faqat ochilganini tekshirsin va haftalik hisobotni yozsin.
 - "Bolalar uchun" belgisi sababli bu ikki videoda izohlar yopiq bo'ladi: izohga chaqiriq yozilmasin.
 - **YANGI YO'NALISH (egasi, 24.12):** gapsiz, yozuvsiz, har qaysi davlatda tushunarli, bolalarni ham tortadigan Shorts. Yangi g'oyalarda shunga ustunlik ber; eslatma ham so'zsiz (layk va qo'ng'iroq belgisi).
@@ -157,7 +157,10 @@ Yangilangan: 2026-12-26, 12:02, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 - Gapsiz animatsion Shorts bo‘yicha o‘lchangan ochiq ma'lumot topilmadi (24.12); tanlov o‘z raqamlarimizga tayanadi.
 - Qo‘lli sahnalar orasida erib o‘tish emas, keskin kesish: aks holda qo‘llar ikkilanib ko‘rinadi.
 
-## Raqamlar (oxirgi o‘qilgan: 25.12, 18:40)
+## Raqamlar (oxirgi o‘qilgan: 26.12, 18:40)
+
+- 26.12, 18:40: 78 obunachi, kanal hisoblagichi 91 ko‘rish (videolar yig‘indisi 117, mos emas), 5 ochiq video. Jami ko‘rish/layk: ozmL94ZBHQI 68/1; eyiEzg0C53s 18/2; c8TrSw6sPWo (chaqmoq, 1 kunda) 15/0; 00uDfqAv1_8 13/2; 3IvuKRM7vXM 3/1. Izoh yo‘q. ogk8IjXC9og yopiq (to‘g‘ri).
+- Davr hisoboti 23.12 da tugagan: ozmL94ZBHQI 23.12 da 12 ko‘rish, 2 engaged, 51%; 00uDfqAv1_8 5 ko‘rish, 184%. Yangi obunachi 0. Xulosa uchun raqam kam.
 
 - 25.12, 18:40: 78 obunachi, kanal 85 ko‘rish, 4 ochiq video (chaqmoqdan oldin). Jami: ozmL94ZBHQI 56 ko‘rish/1 layk; eyiEzg0C53s 17/2; 00uDfqAv1_8 12/2; 3IvuKRM7vXM 3/1. Izoh yo‘q. ogk8IjXC9og hali yopiq (to‘g‘ri).
 - Davr hisoboti 22.12 gacha: ozmL94ZBHQI 30 ko‘rish, 12 engaged, 83% ko‘rilgan; eyiEzg0C53s 10 ko‘rish, 5 engaged, 129% ko‘rilgan, 2 ulashish. Yangi obunachi 0. Raqam juda kichik, format bo‘yicha xulosa chiqarilmasin.
@@ -181,16 +184,16 @@ Yangilangan: 2026-12-26, 12:02, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 
 - Hozir: 1000 obunachi + 4000 soat/12 oy YOKI 10 mln Shorts/90 kun. 2027-02-01 dan yangi arizachilarga 8000 soat yoki 20 mln.
 - O'zbekiston YPP mamlakatlari ro'yxatida yo'q (support.google.com/youtube/answer/7101720).
-- Obunachilar: 78 (25.12).
+- Obunachilar: 78 (26.12).
 
 ## Jamoa
 
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
 | Trendchi | 7 | 0 | Kvadrantidlar faktlari va 3 gapsiz g‘oya |
-| YT-Analitik | 9 | 0 | 26.12, 11:38: kvota tugagan, raqam yo‘q |
+| YT-Analitik | 10 | 0 | 26.12, 18:40: raqamlar o‘qildi |
 | Ssenariynavis-YT | 8 | 0 | Kvadrantidlar ssenariysi |
 | Montajchi-YT | 9 | 3 | ALMASHTIRILDI (25.12) |
 | Montajchi-2 | 2 | 0 | Kvadrantidlar: birinchidan o‘tdi. Keyingi videolarni ham shu chizadi; brifga "Saboqlar" qo‘shilsin |
 | Sarlavhachi | 6 | 0 | Kvadrantidlar sarlavhasi (Ssenariynavis bilan bitta agentda) |
-| YT-Nazoratchi | 16 | 0 | Kvadrantidlar: o‘tdi |
+| YT-Nazoratchi | 17 | 0 | Qochib ketgan soya: yuklashdan oldin o‘tdi |
