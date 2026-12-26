@@ -1,3 +1,14 @@
+# 2026-12-26, 15:30: POST VAQTI 20:25 (egasining buyrug'i, hamma fayldagi eski vaqtlardan ustun)
+
+Egasi: "hamma kanallarga hamma videolar soat 20:25 da chiqsin". Bugundan, har kuni.
+
+1. Ishga tushish vaqti endi 13:05 va 20:05. Qayerda "13:27" yozilgan bo'lsa, 13:05 dagi ish; qayerda "20:27" yozilgan bo'lsa, 20:05 dagi ish tushuniladi (QOIDA, MANZIL, YO'LDAMAN ham).
+2. 20:05 ishida avval hammasini tayyorla: yakuniy tekshiruv, push, GitHub Pages 200, muqova, matn. Keyin Toshkent vaqti bilan 20:25 ni kut (`TZ=Asia/Tashkent date`, sleep) va instagram_create_video_post ni 20:25 da chaqir. Undan oldin joylama.
+3. 20:25 gacha tayyor bo'lmasa, tayyor bo'lishi bilan joyla (21:30 dan kech emas) va kechikkanini egasiga ayt. Tekshiruv qisqartirilmaydi.
+4. Kunlar o'zgarmaydi: Manzil 2-qism bugun, 3-qism 27, 4-qism 28, 5-qism 29, Yo'ldaman 30-dekabr.
+5. 04_dostimdan_fayl endi @har_kuni_ai_uz da chiqadi (egasi 26-dekabrda Sigmaga berdi). Bu sahifaga tayyorlanmaydi va joylanmaydi.
+
+---
 # 2026-12-25, 10:20: "MANZIL" BUGUNDAN CHIQADI (egasining qarori, pastdagi barcha sanalardan ustun)
 
 | Qism | Kun, 20:27 |
