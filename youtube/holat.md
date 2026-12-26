@@ -1,6 +1,6 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-25, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
+Yangilangan: 2026-12-26, 12:02, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
 - Joylangan Shorts: 5 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo). Yopiq kutmoqda: ogk8IjXC9og (26.12).
@@ -30,7 +30,8 @@ Yangilangan: 2026-12-25, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 | 30.12, 18:37 | Temir nega sovuqroq tuyuladi | Delta |
 | 31.12, 18:37 | Arg‘imchoq: sichqon va ayiq (gapsiz) | Delta (o‘z tanlovi) |
 | 01.01, 18:37 | Sirli g‘ola: qurbaqa va qush (gapsiz) | Delta (o‘z tanlovi) |
-| 02.01, 18:37 | Kvadrantidlar (fakt): hali CHIZILMAGAN, 01.01 gacha tayyor bo‘lsin | Delta (reja) |
+| 02.01, 18:37 | Kvadrantidlar: uchar yulduz aslida nima (fakt), TAYYOR | Delta (o‘z tanlovi) |
+| 03.01, 18:37 | Shamol va Quyosh yoki gapsiz g‘oya: hali CHIZILMAGAN | Delta (reja) |
 
 23.12 da Delta qatorlarni bir kunga surdi (egasi tasdiqlagan jadval cheklov sababli bajarilmadi).
 
@@ -89,6 +90,13 @@ Yangilangan: 2026-12-25, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 - Papka: `youtube/drafts/2027-01-01_sirli_gola/` (mp4, render.py, ssenariy.md, meta.json). YT-Nazoratchi birinchi nusxani to‘xtatdi (qush egilganda tanasi buzilgan edi), tuzatilganini o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi.
 - Ikkala meta.json da `public` turibdi: faqat joylash kuni yuklansin.
 
+## 02.01 (18:37 da joylanadi) — Kvadrantidlar (26 s, fakt): VIDEO TAYYOR
+
+- Papka: `youtube/drafts/2027-01-02_kvadrantidlar/` (mp4, render.py, ssenariy.md, meta.json). YT-Nazoratchi 26.12 da birinchi nusxani o‘tkazdi, jiddiy kamchilik yo‘q. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi.
+- **Faqat 02.01 yoki 03.01 da joylansin, 4-yanvar tongidan keyin eskiradi.** 02.01 da yuklash chiqmasa, 03.01 da birinchi navbat shuniki.
+- Manba: IMO 2027 (cho‘qqi 4-yanvar 08:25 Toshkent vaqti, quyosh chiqqandan keyin), NASA, AMS. "Cho‘qqisi ko‘rinadi" va soatiga aniq son deyilmasin. 04:00–06:15 oralig‘i manbada yo‘q, Toshkent uchun o‘z hisobimiz (ikki agent alohida hisobladi). Izohlarda ham shunday aytilsin.
+- Mayda, qoldirildi: 6,2 s da "o‘tadi" yolg‘iz qatorda; shimoli-sharq ko‘rsatkichi 18,3 s da biroz kech chiqadi.
+
 ## Belgili nusxalar nazorati (24.12)
 
 - YT-Nazoratchi chiroq va sakkizoyoqning belgili nusxalarini O‘TKAZDI (faqat mayda kamchiliklar).
@@ -110,7 +118,8 @@ Yangilangan: 2026-12-25, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
   - Piyoz nega yig‘latadi (loc.gov everyday-mysteries): "yig‘lamaslik siri" va'da qilinmasin
 - 24.12 da Trendchi qo‘shdi (gapsiz hikoyalar): Arg‘imchoq (tanlandi); Sayohatchi esnoq (esnoq pufak bo‘lib qo‘ldan qo‘lga o‘tadi, 25 s); Oxirgi bo‘lak (non bo‘lishish, 28 s). Oxirgi bo‘lak o‘xshash asarlarga tekshirilmagan. Sayohatchi esnoq 25.12 da CHIQARILDI: shunday bolalar kitoblari ko‘p.
 - 25.12 da Trendchi qo‘shdi (gapsiz): Sirli g‘ola (tanlandi, chizildi); Juda yaxshi yashiringan xameleon (topilish uchun o‘zi xol-xol bo‘ladi); Chumolining ulkan bargi (yomg‘irda hammaga soyabon). Oxirgi ikkisi chizishdan oldin o‘xshash asarlarga chuqurroq tekshirilsin.
-- Reja: 26.12, 11:37 ishida Kvadrantidlar ssenariysi va videosi (02.01 ga); keyin "Shamol va Quyosh"
+- 26.12 da Trendchi qo‘shdi (gapsiz): Krot darvozasi (tipratikanning to‘pi inlardan otilib chiqaveradi, pastda krotlar futbol o‘ynayapti; 15–18 s, tavsiya etilgan; "Strike" 2018 filmiga o‘xshamasin); Kal momaqaymoq (qo‘y jun beradi, bahorda dala junli gullarga to‘ladi; 20 s; Knister "A Promise Is a Promise" bilan solishtirilsin). Paypoqning jufti: o‘xshash kitoblar ko‘p, chuqur tekshirilmaguncha chizilmasin.
+- Reja: 27.12, 11:37 ishida 03.01 uchun Krot darvozasi (gapsiz, 15–18 s, qisqa uzunlik sinovi) yoki "Shamol va Quyosh"; o‘xshash asarlar avval tekshirilsin
 - Bolalar: Sayyoralarni sanaymiz; Qaysi hayvonning izi
 - Chiqarildi: Yoriq ko‘za (muallifi noaniq, erkin foydalanish tasdiqlanmadi)
 
@@ -121,6 +130,7 @@ Yangilangan: 2026-12-25, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 - Bolalar uchun videolarda izoh ham, qo‘ng‘iroq (bildirishnoma) ham o‘chiq bo‘ladi (support.google.com/youtube/answer/9632097): qo‘ng‘iroq belgisi egasining qoidasi bo‘yicha qoladi, lekin undan natija kutilmasin.
 - Uzunlik: Virlo tahlilida (10 827 Shorts, 2026-yil oktabr) mediana 15 s dan qisqalarda eng yuqori, 15–30 s ikkinchi. Animatsiya bo‘yicha emas, dalil kuchsiz: 12–15 s li bitta gapsiz videoni ham sinash mumkin.
 - Qahramon egilganda oyoqlari tanasi ostida qolsin: butun tana aylantirilmasin.
+- 26.12: 26 s li fakt videosi ~3 daqiqada chizildi; ish jami ~18 daqiqa.
 - 25.12 da 24 s li gapsiz video ~1 daqiqada chizildi.
 
 - Render ~2 daqiqa oldi (8 emas).
@@ -143,6 +153,8 @@ Yangilangan: 2026-12-25, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 
 - 25.12, 18:40: 78 obunachi, kanal 85 ko‘rish, 4 ochiq video (chaqmoqdan oldin). Jami: ozmL94ZBHQI 56 ko‘rish/1 layk; eyiEzg0C53s 17/2; 00uDfqAv1_8 12/2; 3IvuKRM7vXM 3/1. Izoh yo‘q. ogk8IjXC9og hali yopiq (to‘g‘ri).
 - Davr hisoboti 22.12 gacha: ozmL94ZBHQI 30 ko‘rish, 12 engaged, 83% ko‘rilgan; eyiEzg0C53s 10 ko‘rish, 5 engaged, 129% ko‘rilgan, 2 ulashish. Yangi obunachi 0. Raqam juda kichik, format bo‘yicha xulosa chiqarilmasin.
+
+- 26.12, 11:38: Windsor kvotasi yana tugagan, hech narsa o‘qilmadi (ogk8IjXC9og holati ham). 18:37 ishida o‘qilsin; Chaqmoqning birinchi raqamlari ham.
 
 - 25.12, 11:39 va 11:44: Windsor kvotasi tugagan, raqam ham, izoh ham, ochiq/yopiq holati ham o‘qilmadi. 18:37 ishida o‘qilsin, avval ogk8IjXC9og hali yopiqmi tekshirilsin.
 
@@ -167,10 +179,10 @@ Yangilangan: 2026-12-25, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
-| Trendchi | 6 | 0 | 3 yangi gapsiz g‘oya berdi |
-| YT-Analitik | 8 | 0 | 25.12, 18:40: raqamlar o‘qildi |
-| Ssenariynavis-YT | 7 | 0 | Sirli g‘ola ssenariysi |
-| Montajchi-YT | 9 | 3 | Arg‘imchoq (birinchidan o‘tdi) va Sirli g‘ola chizildi. Uchinchi xato: qushning egilishi. Qoida bo‘yicha ALMASHTIRILDI |
-| Montajchi-2 | 1 | 0 | Yangi (25.12): sakkizoyoqni tuzatdi. Keyingi videolarni shu chizadi; brifga "Saboqlar" qo‘shilsin |
-| Sarlavhachi | 5 | 0 | Sirli g‘ola sarlavhasi (Ssenariynavis bilan bitta agentda) |
-| YT-Nazoratchi | 15 | 0 | Chaqmoqni joylashdan oldin qayta tekshirdi: o‘tdi |
+| Trendchi | 7 | 0 | Kvadrantidlar faktlari va 3 gapsiz g‘oya |
+| YT-Analitik | 9 | 0 | 26.12, 11:38: kvota tugagan, raqam yo‘q |
+| Ssenariynavis-YT | 8 | 0 | Kvadrantidlar ssenariysi |
+| Montajchi-YT | 9 | 3 | ALMASHTIRILDI (25.12) |
+| Montajchi-2 | 2 | 0 | Kvadrantidlar: birinchidan o‘tdi. Keyingi videolarni ham shu chizadi; brifga "Saboqlar" qo‘shilsin |
+| Sarlavhachi | 6 | 0 | Kvadrantidlar sarlavhasi (Ssenariynavis bilan bitta agentda) |
+| YT-Nazoratchi | 16 | 0 | Kvadrantidlar: o‘tdi |
