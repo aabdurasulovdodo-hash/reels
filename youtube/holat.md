@@ -54,7 +54,7 @@ Yangilangan: 2026-12-26, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 ### QOCHIB KETGAN SOYA (egasi 24.12 da tasdiqladi, videoni Alfa yasadi va tekshirdi)
 
 1. BAJARILDI (25.12, 11:40): `youtube/shorts/2026-12-27_qochgan_soya.mp4` ulandi, hajmi va sha256 mos, bo'laklar o'chirildi, Pages chiqishi muvaffaqiyatli. YT-Nazoratchi o‘tkazdi (mayda: 18,7-19,1 s da chiroq 3 marta tez lipillaydi; oxiridagi soyaning quloqlari yumaloq).
-2. **BAJARILDI (26.12, 18:42): YUKLANDI, video id `0G5fRq64fv8`**, yopiq, bolalar uchun, 27.12 20:25 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 26.12 ning yagona yuklashi ishlatildi.
+2. **BAJARILDI (26.12, 18:38): YUKLANDI, video id `0G5fRq64fv8`**, yopiq, bolalar uchun, 27.12 20:25 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 26.12 ning yagona yuklashi ishlatildi.
 3. Ochilganini 28.12, 11:37 ishida tekshir (27.12, 18:37 da u hali yopiq bo‘ladi, bu xato emas).
 4. Yuklab qo'yilgan bo'lsa, 27.12 da Delta boshqa narsa joylamasin, faqat ochilganini tekshirsin va haftalik hisobotni yozsin.
 - "Bolalar uchun" belgisi sababli bu ikki videoda izohlar yopiq bo'ladi: izohga chaqiriq yozilmasin.
