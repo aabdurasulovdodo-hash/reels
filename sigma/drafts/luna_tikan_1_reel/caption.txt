@@ -1,0 +1,20 @@
+Dastur bepul. Kompyuter-chi? 👇
+
+Luna bepul video AI topdi: nomi Wan, obunasiz, o‘z kompyuteringizda ishlaydi. Tikan esa bitta savol berdi: videokartangiz necha gigabayt?
+
+Wan2.2 ning 5B modeli uchun rasmiy yo‘riqnomada kamida 24 GB videokarta xotirasi so‘ralgan. Siqilgan versiyalari kamroq xotirada ham ishlashi mumkin, lekin yuklab olishdan oldin tekshirib qo‘ygan yaxshi.
+
+Windows’da tekshirish:
+1. Ctrl + Shift + Esc bosing
+2. “Samaradorlik” (Performance) bo‘limini oching
+3. GPU’ni tanlang va xotirasiga qarang
+
+🔖 Saqlab qo‘ying, dastur yuklashdan oldin kerak bo‘ladi
+📩 “Bepul ekan” deb hammasini yuklab oladigan do‘stingizga yuboring
+
+Sizning kompyuteringizda nechta? Izohda yozing 👇
+
+Lunaning ovozi sun’iy intellektda yaratilgan.
+Manba: Wan2.2 rasmiy sahifasi (GitHub)
+
+#suniyintellekt #videoai #kompyuter #lunavatikan #aiuz
