@@ -1,27 +1,28 @@
 # Beta — holat (@harkuni_birsahifa)
 
-Yangilangan: 2026-12-26 (13:27 yugurishi, Toshkent vaqti)
+Yangilangan: 2026-12-26 (20:05 yugurishi, Toshkent vaqti). **Post vaqti endi 20:25, ishlar 13:05 va 20:05** (egasi 26.12; pastdagi eski 20:27 = 20:25, 13:27 = 13:05)
 
 ## NAVBATDA
 - `drafts/2026-12-24_begona_ovoz/` **JOYLANMAYDI** (egasining qarori, 24.12): boshqa kanalga beriladi, uni Alfa qiladi. O‘chirilmasin.
 - **«MANZIL» seriali: 25, 26, 27, 28, 29-dekabr, 20:27, kuniga bitta qism** (egasining qarori 25.12). Shu kunlarda boshqa post yo‘q.
   - 1-qism: CHIQDI, 25.12 20:33 (pastda).
-  - 2-qism: `drafts/2026-12-26_manzil_2/` TAYYOR, 26.12 da yangi «sirli» tovush qo‘yildi (o‘lchovlar `ovoz/manzil_ovoz.md`, tasvir o‘zgarmagan; eskisi git tarixida, 7d89444). 26.12 20:27 da yakuniy tekshiruvdan keyin joylanadi.
-  - 3-qism: `drafts/2026-12-27_manzil_3/` TAYYOR (35,8 s, 36,5 MB, video, cover.jpg, caption.txt; «sirli» tovush). 27.12 20:27 da joylanadi.
+  - 2-qism: CHIQDI, 26.12 20:26 (pastda).
+  - 3-qism: `drafts/2026-12-27_manzil_3/` TAYYOR (35,8 s, 36,5 MB, video, cover.jpg, caption.txt; «sirli» tovush). 27.12 20:25 da joylanadi. Caption 20:25 ga tuzatildi; videoning oxirgi yozuvida hali «Davomi ertaga, 20:27»: 27.12 13:05 da script.json ni 20:25 qilib, faqat shu oxirgi sahnani qayta render qil (tovush o‘zgarmasin). 4-qismda boshidan 20:25 yozilsin.
   - 4-qism: 27.12 13:27 da tayyorlansin (`drafts/2026-12-28_manzil_4/`), `10_manzil_4.mp3` 44 s dan keyin; ovoz.py ni 3-qismnikidan nusxala, tovush `--sirli`.
   - 4-5-qism uchun hovli va eshik hali yasalmagan (27-28-dekabr).
   - DIQQAT: 1-qismda Alfa bergan 5,1 s boshlanish «Taksichiman» so‘zini kesib yuborardi (u 3,80 s da). Har qismda birinchi gapni alohida tinglatib (faster-whisper «small», uz va tr) tekshir.
 - **30.12 20:27: YO‘LDAMAN** (`drafts/2026-12-30_yoldaman/`, ALFADAN.md bo‘yicha, is_ai_generated: true, oldin emas). MANZIL 29.12 da tugamasa, keyingi bo‘sh kunga suriladi. AI ovozi istisnosi faqat shu videoga.
 - 30.12 gacha yangi ota-ona videosi yo‘q (01 shu haftaniki edi).
-- Ovoz kutayotgan matnlar (3 ta): 03_oyiga_atigi, 04_dostimdan_fayl (kun.uz 04.04.2026, advice.uz 22.09.2026), 06_bir_kechalik_dasturxon (yangi, to‘qilgan hikoya, raqam yo‘q; 31.12 gacha yozilsa yaxshi).
+- 04_dostimdan_fayl BU SAHIFAGA EMAS (26.12 dan @har_kuni_ai_uz, Sigma). Ovoz kutayotgan matnlar (2 ta): 03_oyiga_atigi, 06_bir_kechalik_dasturxon (yangi, to‘qilgan hikoya, raqam yo‘q; 31.12 gacha yozilsa yaxshi).
 - 02 manbalari: kun.uz 14.04.2026 (ovoz yozib olinib, deepfake qilinishi), consumer.ftc.gov 03.2023 (qisqa audio yetadi, o‘zingiz bilgan raqamga qayta qo‘ng‘iroq).
 - `drafts/2026-12-22_pul_keldi/` OVOZSIZ JOYLANMAYDI, sahnalari ishlatib bo‘lindi.
 - Joylashdan oldin bugun post bor-yo‘qligini doim tekshiring: 22.12 da boshqa sessiya ham post joylagan.
 
 ## Chiqqan postlar (Beta davri)
-- 25.12 20:33 — MANZIL 1-qism, https://www.instagram.com/reel/DhYG4y_zC4F/ (media 18036040607901194). ~17 soat (26.12, 13:30): reach 1358, ko‘rish 1850, ulashish 0, saqlash 1, izoh 2 (1 tasi o‘zimizniki), o‘rtacha 14,1 s, o‘tkazib yuborish 37,4%; 24 soat (26.12, 20:33) — ; 72 soat (28.12) — .
+- 26.12 20:26 — MANZIL 2-qism («sirli» tovush), https://www.instagram.com/reel/Dhaq1Z2CuVD/ (media 18102053441661036). ~17 soat (27.12) — ; 24 soat (27.12, 20:26) — ; 72 soat (29.12) — .
+- 25.12 20:33 — MANZIL 1-qism, https://www.instagram.com/reel/DhYG4y_zC4F/ (media 18036040607901194). ~17 soat (26.12, 13:30): reach 1358, ko‘rish 1850, ulashish 0, saqlash 1, izoh 2 (1 tasi o‘zimizniki), o‘rtacha 14,1 s, o‘tkazib yuborish 37,4%; ~23,5 soat (26.12, 20:08): reach 1404, ko‘rish 1916, ulashish 0, saqlash 2, izoh 2, o‘rtacha 14,0 s, o‘tkazib yuborish 37,8%; 72 soat (28.12) — .
 - 24.12 20:32 — 05_ochirilgan_xabar, https://www.instagram.com/reel/DhViAfqKFQp/ (media 18199391674401719). 24 soat (25.12, 20:30): reach 1545, ulashish 11, saqlash 1, izoh 3; ~14 soat (25.12, 10:45): reach 1531, ko‘rish 1773, ulashish 11, saqlash 1, izoh 3 (1 tasi o‘zimizniki), o‘rtacha 10,1 s, o‘tkazib yuborish 46,6%; 72 soat (27.12) — .
-- 23.12 20:45 — 01_pul_yubordim, https://www.instagram.com/reel/DhS-pJ6vajU/ (media 18380769934214506). Raqamlar: ~17 soat (24.12, 13:30): reach 1273, ko‘rish 1559, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,3 s, o‘tkazib yuborish 30,2%; 24 soat (24.12, 20:30): reach 1282, ko‘rish 1578, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,3 s; 72 soat (26.12, 20:45) — .
+- 23.12 20:45 — 01_pul_yubordim, https://www.instagram.com/reel/DhS-pJ6vajU/ (media 18380769934214506). Raqamlar: ~17 soat (24.12, 13:30): reach 1273, ko‘rish 1559, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,3 s, o‘tkazib yuborish 30,2%; 24 soat (24.12, 20:30): reach 1282, ko‘rish 1578, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,3 s; ~71,5 soat (26.12, 20:08): reach 1297, ko‘rish 1601, ulashish 0, saqlash 2, izoh 0, o‘rtacha 17,2 s, o‘tkazib yuborish 30,5%.
 
 ## Beta’gacha chiqqan postlar — Windsor, 22.12 (keshdan)
 | Sana | Post | Reach | Ko‘rish | Ulashish | Saqlash | Izoh | O‘rtacha ko‘rish / uzunlik | 3 s da o‘tkazib yuborish |
