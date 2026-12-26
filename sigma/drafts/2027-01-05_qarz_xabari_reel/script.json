@@ -1,0 +1,101 @@
+[
+  {
+    "t_start": 0,
+    "t_end": 3,
+    "type": "puzzle",
+    "label": "Qarzni so‘rashga uyalyapsizmi?",
+    "label_accent": "uyalyapsizmi?",
+    "sentence": "Pul qaytmadi. Nima deb yozasiz?",
+    "countdown": 3
+  },
+  {
+    "t_start": 3,
+    "t_end": 5.5,
+    "type": "hook",
+    "headline": "Bunday yozmang",
+    "highlight": [
+      "yozmang"
+    ],
+    "highlight_tone": "error",
+    "stamp_text": "“Pulim qani?”",
+    "stamp": "YOMON",
+    "subtitle": "Do‘stingiz ranjishi mumkin"
+  },
+  {
+    "t_start": 5.5,
+    "t_end": 12.7,
+    "type": "chat_prompt",
+    "headline": "Gemini’ga shunday yozing",
+    "subtitle": "Bepul, limiti bor",
+    "prompt_note": "",
+    "prompt_mode": "full",
+    "prompt_size": 54,
+    "prompt_live": true,
+    "prompt_highlight": [
+      "yumshoq, aniq, qat’iy",
+      "500 ming so‘m",
+      "1-yanvar",
+      "Tahdid qilma, uyaltirma"
+    ],
+    "prompt_text": "Do‘stimga qarzni eslatuvchi 3 ta xabar yoz: yumshoq, aniq, qat’iy. Summa: 500 ming so‘m. Muddat: 1-yanvar. Tahdid qilma, uyaltirma."
+  },
+  {
+    "t_start": 12.7,
+    "t_end": 15.2,
+    "type": "chat_answer",
+    "answer_style": "chat",
+    "answer_chip": "NAMUNA",
+    "answer_size": 68,
+    "headline": "Yumshoq",
+    "answer_lines": [
+      "Salom! Qarz esingdan chiqmadimi?"
+    ],
+    "subtitle": "O‘zimiz tuzdik"
+  },
+  {
+    "t_start": 15.2,
+    "t_end": 18.4,
+    "type": "chat_answer",
+    "answer_style": "chat",
+    "answer_chip": "NAMUNA",
+    "answer_size": 68,
+    "headline": "Aniq",
+    "answer_lines": [
+      "500 ming so‘m, muddat 1-yanvar edi.",
+      "Qachon qaytara olasan?"
+    ],
+    "subtitle": "O‘zimiz tuzdik"
+  },
+  {
+    "t_start": 18.4,
+    "t_end": 20.8,
+    "type": "chat_answer",
+    "answer_style": "chat",
+    "answer_chip": "NAMUNA",
+    "answer_size": 68,
+    "headline": "Qat’iy",
+    "answer_lines": [
+      "Muddat o‘tdi.",
+      "Qarzni qaytarishingni so‘rayman."
+    ],
+    "subtitle": "O‘zimiz tuzdik"
+  },
+  {
+    "t_start": 20.8,
+    "t_end": 23.8,
+    "type": "hook",
+    "headline": "Ism va karta raqamini yozmang",
+    "highlight": [
+      "yozmang"
+    ],
+    "highlight_tone": "error",
+    "subtitle": "Xabarni yuborishdan oldin o‘qing"
+  },
+  {
+    "t_start": 23.8,
+    "t_end": 27.0,
+    "type": "cta",
+    "headline": "Pulini so‘ray olmayotgan do‘stingizga yuboring",
+    "subtitle": "To‘liq prompt post matnida"
+  }
+]

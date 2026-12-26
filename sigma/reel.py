@@ -18,6 +18,9 @@ Optional per-scene keys in script.json (defaults = current look):
                large and visible from the first frame, held for the scene, no typing),
                "prompt_highlight": [phrases marked one after another; "full" mode only]
                "prompt_size": largest font size in "full" mode (default 42, shrinks to fit)
+               "prompt_live": true ("full" mode only, default false): after the last highlight
+               the marked phrases brighten softly one by one until the cut, and a thin mint
+               bar at the bottom edge of the card fills over the whole scene
   hook: "stamp_text" (text card under the headline) + "stamp" (short verdict, e.g. "AI", slammed
         onto that card as a red rubber stamp; long words shrink to fit and land under
         the text), "highlight_tone": "error" (red instead of mint);
@@ -474,6 +477,9 @@ class HookScene(Scene):
         paste(fr, self.sub)
 
 
+LIVE_MINT = (196, 255, 236)                   # "prompt_live": lighter marker, navy text on it
+
+
 class ChatPromptScene(Scene):
     PAD_X, PAD_Y, BTN = 30, 24, 64
 
@@ -567,7 +573,14 @@ class ChatPromptScene(Scene):
         draw_span(c, 0, len(self.prompt), (WHITE, MINT))
         self.full_spr = c.sprite(x0, y0)
         # one overlay per phrase: mint marker behind navy text, line by line
-        self.marks = []
+        self.marks, self.glows = [], []
+        self.live = bool(d.get("prompt_live", False))
+        if self.live:
+            tr, fl = Canvas(bw, 6), Canvas(bw, 6)
+            tr.rrect((0, 0, bw, 6), 3, WHITE, alpha=0.13)
+            fl.rrect((0, 0, bw, 6), 3, MINT)
+            self.live_track = tr.sprite(x0, CARD_BOT - 14)
+            self.live_fill = fl.sprite(x0, CARD_BOT - 14)
         for phrase in d.get("prompt_highlight", []):
             words = strip_emoji(phrase).split()
             hit = re.search(r"\s+".join(map(re.escape, words)), self.prompt) if words else None
@@ -577,16 +590,21 @@ class ChatPromptScene(Scene):
             a, b = hit.span()
             while b < len(self.prompt) and self.prompt[b] in ".,;:!?”)":
                 b += 1                           # the marker must not hide closing punctuation
-            c = Canvas(bw, bh)
-            for i, (st, en) in enumerate(self.spans):
-                s0, s1 = max(a, st), min(b, en)
-                if s0 < s1:
-                    xa = padx + self.f.getlength(self.prompt[st:s0]) / SS_
-                    xb = padx + self.f.getlength(self.prompt[st:s1]) / SS_
-                    y = ty + i * self.lh
-                    c.rrect((xa - 6, y - 2, xb + 6, y + self.asc_desc + 2), 9, MINT)
-            draw_span(c, a, b, (NAVY_TOP,))
-            self.marks.append(c.sprite(x0, y0))
+
+            def marker(color):
+                c = Canvas(bw, bh)
+                for i, (st, en) in enumerate(self.spans):
+                    s0, s1 = max(a, st), min(b, en)
+                    if s0 < s1:
+                        xa = padx + self.f.getlength(self.prompt[st:s0]) / SS_
+                        xb = padx + self.f.getlength(self.prompt[st:s1]) / SS_
+                        y = ty + i * self.lh
+                        c.rrect((xa - 6, y - 2, xb + 6, y + self.asc_desc + 2), 9, color)
+                draw_span(c, a, b, (NAVY_TOP,))
+                return c.sprite(x0, y0)
+            self.marks.append(marker(MINT))
+            if self.live:                        # same shape, lighter fill: text stays navy
+                self.glows.append(marker(LIVE_MINT))
 
     def draw_full(self, fr, t):
         paste(fr, self.frame)
@@ -597,6 +615,25 @@ class ChatPromptScene(Scene):
         step = min(1.4, (dur * 0.7 - first) / max(1, len(self.marks)))
         for i, mk in enumerate(self.marks):
             paste(fr, mk, e_out((lt - first - i * step) / 0.2))
+        if self.live:
+            self.draw_live(fr, lt, dur, first + max(0, len(self.marks) - 1) * step + 0.2)
+
+    def draw_live(self, fr, lt, dur, t0):
+        """prompt_live: soft light walking over the phrases from t0 to the cut + thin bar."""
+        n, rest = len(self.glows), dur - t0
+        if n and rest > 0.3 and lt > t0:
+            slots = n * max(1, round(rest / (n * 0.8)))      # whole rounds, ~0.8 s a phrase
+            u = (lt - t0) / rest * slots
+            for s in (int(u) - 1, int(u)):                   # neighbours overlap a little
+                k = (u - s) / 1.4
+                if 0 <= s < slots and 0 < k < 1:
+                    paste(fr, self.glows[s % n], math.sin(math.pi * k) ** 2)
+        paste(fr, self.live_track)
+        w = int(round(self.live_fill.img.size[0] * clamp(lt / dur)))
+        if w >= 1:
+            im = self.live_fill.img.crop((0, 0, w, self.live_fill.img.size[1]))
+            fr.paste(im, (int(round(self.live_fill.x)), int(round(self.live_fill.y))),
+                     im.getchannel("A"))
 
     # -- typing schedule ---------------------------------------------------
     def link(self, prev, nxt):

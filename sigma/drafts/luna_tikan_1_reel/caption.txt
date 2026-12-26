@@ -6,8 +6,8 @@ Wan2.2 ning 5B modeli uchun rasmiy yo‘riqnomada kamida 24 GB videokarta xotira
 
 Windows’da tekshirish:
 1. Ctrl + Shift + Esc bosing
-2. “Samaradorlik” (Performance) bo‘limini oching
-3. GPU’ni tanlang va xotirasiga qarang
+2. “Performance” (videoda “Samaradorlik”) bo‘limini oching
+3. GPU’ni tanlang va “Dedicated GPU memory” qatoriga qarang
 
 🔖 Saqlab qo‘ying, dastur yuklashdan oldin kerak bo‘ladi
 📩 “Bepul ekan” deb hammasini yuklab oladigan do‘stingizga yuboring
@@ -15,6 +15,6 @@ Windows’da tekshirish:
 Sizning kompyuteringizda nechta? Izohda yozing 👇
 
 Lunaning ovozi sun’iy intellektda yaratilgan.
-Manba: Wan2.2 rasmiy sahifasi (GitHub)
+Manba: Wan2.2 rasmiy sahifasi (Hugging Face)
 
 #suniyintellekt #videoai #kompyuter #lunavatikan #aiuz

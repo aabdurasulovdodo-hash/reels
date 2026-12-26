@@ -3,8 +3,8 @@
     "t_start": 0,
     "t_end": 3,
     "type": "puzzle",
-    "label": "Bu prompt YOMONMI yoki YAXSHI?",
-    "label_accent": "YOMONMI yoki YAXSHI?",
+    "label": "Bu prompt YOMONMI yoki YAXSHIMI?",
+    "label_accent": "YOMONMI yoki YAXSHIMI?",
     "sentence": "Mijoz “qimmat” dedi. Javob yoz",
     "countdown": 3
   },
@@ -18,15 +18,13 @@
     ],
     "highlight_tone": "error",
     "stamp_text": "Mijoz “qimmat” dedi. Javob yoz",
-    "stamp": "YOMON",
-    "subtitle": "Nomi, narxi, afzalligi aytilmagan"
+    "stamp": "YOMON"
   },
   {
     "t_start": 5.5,
-    "t_end": 11.2,
+    "t_end": 12.9,
     "type": "chat_prompt",
     "headline": "1. YAXSHI prompt mana bunday",
-    "subtitle": "ChatGPT va Claude’ga ham yozsa bo‘ladi",
     "prompt_note": "",
     "prompt_mode": "full",
     "prompt_size": 54,
@@ -35,16 +33,17 @@
       "3 ta qisqa javob",
       "va’da qilma"
     ],
-    "prompt_text": "Mijoz “qimmat” dedi. Mahsulot: [nomi, narxi, afzalliklari]. Xushmuomala, majburlamasdan 3 ta qisqa javob yoz. Men aytmagan chegirma yoki kafolatni va’da qilma."
+    "prompt_text": "Mijoz “qimmat” dedi. Mahsulot: [nomi, narxi, afzalliklari]. Xushmuomala, majburlamasdan 3 ta qisqa javob yoz. Men aytmagan chegirma yoki kafolatni va’da qilma.",
+    "prompt_live": true
   },
   {
-    "t_start": 11.2,
-    "t_end": 15.5,
+    "t_start": 12.9,
+    "t_end": 18.3,
     "type": "chat_answer",
     "answer_style": "chat",
     "answer_chip": "NAMUNA",
     "headline": "Javob shunday chiqishi mumkin",
-    "subtitle": "3 javobdan biri. Namunani o‘zimiz tuzdik",
+    "subtitle": "O‘zimiz tuzdik",
     "answer_lines": [
       "Tushunaman, narx muhim.",
       "Bu sumka charmdan, qo‘lda tikilgan.",
@@ -52,8 +51,8 @@
     ]
   },
   {
-    "t_start": 15.5,
-    "t_end": 18.8,
+    "t_start": 18.3,
+    "t_end": 21.7,
     "type": "puzzle",
     "label": "2. Norozi mijozga",
     "sentence": "Shikoyatga javob yoz",
@@ -62,8 +61,8 @@
     "fixed_at": 0.5
   },
   {
-    "t_start": 18.8,
-    "t_end": 22.1,
+    "t_start": 21.7,
+    "t_end": 25.4,
     "type": "puzzle",
     "label": "3. Foyda hisobi",
     "sentence": "Foydamni hisobla",
@@ -73,8 +72,8 @@
     "reason": "Natijani kalkulyatorda tekshiring"
   },
   {
-    "t_start": 22.1,
-    "t_end": 25.1,
+    "t_start": 25.4,
+    "t_end": 28.3,
     "type": "hook",
     "headline": "Mijozning ismi va telefonini yozmang",
     "highlight": [
@@ -84,8 +83,8 @@
     "subtitle": "AI javobini yuborishdan oldin tekshiring"
   },
   {
-    "t_start": 25.1,
-    "t_end": 27.8,
+    "t_start": 28.3,
+    "t_end": 31.0,
     "type": "cta",
     "headline": "Saqlang va hamkasbingizga yuboring",
     "subtitle": "3 ta to‘liq prompt post matnida"
