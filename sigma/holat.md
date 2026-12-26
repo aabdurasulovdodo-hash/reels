@@ -7,6 +7,10 @@ Oxirgi yangilanish: 2026-12-25 19:47 (Toshkent)
 - Holat: yakun animatsiyasi, muqova va matn tayyor. Eski nom videoda ko‘rinmadi (5 kadr/s + yakunning har kadri). QOLDI: 26-dek 19:47 nashr, havolani egasiga yozish, keyin shu bo‘limni o‘chirish. Maxfiy so‘z maslahati FTC’dan emas, FBI’dan (ic3.gov/PSA/2024/PSA241203) — manbaga qo‘shildi.
 - Tayyor Reel "Begona ovoz" shu sahifaga berildi. Tafsilot: `sigma/EGASIDAN_begona_ovoz.md`. Oxirgi yozuvini almashtirib, 26-dek 19:47 da joylash. Bajarilgach shu bo'lim o'chirilsin.
 
+## EGASIDAN TOPSHIRIQ (25-dek, ochiq): "Luna va Tikan" 1-video
+- Egasi 25-dekabrda videoni ko'rib, "Ha, Sigma'ga ber" dedi (Alfa yozib qo'ydi). Tafsilot: `sigma/EGASIDAN_luna_tikan.md`. Video uch bo'lakda: `sigma/drafts/luna_tikan_1_reel/` (yig'ib, sha256 tekshirilsin).
+- Taklif: 28-dek 19:47; #8 "Mijoz qimmat dedi" keyingi bo'sh kunga suriladi. Joylangach havolani egasiga yozish, keyin shu bo'limni o'chirish.
+
 ## Hisoblagich
 - Nashr qilingan postlar: 5
 - Obunachilar: 20 (2026-12-25 19:50, Windsor)
