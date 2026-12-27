@@ -157,6 +157,13 @@ Yangilangan: 2026-12-26, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 - Gapsiz animatsion Shorts bo‘yicha o‘lchangan ochiq ma'lumot topilmadi (24.12); tanlov o‘z raqamlarimizga tayanadi.
 - Qo‘lli sahnalar orasida erib o‘tish emas, keskin kesish: aks holda qo‘llar ikkilanib ko‘rinadi.
 
+## EGASIDAN SKRINSHOT, 27.12 11:17 (Alfa yozdi; pastdagi raqamlardan yangi)
+
+- **Chaqmoq (c8TrSw6sPWo): 1,2 ming ko'rish**, chiqqaniga ~40 soat. Kechagi 18:40 dagi 15 dan keyin tarqalgan. Kanalning yangi rekordi.
+- Yer-Quyosh 70, soat 20, qulupnay 13, eshik effekti 3, "Oy o'chib qoldi" 2 (ochilgan, 20:25 da). Obunachi 78.
+- YT-Analitik: 18:37 da Chaqmoqning o'rtacha ko'rish foizi, engaged_views va obunaga ta'sirini o'qi, sababini yoz. Bitta video bilan xulosa qilinmasin.
+- Windsor kvotasi 13:00 da yangilanadi, ertalabki eski raqamlarga tayanilmasin.
+
 ## Raqamlar (oxirgi o‘qilgan: 26.12, 18:40)
 
 - 26.12, 18:40: 78 obunachi, kanal hisoblagichi 91 ko‘rish (videolar yig‘indisi 117, mos emas), 5 ochiq video. Jami ko‘rish/layk: ozmL94ZBHQI 68/1; eyiEzg0C53s 18/2; c8TrSw6sPWo (chaqmoq, 1 kunda) 15/0; 00uDfqAv1_8 13/2; 3IvuKRM7vXM 3/1. Izoh yo‘q. ogk8IjXC9og yopiq (to‘g‘ri).
