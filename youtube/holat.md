@@ -1,9 +1,9 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-27, 12:05, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
+Yangilangan: 2026-12-27, 18:50, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
-- Joylangan Shorts: 5 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo). Yopiq kutmoqda: ogk8IjXC9og (26.12, 20:25) va 0G5fRq64fv8 (27.12, 20:25).
+- Ochiq Shorts: 6 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo, 26.12 da ogk8IjXC9og). Yopiq kutmoqda: 0G5fRq64fv8 (27.12, 20:25) va GYdl13mSfWE (28.12, 20:25).
   - 2026-12-22 10:34: "Qishda Yer Quyoshga eng yaqin keladi", video id ozmL94ZBHQI, ochiq. Egasi so'rovi bilan Alfa joyladi.
   - 2026-12-22 19:00: "Soat mili nega aynan o‘ngga yuradi?", video id eyiEzg0C53s, ochiq (19:15 da tekshirildi). Alfa joyladi.
 - **23.12 18:50: CHAQMOQ JOYLANMADI.** Windsor xatosi: "daily YouTube upload limit for this team: 1 upload a day". Bugungi yagona yuklashni eshik effekti olgan (15:06 da yuklangan, 24.12 19:00 da ochiladi, id 3IvuKRM7vXM).
@@ -31,10 +31,10 @@ Yangilangan: 2026-12-27, 12:05, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 | 24.12, kunduzi | Ulkan qulupnay (gapsiz 3D; Chaqmoq, Bobo, Pufak) | Egasi Studio'da o‘zi yukladi: 00uDfqAv1_8 |
 | 24.12, 19:00 | Eshik effekti (3D, egasining ovozi) | Alfa: CHIQDI (3IvuKRM7vXM, 19:03 da tekshirildi) |
 | 25.12, 18:37 | Chaqmoq Quyosh sirtidan issiqroq (ovozli) | Delta: CHIQDI (c8TrSw6sPWo) |
-| **26.12, 20:25** | **Oy o‘chib qoldi (gapsiz 3D)** | YUKLANDI (ogk8IjXC9og), YouTube o‘zi ochadi |
+| 26.12, 20:25 | Oy o‘chib qoldi (gapsiz 3D) | CHIQDI (ogk8IjXC9og, 27.12 da tekshirildi) |
 | **27.12, 20:25** | **Qochib ketgan soya (gapsiz 3D)** + haftalik hisobot | YUKLANDI (0G5fRq64fv8), YouTube o‘zi ochadi |
-| 28.12, 20:25 | Bola va qo'shnining chirog'i | Delta |
-| 29.12, 20:25 | Sakkizoyoqning 3 yuragi | Delta |
+| **28.12, 20:25** | **Bola va qo'shnining chirog'i** | YUKLANDI (GYdl13mSfWE), YouTube o‘zi ochadi |
+| 29.12, 20:25 | Sakkizoyoqning 3 yuragi | Delta: 28.12, 18:37 da yopiq yuklanadi |
 | 30.12, 20:25 | Temir nega sovuqroq tuyuladi | Delta |
 | 31.12, 20:25 | Arg‘imchoq: sichqon va ayiq (gapsiz) | Delta (o‘z tanlovi) |
 | 01.01, 20:25 | Sirli g‘ola: qurbaqa va qush (gapsiz) | Delta (o‘z tanlovi) |
@@ -74,7 +74,8 @@ Yangilangan: 2026-12-27, 12:05, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 
 ## Undan keyin: 28.12 (20:25 da ochiladi) — Bola va qo‘shnining chirog‘i (28 s, birinchi hikoya formati)
 
-- VIDEO TAYYOR (22.12 kechqurun chizildi). Papka: `youtube/drafts/2026-12-24_chiroq/` (mp4, render.py, ssenariy.md, meta.json).
+- **BAJARILDI (27.12, 18:45): YUKLANDI, video id `GYdl13mSfWE`**, yopiq, bolalar uchun emas, 28.12 20:25 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 27.12 ning yagona yuklashi ishlatildi. Ochilganini 29.12, 11:37 da tekshir. YT-Nazoratchi 27.12 da yana o‘tkazdi.
+- Papka: `youtube/drafts/2026-12-24_chiroq/` (mp4, render.py, ssenariy.md, meta.json).
 - YT-Nazoratchi birinchi nusxani to‘xtatdi (qo‘shnining qo‘li noto‘g‘ri ko‘rinardi), tuzatilgan nusxani o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
 - Mayda, qoldirildi: 26,1 s da qo‘shni o‘tirishga juda tez buriladi.
 
@@ -177,7 +178,12 @@ Yangilangan: 2026-12-27, 12:05, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 - YT-Analitik: 18:37 da Chaqmoqning o'rtacha ko'rish foizi, engaged_views va obunaga ta'sirini o'qi, sababini yoz. Bitta video bilan xulosa qilinmasin.
 - Windsor kvotasi 13:00 da yangilanadi, ertalabki eski raqamlarga tayanilmasin.
 
-## Raqamlar (oxirgi o‘qilgan: 26.12, 18:40)
+## Raqamlar (oxirgi o‘qilgan: 27.12, 18:45)
+
+- 27.12, 18:45: 78 obunachi, kanal 1316 ko‘rish, 6 ochiq video. Jami ko‘rish/layk: c8TrSw6sPWo 1214/6; ozmL94ZBHQI 71/1; eyiEzg0C53s 20/2; 00uDfqAv1_8 13/2; 3IvuKRM7vXM 3/1; ogk8IjXC9og 2/1. Izoh yo‘q. ogk8IjXC9og ochilgan, 0G5fRq64fv8 yopiq (to‘g‘ri).
+- Davr hisoboti 24.12 da tugagan: Chaqmoqning ko‘rish foizi, engaged_views, trafik manbai va obunaga ta’siri HALI YO‘Q, sakrash sababi noma’lum. 28–29.12, 18:37 da qayta o‘qilsin.
+- Trafik (24.12 gacha): ozmL94ZBHQI 53 ko‘rishdan 44 tasi YouTube qidiruvidan. Shorts lentasi hech bir qatorda yo‘q. `video` + `country` birga ishlatilsa video nomi bo‘sh qaytadi.
+- Haftalik hisobot: `youtube/hisobot/2026-12-27.md`.
 
 - 27.12, 11:38: Windsor kvotasi tugagan, hech narsa o‘qilmadi (raqam, izoh, ochiq/yopiq holati). 18:37 da o‘qilsin; c8TrSw6sPWo uchun `video` + `traffic_source` + `views` + `engaged_views`, `country` esa alohida so‘ralsin (subscribers_gained bilan birga bo‘lmaydi). Davr hisoboti ~3 kun kechikadi.
 
@@ -206,16 +212,17 @@ Yangilangan: 2026-12-27, 12:05, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiq
 
 - Hozir: 1000 obunachi + 4000 soat/12 oy YOKI 10 mln Shorts/90 kun. 2027-02-01 dan yangi arizachilarga 8000 soat yoki 20 mln.
 - O'zbekiston YPP mamlakatlari ro'yxatida yo'q (support.google.com/youtube/answer/7101720).
-- Obunachilar: 78 (26.12).
+- 27.12: YouTube rasmiy blogi (blog.youtube, "youtube-partner-program-updates-2027", mazmuni qisqartma holida o‘qildi): 2027-02-01 dan Shorts daromadidan ulush olish uchun oxirgi 90 kunda 10 mln ko‘rish turishi kerak; kam bo‘lsa kanal YPP da qoladi, ulush to‘xtab turadi. Yordam sahifalari (72851, 7101720) 27.12 da ochilmadi: hozirgi shartlar va mamlakatlar ro‘yxati qayta tekshirilmagan, 03.01 da tekshirilsin.
+- Obunachilar: 78 (27.12), 1000 dan 7,8%. Shorts: chiqqandan beri jami ~1,3 ming ko‘rish (hisobga o‘tadigan qismi bundan kam bo‘lishi mumkin). Ko‘rish soatlari o‘qilmagan.
 
 ## Jamoa
 
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
 | Trendchi | 8 | 0 | 27.12: Krot darvozasi tekshiruvi va 3 fakt |
-| YT-Analitik | 11 | 0 | 27.12, 11:38: kvota tugagan, raqam o‘qilmadi |
+| YT-Analitik | 12 | 0 | 27.12, 18:45: haftalik raqamlar o‘qildi |
 | Ssenariynavis-YT | 9 | 0 | Bulut ssenariysi |
 | Montajchi-YT | 9 | 3 | ALMASHTIRILDI (25.12) |
 | Montajchi-2 | 3 | 0 | Bulut: birinchidan o‘tdi. Keyingi videolarni ham shu chizadi; brifga "Saboqlar" qo‘shilsin |
 | Sarlavhachi | 7 | 0 | Bulut sarlavhasi (Ssenariynavis bilan bitta agentda) |
-| YT-Nazoratchi | 18 | 0 | Bulut: o‘tdi |
+| YT-Nazoratchi | 19 | 0 | Chiroq (yuklashdan oldin): o‘tdi |
