@@ -1,6 +1,6 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-26, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
+Yangilangan: 2026-12-27, 12:05, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
 - Joylangan Shorts: 5 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo). Yopiq kutmoqda: ogk8IjXC9og (26.12, 20:25) va 0G5fRq64fv8 (27.12, 20:25).
@@ -39,7 +39,8 @@ Yangilangan: 2026-12-26, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 | 31.12, 20:25 | Arg‘imchoq: sichqon va ayiq (gapsiz) | Delta (o‘z tanlovi) |
 | 01.01, 20:25 | Sirli g‘ola: qurbaqa va qush (gapsiz) | Delta (o‘z tanlovi) |
 | 02.01, 20:25 | Kvadrantidlar: uchar yulduz aslida nima (fakt), TAYYOR | Delta (o‘z tanlovi) |
-| 03.01, 20:25 | Shamol va Quyosh yoki gapsiz g‘oya: hali CHIZILMAGAN | Delta (reja) |
+| 03.01, 20:25 | Bulut 500 tonna (fakt), TAYYOR | Delta (o‘z tanlovi) |
+| 04.01, 20:25 | Gapsiz g‘oya yoki "Shamol va Quyosh": hali CHIZILMAGAN | Delta (reja) |
 
 23.12 da Delta qatorlarni bir kunga surdi (egasi tasdiqlagan jadval cheklov sababli bajarilmadi).
 
@@ -105,6 +106,14 @@ Yangilangan: 2026-12-26, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 - Manba: IMO 2027 (cho‘qqi 4-yanvar 08:25 Toshkent vaqti, quyosh chiqqandan keyin), NASA, AMS. "Cho‘qqisi ko‘rinadi" va soatiga aniq son deyilmasin. 04:00–06:15 oralig‘i manbada yo‘q, Toshkent uchun o‘z hisobimiz (ikki agent alohida hisobladi). Izohlarda ham shunday aytilsin.
 - Mayda, qoldirildi: 6,2 s da "o‘tadi" yolg‘iz qatorda; shimoli-sharq ko‘rsatkichi 18,3 s da biroz kech chiqadi.
 
+## 03.01 (20:25 da ochiladi) — Bulut 500 tonna (25 s, fakt): VIDEO TAYYOR
+
+- Papka: `youtube/drafts/2027-01-03_bulut/` (mp4, render.py, ssenariy.md, meta.json). YT-Nazoratchi 27.12 da birinchi nusxani o‘tkazdi, jiddiy kamchilik yo‘q. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi.
+- Eskirmaydi: 02.01 da Kvadrantidlar yuklanmay qolsa, 03.01 da u chiqadi, bulut 04.01 ga suriladi (publish_at ham o‘zgartirilsin).
+- Tanlov sababi: Chaqmoq 1,2 ming ko‘rish oldi, shunga o‘xshash taqqoslash sinaladi. Krot darvozasi o‘xshash Shorts tekshirilmagani uchun qoldirildi.
+- Manba: USGS (1 km³ to‘p-to‘p bulutda ~500 000 kg tomchi, havosiz). Scientific American o‘z misolida ~1000 t deydi: "taxminan" doim aytilsin. "100 ta fil" o‘z hisobimiz (1 fil = 5 t). Izohda "har qanday bulut" deyilmasin.
+- Mayda, qoldirildi: bulutning chap cheti x≈70; bulut 1 km kubni to‘ldirmaydi (sxema); 10,2–12,2 s da tasvir deyarli qimirlamaydi.
+
 ## Belgili nusxalar nazorati (24.12)
 
 - YT-Nazoratchi chiroq va sakkizoyoqning belgili nusxalarini O‘TKAZDI (faqat mayda kamchiliklar).
@@ -127,7 +136,11 @@ Yangilangan: 2026-12-26, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 - 24.12 da Trendchi qo‘shdi (gapsiz hikoyalar): Arg‘imchoq (tanlandi); Sayohatchi esnoq (esnoq pufak bo‘lib qo‘ldan qo‘lga o‘tadi, 25 s); Oxirgi bo‘lak (non bo‘lishish, 28 s). Oxirgi bo‘lak o‘xshash asarlarga tekshirilmagan. Sayohatchi esnoq 25.12 da CHIQARILDI: shunday bolalar kitoblari ko‘p.
 - 25.12 da Trendchi qo‘shdi (gapsiz): Sirli g‘ola (tanlandi, chizildi); Juda yaxshi yashiringan xameleon (topilish uchun o‘zi xol-xol bo‘ladi); Chumolining ulkan bargi (yomg‘irda hammaga soyabon). Oxirgi ikkisi chizishdan oldin o‘xshash asarlarga chuqurroq tekshirilsin.
 - 26.12 da Trendchi qo‘shdi (gapsiz): Krot darvozasi (tipratikanning to‘pi inlardan otilib chiqaveradi, pastda krotlar futbol o‘ynayapti; 15–18 s, tavsiya etilgan; "Strike" 2018 filmiga o‘xshamasin); Kal momaqaymoq (qo‘y jun beradi, bahorda dala junli gullarga to‘ladi; 20 s; Knister "A Promise Is a Promise" bilan solishtirilsin). Paypoqning jufti: o‘xshash kitoblar ko‘p, chuqur tekshirilmaguncha chizilmasin.
-- Reja: 27.12, 11:37 ishida 03.01 uchun Krot darvozasi (gapsiz, 15–18 s, qisqa uzunlik sinovi) yoki "Shamol va Quyosh"; o‘xshash asarlar avval tekshirilsin
+- 27.12 da Trendchi tekshirdi, Krot darvozasi: O‘ZGARTIRIB MUMKIN (ishonch o‘rtacha). Avval YouTube Short Fs7Tr0Wj4mo ("The Hole That Shoots Out Balls!") mazmuni aniqlansin: yechimi bir xil bo‘lsa, chizilmasin. Rebecca Cobb "The Something" kitobidan farq qilsin: bola va it yo‘q, daraxt yo‘q; to‘p har safar boshqa indan chiqadi; oxirida tipratikan darvozabon yoki hakam.
+- 27.12 da Trendchi qo‘shdi (fakt, manbalari ochilgan):
+  - Jirafaning bo‘ynida ham 7 ta suyak, odamdagidek (pbs.org, Giraffe Anatomy 101): "hamma sutemizuvchilarda" deyilmasin (yalqovlarda boshqacha)
+  - Akulalar avlodi daraxtlardan qadimiyroq (Smithsonian, 2022-07-29; sanalar LiveScience: ~400 va ~385–390 mln yil): "bugungi akulalar" ham, "450 mln" ham deyilmasin
+- Reja: 28.12, 11:37 ishida 04.01 uchun gapsiz g‘oya (Kal momaqaymoq yoki Krot darvozasi, avval o‘xshash asarlar tekshirilsin) yoki "Shamol va Quyosh"
 - Bolalar: Sayyoralarni sanaymiz; Qaysi hayvonning izi
 - Chiqarildi: Yoriq ko‘za (muallifi noaniq, erkin foydalanish tasdiqlanmadi)
 
@@ -166,6 +179,8 @@ Yangilangan: 2026-12-26, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 
 ## Raqamlar (oxirgi o‘qilgan: 26.12, 18:40)
 
+- 27.12, 11:38: Windsor kvotasi tugagan, hech narsa o‘qilmadi (raqam, izoh, ochiq/yopiq holati). 18:37 da o‘qilsin; c8TrSw6sPWo uchun `video` + `traffic_source` + `views` + `engaged_views`, `country` esa alohida so‘ralsin (subscribers_gained bilan birga bo‘lmaydi). Davr hisoboti ~3 kun kechikadi.
+
 - 26.12, 18:40: 78 obunachi, kanal hisoblagichi 91 ko‘rish (videolar yig‘indisi 117, mos emas), 5 ochiq video. Jami ko‘rish/layk: ozmL94ZBHQI 68/1; eyiEzg0C53s 18/2; c8TrSw6sPWo (chaqmoq, 1 kunda) 15/0; 00uDfqAv1_8 13/2; 3IvuKRM7vXM 3/1. Izoh yo‘q. ogk8IjXC9og yopiq (to‘g‘ri).
 - Davr hisoboti 23.12 da tugagan: ozmL94ZBHQI 23.12 da 12 ko‘rish, 2 engaged, 51%; 00uDfqAv1_8 5 ko‘rish, 184%. Yangi obunachi 0. Xulosa uchun raqam kam.
 
@@ -197,10 +212,10 @@ Yangilangan: 2026-12-26, 18:45, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
-| Trendchi | 7 | 0 | Kvadrantidlar faktlari va 3 gapsiz g‘oya |
-| YT-Analitik | 10 | 0 | 26.12, 18:40: raqamlar o‘qildi |
-| Ssenariynavis-YT | 8 | 0 | Kvadrantidlar ssenariysi |
+| Trendchi | 8 | 0 | 27.12: Krot darvozasi tekshiruvi va 3 fakt |
+| YT-Analitik | 11 | 0 | 27.12, 11:38: kvota tugagan, raqam o‘qilmadi |
+| Ssenariynavis-YT | 9 | 0 | Bulut ssenariysi |
 | Montajchi-YT | 9 | 3 | ALMASHTIRILDI (25.12) |
-| Montajchi-2 | 2 | 0 | Kvadrantidlar: birinchidan o‘tdi. Keyingi videolarni ham shu chizadi; brifga "Saboqlar" qo‘shilsin |
-| Sarlavhachi | 6 | 0 | Kvadrantidlar sarlavhasi (Ssenariynavis bilan bitta agentda) |
-| YT-Nazoratchi | 17 | 0 | Qochib ketgan soya: yuklashdan oldin o‘tdi |
+| Montajchi-2 | 3 | 0 | Bulut: birinchidan o‘tdi. Keyingi videolarni ham shu chizadi; brifga "Saboqlar" qo‘shilsin |
+| Sarlavhachi | 7 | 0 | Bulut sarlavhasi (Ssenariynavis bilan bitta agentda) |
+| YT-Nazoratchi | 18 | 0 | Bulut: o‘tdi |
