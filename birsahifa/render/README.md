@@ -57,3 +57,8 @@ Files: `sdf.cpp` (3-D renderer, auto-compiled with g++ into /tmp), `engine.py` (
 * T frames: pedal (`press` = boot hits the brake) | lock (`press` = door knob drops, red light). lap + `"hands": 1` = close view of both hands, track `lamp` 0..1 = light on them.
 * T shot options: `"soot": 1` = his hands are black with soot (parts 3-5); `"still": 1` = the car stands (use phase .94 for good light); `"brake"`: second when it starts to stop. Tracks: bow (he lowers his head), dive (both lean forward).
 * `sound_ovozli.py script.json voice.wav out.wav --sirli [--stems]`: atmosphere for MANZIL 2-5, parameters in script `"sirli"` (see the head of `sound_sirli.py`); prints the measurements. Extra sfx: dial, brake, lock, knock, key, door.
+
+## Added 2026-12-27, 4th part of MANZIL (`sets6.py`)
+* H: the driver's house. `frame`: yard (whole house, lit window, no smoke; tracks lights = headlights, hush = darker) | flue (chimney mouth from above, `what` brush | rag | shut, `day`: 1 = the usta's memory, track put 0..1 = rag pushed in) | stove (fire behind the iron door) | door (`knock` [times], track put 1 = fist at the door, 0 = gone).
+* T pedal + `"gas": 1` = right pedal. K + `"caller": "tez"` = call to 103.
+* Caption y: rear / yard 1380, flue 1400-1450, stove 1450.

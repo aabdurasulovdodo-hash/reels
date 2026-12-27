@@ -41,3 +41,22 @@ Zarba va ko‘tarilishlar birorta so‘zni yopmaydi. Jimlikda daraja -140 dB dan
 | Deyarli to‘liq jimlik («Kimsiz?!» oldidan) | 24,5-25,0 |
 | 2-zarba («o‘sha uyda edim» dan keyin) | ko‘tarilish 32,20-32,47; jimlik 32,49-32,67; zarba 32,67: cho‘qqi -9,5 dB, 68% 120-400 Hz |
 Torlar va yurak urishi vaqtlari: `drafts/2026-12-27_manzil_3/script.json`, `"sirli"` (`swell`, `heart`). Zarbalar so‘zni yopmaydi. O‘lchandi, eshitilmadi.
+
+## 4-qism (27.12, 41,87 s)
+| O‘lchov | Qiymat |
+|---|---|
+| Umumiy | -16,1 LUFS, true peak -3,6 dB |
+| Ovoz fondan baland, 25 ta gapning eng kami | 19,0 dB (talab 14) |
+| Har 0,2 s oynada | eng kami 15,0; o‘rtachasi 24,6 dB |
+| Fon spektri | 20-120 Hz -3,8; 120-400 Hz -2,9; 400-1500 Hz -11,9; 1,5 kHz dan yuqori -39,5 dB |
+| 1,5 kHz dan yuqori, eng baland 0,2 s | -55,2 dB (ovoz -21,9 dB) |
+
+| Effekt | Vaqti, s |
+|---|---|
+| Deyarli bo‘sh joylar (fon -50 dB atrofida) | 5,0-9,0; 17,5-22,5 |
+| Torlar ko‘tarilishi | 0,10-4,42; 8,20-12,73; 13,48-17,38; 22,09-25,64; 29,48-33,78 |
+| Yurak urishi | 13,38-17,48; 29,68-33,78 (72→82; 80→85 zarba/daqiqa) |
+| 1-zarba («Olishni unutibman» dan keyin) | ko‘tarilish 12,67-12,90; jimlik 12,92-13,05; zarba 13,05: cho‘qqi -10,6 dB (ovozniki -3,6), 66% 120-400 Hz |
+| Eshik taqillashi (bo‘g‘iq, ikki marta) | 35,2; 36,1 |
+| 2-zarba («Hech kim ochmadi» dan keyin) | ko‘tarilish 38,31-38,58; jimlik 38,60-38,76; zarba 38,76: cho‘qqi -9,7 dB, 68% 120-400 Hz |
+Zarbalar so‘zni yopmaydi. O‘lchandi, eshitilmadi.

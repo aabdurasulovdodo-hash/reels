@@ -40,16 +40,16 @@ def smooth_(a, b, x): u = np.clip((x - a) / (b - a), 0, 1); return (u * u * (3 -
 BOOT = mat('#2f1c12', 7, .45, .06, a=1.6, b=.03, sheen=.12); RUB = mat('#2c2f38', 0, .55, .06); MATT = mat('#252833', 8, .9, .02, a=1.4, b=.02, c=1)
 def f_pedal(s, t, i):
     """`press`: second when the boot hits the brake"""
-    pr = smooth(0, .16, t - s.shot.get('press', .4)); T0 = s.A; j = s.jig(.6) + V(0, -.10, .06) * math.exp(-max(0, t - s.shot.get('press', .4) - .1) / .12) * (pr > .5); cam = Cam(V(-5.6 + .4 * s.p, 2.3, 2.9 - .2 * s.p) + j, V(.0, 1.0, .10) + j * .6, 34); f = np.zeros((H, W, 3), F32); f[:] = lin('#070a12').astype(F32); a = sweep(s.T)
+    pr = smooth(0, .16, t - s.shot.get('press', .4)); T0 = s.A; j = s.jig(.6) + V(0, -.10, .06) * math.exp(-max(0, t - s.shot.get('press', .4) - .1) / .12) * (pr > .5); cam = Cam(V(-5.6 + .4 * s.p, 2.3, 2.9 - .2 * s.p) + j, V(.85 * s.shot.get('gas', 0), 1.0, .10) + j * .6, 34); f = np.zeros((H, W, 3), F32); f[:] = lin('#070a12').astype(F32); a = sweep(s.T)
     sc = Scene(); sc.ambient((.050, .060, .100), (.022, .022, .028)); sc.light((-4.2, 4.4, 1.6), '#ffb566', 1.1 + .9 * a, ks=8, ref=4.6); sc.light((-2.0, 2.2, -2.4), '#7f9ff0', 1.3, ref=4, shadow=0); sc.light((1.5, 3.4, -1.2), '#6fd6ff', .9, ref=2.2, shadow=0)
     sc.group(); sc.box((0, -.55, .8), (5, .25, 3.4), .1, MATT); sc.group(); sc.box((0, 1.2, -2.35), (5, 2.6, .3), .3, MATT, rot=Rx(-.35))
-    ang = -.62 - .30 * pr   # brake pedal hangs from above, gas pedal stands to the right
-    sc.push(T(-.35, 1.0, -.55 - .55 * pr) @ Rx(ang)); sc.group(); sc.box((0, 0, 0), (.58, .40, .07), .06, RUB)
+    gs = s.shot.get('gas', 0); pg = pr if gs else 0.; pr_ = 0. if gs else pr; ang = -.62 - .30 * pr_   # brake pedal hangs from above, gas pedal stands to the right
+    sc.push(T(-.35, 1.0, -.55 - .55 * pr_) @ Rx(ang)); sc.group(); sc.box((0, 0, 0), (.58, .40, .07), .06, RUB)
     for q in range(5): sc.box((0, -.28 + .14 * q, .075), (.50, .030, .03), .015, mat('#2b2e37', 0, .6, .05))
     sc.group(); sc.box((0, 0, 0), (.62, .44, .05), .06, STEEL); sc.cone((0, .2, -.1), (.1, 2.6, -.9), .10, .10, RUB); sc.pop()
-    sc.group(); sc.box((1.25, .55, -.75), (.27, .78, .07), .06, RUB, rot=Rx(-.55)); 
+    sc.push(T(0, -.10 * pg, -.22 * pg)); sc.group(); sc.box((1.25, .55, -.75), (.27, .78, .07), .06, RUB, rot=Rx(-.55)); 
     for q in range(6): sc.box((1.25, .10 + .17 * q, -.42 - .105 * q), (.21, .025, .03), .015, mat('#2b2e37', 0, .6, .05), rot=Rx(-.55))
-    up = 1 - pr; B = T(-.30 + .55 * (1 - smooth(-.32, 0, t - s.shot.get('press', .4))), .92 + .42 * up, .34 + .30 * up - .50 * pr) @ Ry(-.10) @ Rx(-.55 + .10 * up); sc.push(B)   # toe towards -z
+    sc.pop(); gas = s.shot.get('gas', 0); up = 1 - pr; B = T((1.22 if gas else -.30) + (-.35 if gas else .55) * (1 - smooth(-.32, 0, t - s.shot.get('press', .4))), .92 + .42 * up, .34 + .30 * up - .50 * pr) @ Ry(-.10) @ Rx(-.55 + .10 * up); sc.push(B)   # toe towards -z
     sc.group(); sc.ell((0, 0, 0), (.40, .27, .56), BOOT); sc.ell((0, .02, .80), (.36, .34, .52), BOOT, .28); sc.cone((0, .15, .95), (0, 1.35, 1.25), .36, .40, BOOT, .20)
     sc.group(); sc.box((0, -.25, .38), (.33, .055, .90), .05, mat('#0c0c0f', 0, .6, .05)); 
     for q in range(3): sc.group(); sc.cone((-.17, .24 + .10 * q, .28 + .20 * q), (.17, .25 + .10 * q, .32 + .20 * q), .028, .028, mat('#0c0c0f', 0, .7, .03))
