@@ -48,7 +48,7 @@ texts = [
  tx('Yashirincha *xotinimga*\nqo‘ng‘iroq qildim.', c4 + .06, c5 - .02, size=66, y=1385), tx('Ko‘tarmadi.', S('p8'), c6 - .02, size=88, y=1420), tx('Yana.', S('p9'), c7 - .02, size=92), tx('*KO‘TARMADI.*', S('p10'), c8 - .02, size=88, y=1420), tx('U *doim* ko‘taradi.', S('p11'), c9 - .02, size=80),
  tx('Chiroq ostidan\no‘tdik.', c9 + .1, c10 - .02, size=80), tx('Uning *qo‘llarini*\nko‘rdim.', c10 + .06, S('p14'), size=80), tx('*QOP-QORA.*', S('p14'), c11 - .02, size=100),
  tx('Tormozni bosdim.', S('p15'), c12 - .02, size=80), tx('Eshiklarni\n*qulfladim.*', S('p16'), c13 - .02, size=84), tx('*«KIMSIZ?!»*', S('p17'), c14 - .02, size=110), tx('U boshini egdi.', S('p18'), c15, size=80),
- tx('«Men...', S('p19'), S('p20'), size=92), tx('men bugun\no‘sha uyda *EDIM.»*', S('p20'), YE - .02, size=78), tx('*Davomi ertaga,* 20:27', YE + .55, DUR, y=1030, size=64)]
+ tx('«Men...', S('p19'), S('p20'), size=92), tx('men bugun\no‘sha uyda *EDIM.»*', S('p20'), YE - .02, size=78), tx('*Davomi ertaga,* 20:25', YE + .55, DUR, y=1030, size=64)]
 a = lambda n, d=0.: round(s_(n) + d, 2); z = lambda n, d=0.: round(e_(n) + d, 2)
 badges = [dict(kind='sub', start=a('p8', -.1), end=a('p8', 1.95)), dict(kind='like', start=a('p11', -.05), end=a('p11', 1.65))]
 end = dict(start=round(YE + .15, 2), y=1270); pr = end['start'] + 1.05
