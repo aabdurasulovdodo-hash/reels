@@ -1,52 +1,50 @@
 [
   {
     "t_start": 0,
-    "t_end": 3,
+    "t_end": 2.3,
     "type": "puzzle",
     "label": "Buni AI yozganmi yoki odam?",
-    "sentence": "We the People of the United States, in Order to form a more perfect Union…"
+    "sentence": "We the People…"
   },
   {
-    "t_start": 3,
-    "t_end": 5,
+    "t_start": 2.3,
+    "t_end": 4.6,
     "type": "puzzle",
     "label": "Odam yozgan!",
-    "sentence": "We the People of the United States, in Order to form a more perfect Union…",
+    "sentence": "We the People…",
     "fixed": "1787-yil, AQSh Konstitutsiyasi"
   },
   {
-    "t_start": 5,
-    "t_end": 8,
+    "t_start": 4.6,
+    "t_end": 8.1,
     "type": "hook",
-    "headline": "GPTZero Konstitutsiyaning bir qismini “AI yozgan bo‘lsa kerak” dedi",
+    "headline": "GPTZero bir qismini “ehtimol AI” dedi",
     "highlight": [
-      "AI",
-      "yozgan",
-      "bo‘lsa",
-      "kerak"
+      "ehtimol",
+      "AI"
     ],
-    "subtitle": "2023-yilgi holat. Manba: Ars Technica",
+    "subtitle": "Ars Technica, 2023",
     "highlight_tone": "error",
     "stamp": "AI",
-    "stamp_title": "AQSh Konstitutsiyasi, 1787"
+    "stamp_title": "AQSh Konstitutsiyasi"
   },
   {
-    "t_start": 8,
-    "t_end": 10.5,
+    "t_start": 8.1,
+    "t_end": 10.4,
     "type": "hook",
     "headline": "OpenAI o‘z detektorini yopdi",
     "highlight": [
       "yopdi"
     ],
-    "subtitle": "2023-yil 20-iyul. Sabab: aniqligi past"
+    "subtitle": "2023-yil. Sabab: aniqligi past"
   },
   {
-    "t_start": 10.5,
+    "t_start": 10.4,
     "t_end": 14,
     "type": "puzzle",
     "label": "OpenAI’ning o‘z ma’lumoti",
-    "sentence": "AI matnlarining atigi 26 foizini topgan",
-    "fixed": "Odam matnlarining 9 foizini “AI” degan",
+    "sentence": "AI matnlaridan topilgani",
+    "fixed": "odam matnlaridan xato “AI” deyilgani",
     "sentence_stat": 26,
     "sentence_tone": "neutral",
     "fixed_stat": 9,
@@ -55,41 +53,41 @@
   },
   {
     "t_start": 14,
-    "t_end": 16.5,
+    "t_end": 16.7,
     "type": "puzzle",
-    "label": "Qanchasini “AI” deyishdi?",
-    "sentence": "Ona tili ingliz bo‘lmaganlar yozgan 91 ta inglizcha insho"
+    "label": "Detektorlar qanchasini “AI” dedi?",
+    "sentence": "Ona tili ingliz bo‘lmaganlarning 91 inshosi"
   },
   {
-    "t_start": 16.5,
-    "t_end": 19.5,
+    "t_start": 16.7,
+    "t_end": 20.4,
     "type": "puzzle",
     "label": "2023-yilgi tadqiqot",
-    "sentence": "Ona tili ingliz bo‘lmaganlar yozgan 91 ta inglizcha insho",
-    "fixed": "O‘rtacha 61 foizini xato “AI” degan",
-    "reason": "7 ta detektor. Manba: Patterns jurnali",
+    "sentence": "91 insho, 7 detektor",
+    "fixed": "xato “AI” deyilgan (o‘rtacha)",
+    "reason": "Manba: Patterns",
     "fixed_stat": 61,
     "fixed_tone": "error"
   },
   {
-    "t_start": 19.5,
-    "t_end": 22,
+    "t_start": 20.4,
+    "t_end": 22.7,
     "type": "tip",
     "headline": "1. Boshidan Google Docs’da yozing",
-    "subtitle": "Versiyalar tarixi yozish jarayonini ko‘rsatadi"
+    "subtitle": "Versiyalar tarixi saqlanadi"
   },
   {
-    "t_start": 22,
-    "t_end": 24.5,
+    "t_start": 22.7,
+    "t_end": 24.9,
     "type": "tip",
     "headline": "2. Qoralamalarni saqlang",
-    "subtitle": "AI ishlatgan bo‘lsangiz, ochiq ayting"
+    "subtitle": "AI ishlatdingizmi? Ochiq ayting"
   },
   {
-    "t_start": 24.5,
+    "t_start": 24.9,
     "t_end": 27,
     "type": "cta",
     "headline": "Talaba do‘stingizga yuboring",
-    "subtitle": "Detektor natijasining o‘zi isbot emas"
+    "subtitle": "Detektorning o‘zi isbot emas"
   }
 ]

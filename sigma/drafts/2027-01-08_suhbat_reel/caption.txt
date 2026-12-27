@@ -1,0 +1,30 @@
+HR: “O‘zingiz haqingizda gapiring”. Nima deysiz? 👇
+
+❌ YOMON: “2001-yilda tug‘ilganman...”
+Bu savol butun hayotingiz haqida emas.
+
+✅ Uchta qism yetadi:
+1. Hozir: nima ish qilasiz yoki nimani o‘qiyapsiz
+2. Avval: shu ishga aloqador tajriba va ko‘nikma
+3. Maqsad: nega aynan shu ish
+
+Suhbatdan oldin AI bilan mashq qiling. gemini.google.com saytiga kiring, promptni nusxalang va [qavs] ichini o‘zingizga moslang:
+
+Sen HR mutaxassisisan, men [sotuvchi] lavozimi uchun suhbatga keldim. Menga bitta savol ber: “O‘zingiz haqingizda gapiring”. Keyin to‘xta va javobimni kut. Javobimni uch qism bo‘yicha bahola: hozir nima qilaman, avval nima qilganman, nega aynan shu ish. Har bir qism bor yoki yo‘qligini yoz va bitta eng muhim kamchilikni ayt. Javobni mening o‘rnimga yozma, qayta urinib ko‘rishimni so‘ra. Men aytmagan tajribani o‘ylab topma. Oddiy o‘zbek tilida yoz.
+
+Namuna (o‘zingizning rost ma’lumotingiz bilan almashtiring):
+“Hozir kiyim do‘konida sotuvchiman. Avval kassir bo‘lib ishlaganman, mijozlar bilan gaplashishni o‘rganganman. Endi kattaroq jamoada ishlamoqchiman, shuning uchun sizning vakansiyangizga ariza topshirdim.”
+
+⏱ Javobni ovoz chiqarib ayting va vaqtni o‘lchang: 60–90 soniya yetadi. So‘zma-so‘z yodlamang, tabiiy gapiring.
+
+🔒 Bo‘lmagan tajribani qo‘shmang. Telefon, pasport raqami, manzil va ishxona sirlarini AI’ga yozmang.
+
+⚠️ AI ham xato qiladi: bahosi maslahat, HR qarori emas. Gemini’dan bepul foydalansa bo‘ladi, lekin limiti bor. Videodagi javoblar — namuna, ularni o‘zimiz tuzdik. Sizda boshqacha chiqadi.
+
+Manba: Brandeis va Tufts universitetlarining karyera maslahatlari (brandeis.edu, tufts.edu).
+
+📌 Saqlab qo‘ying, suhbat oldidan kerak bo‘ladi
+📤 Ish izlayotgan do‘stingizga yuboring
+💬 Keyingi mavzu nima bo‘lsin? Izohda yozing
+
+#suniyintellekt #ishsuhbati #gemini #prompt #aiuz

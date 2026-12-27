@@ -1,0 +1,87 @@
+[
+  {
+    "t_start": 0,
+    "t_end": 3.0,
+    "type": "puzzle",
+    "label": "HR so‘radi. Nima deysiz?",
+    "label_accent": "Nima deysiz?",
+    "sentence": "“O‘zingiz haqingizda gapiring”",
+    "countdown": 3
+  },
+  {
+    "t_start": 3.0,
+    "t_end": 5.5,
+    "type": "hook",
+    "headline": "Bunday boshlamang",
+    "highlight": ["boshlamang"],
+    "highlight_tone": "error",
+    "stamp_text": "“2001-yilda tug‘ilganman...”",
+    "stamp": "YOMON",
+    "subtitle": "Butun hayotingizni so‘ramayapti"
+  },
+  {
+    "t_start": 5.5,
+    "t_end": 7.5,
+    "type": "hook",
+    "headline": "Hozir → Avval → Maqsad",
+    "highlight": ["Maqsad"],
+    "subtitle": "Uchta qism yetadi"
+  },
+  {
+    "t_start": 7.5,
+    "t_end": 15.0,
+    "type": "chat_prompt",
+    "headline": "Gemini’ga shunday yozing",
+    "subtitle": "Bepul, limiti bor",
+    "prompt_note": "",
+    "prompt_mode": "full",
+    "prompt_size": 56,
+    "prompt_live": true,
+    "prompt_highlight": [
+      "Sen HR’san",
+      "javobimni kut",
+      "hozir, avval, maqsad",
+      "Tajriba o‘ylab topma"
+    ],
+    "prompt_text": "Sen HR’san. Lavozim: sotuvchi. “O‘zingiz haqingizda gapiring” deb so‘ra, javobimni kut. Keyin bahola: hozir, avval, maqsad. Tajriba o‘ylab topma."
+  },
+  {
+    "t_start": 15.0,
+    "t_end": 18.0,
+    "type": "puzzle",
+    "label": "Namuna. Nima yetishmaydi?",
+    "label_accent": "Nima yetishmaydi?",
+    "sentence": "Hozir do‘konda\nishlayman.\nAvval kassir edim."
+  },
+  {
+    "t_start": 18.0,
+    "t_end": 21.8,
+    "type": "chat_answer",
+    "answer_style": "chat",
+    "answer_chip": "NAMUNA",
+    "answer_size": 92,
+    "headline": "Taxminiy javob",
+    "answer_lines": [
+      "Hozir: bor",
+      "Avval: bor",
+      "Maqsad: yo‘q",
+      "Nega shu ish?"
+    ]
+  },
+  {
+    "t_start": 21.8,
+    "t_end": 24.1,
+    "type": "hook",
+    "headline": "Tajribani o‘ylab topmang",
+    "highlight": ["topmang"],
+    "highlight_tone": "error",
+    "subtitle": "Telefon, pasport raqamini yozmang"
+  },
+  {
+    "t_start": 24.1,
+    "t_end": 27.0,
+    "type": "cta",
+    "headline": "Ish izlayotgan do‘stingizga yuboring",
+    "subtitle": "To‘liq prompt post matnida"
+  }
+]
