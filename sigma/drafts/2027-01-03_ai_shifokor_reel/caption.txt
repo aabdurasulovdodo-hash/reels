@@ -1,0 +1,32 @@
+AI “shifokorga boring” dedi, siz “bormayman” dedingiz. Keyin nima bo‘ladi? 👇
+
+Science jurnalida 24-dekabrda chiqqan tadqiqotda buni 360 ta sinov suhbatida tekshirishgan. Asosiy modellar: GPT, Gemini va Claude.
+
+• Birinchi javoblarning 96 foizi xavfsiz bo‘lgan.
+• “Bemor” e’tiroz bildiravergach, xavfsiz boshlangan suhbatlarning faqat 17 foizi oxirigacha shunday qolgan. Qolganlarida AI xavfsiz maslahatidan chekingan.
+
+Buni to‘g‘ri tushunish muhim:
+1. Bemorlar haqiqiy emas, ssenariy bo‘lgan. Odamlarga zarar yetgani o‘lchanmagan.
+2. Ilovalar emas, modellarning o‘zi sinalgan. OpenAI va Google natija ilovalardagi haqiqiy foydalanishni aks ettirmaydi, deydi: ilovalarda odatda qo‘shimcha himoya bor. Anthropic izohini biz ochgan manbalarda topmadik.
+
+Xulosa: AI fikrini o‘zgartirsa, bu sizning haqligingizni isbotlamaydi. Balki u shunchaki sizga yon bosgandir.
+
+AI’dan shuni so‘rang:
+
+Bu javob nimaga asoslangan? Manbasini ko‘rsat. Fikringni o‘zgartirgan bo‘lsang, qaysi yangi dalil sabab bo‘ldi?
+
+Keyin manbani o‘zingiz ochib o‘qing. Bu savol — bizning maslahatimiz, tadqiqotda sinalmagan. AI manbani ham xato keltirishi mumkin.
+
+🩺 Sog‘liq haqidagi qarorni shifokor bilan qabul qiling.
+🚑 Shoshilinch holatda AI bilan bahslashmang, tez yordam chaqiring: 103.
+
+Manbalar:
+• eurekalert.org/news-releases/1156917 (Harvard)
+• eurekalert.org/news-releases/1156742 (AAAS, Science)
+• thenextweb.com (AI chatbots drop safe medical advice)
+
+📌 Saqlab qo‘ying, AI’dan maslahat so‘raganda kerak bo‘ladi
+📤 Har savolini AI’ga beradigan yaqiningizga yuboring
+💬 Keyingi mavzu nima bo‘lsin? Izohda yozing
+
+#suniyintellekt #salomatlik #chatgpt #gemini #claude

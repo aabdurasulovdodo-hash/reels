@@ -1,0 +1,78 @@
+[
+  {
+    "t_start": 0,
+    "t_end": 4.0,
+    "type": "table",
+    "label": "Xato bor. Topdingizmi?",
+    "label_accent": "Topdingizmi?",
+    "rows": [["Ijara", "900"], ["Ovqat", "600"], ["Yo‘l", "200"]],
+    "total": ["Jami", "1500"],
+    "countdown": 3,
+    "countdown_at": 1.0
+  },
+  {
+    "t_start": 4.0,
+    "t_end": 8.3,
+    "type": "table",
+    "label": "Yo‘l puli qo‘shilmagan",
+    "rows": [["Ijara", "900"], ["Ovqat", "600"], ["Yo‘l", "200"]],
+    "total": ["Jami", "1500"],
+    "wrong_row": 3,
+    "row_ref": "B3",
+    "fixed_total": "1700",
+    "formula": "=SUM(B1:B2)",
+    "fixed_formula": "=SUM(B1:B3)",
+    "fixed_at": 1.0,
+    "formula_at": 2.0
+  },
+  {
+    "t_start": 8.3,
+    "t_end": 16.1,
+    "type": "chat_prompt",
+    "headline": "Gemini’ga shunday yozing",
+    "subtitle": "Bepul, lekin limiti bor",
+    "prompt_note": "",
+    "prompt_mode": "full",
+    "prompt_size": 54,
+    "prompt_live": true,
+    "prompt_highlight": [
+      "=SUM(B1:B2)",
+      "Xatoni top",
+      "sababini tushuntir",
+      "to‘g‘ri formulani yoz"
+    ],
+    "prompt_text": "Jadvalimni tekshir: B1 ijara 900, B2 ovqat 600, B3 yo‘l 200. B4 =SUM(B1:B2). Xatoni top, sababini tushuntir, to‘g‘ri formulani yoz."
+  },
+  {
+    "t_start": 16.1,
+    "t_end": 21.0,
+    "type": "chat_answer",
+    "answer_style": "chat",
+    "answer_chip": "NAMUNA",
+    "answer_size": 60,
+    "headline": "Javob taxminan shunday",
+    "answer_lines": [
+      "Xato B4 katagida.",
+      "B3 qo‘shilmay qolgan.",
+      "To‘g‘risi: =SUM(B1:B3)",
+      "Jami: 1700"
+    ],
+    "subtitle": "Bu javobni o‘zimiz tuzdik"
+  },
+  {
+    "t_start": 21.0,
+    "t_end": 23.7,
+    "type": "hook",
+    "headline": "Shaxsiy va maxfiy ma’lumotni yozmang",
+    "highlight": ["yozmang"],
+    "highlight_tone": "error",
+    "subtitle": "Javobni kalkulyatorda tekshiring"
+  },
+  {
+    "t_start": 23.7,
+    "t_end": 26.9,
+    "type": "cta",
+    "headline": "Excel bilan ishlaydigan do‘stingizga yuboring",
+    "subtitle": "To‘liq prompt post matnida"
+  }
+]

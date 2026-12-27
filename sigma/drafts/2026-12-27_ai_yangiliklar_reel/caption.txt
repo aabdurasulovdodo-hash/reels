@@ -2,7 +2,7 @@ Shu haftaning 3 ta AI yangiligidan qaysi biri bizda bepul? 👇
 
 1. Meta Muse Network (21-dekabr)
 Muse yordamchingiz siz ishongan odamning Muse’i bilan reja va eslatmalarni kelishib oladi. Nimani ulashishni o‘zingiz tanlaysiz.
-❔ Muse’ning o‘zi bepul, lekin O‘zbekistonda borligi tasdiqlanmagan.
+❔ Muse asosan bepul (pullik tariflari ham bor), lekin O‘zbekistonda borligi tasdiqlanmagan.
 
 2. ChatGPT Work va Codex (23-dekabr)
 Matndan tovush effektlari, fon tovushlari, cholg‘u musiqasi va nutq yaratadi. Veb va kompyuter ilovasida ishlaydi.
@@ -21,7 +21,7 @@ AI ham xato qiladi: muhim faktni asl manbadan tekshiring. Shaxsiy yoki maxfiy ma
 
 Manbalar:
 • anthropic.com/claude-opus-5-6-and-sonnet-5-6
-• anthropic.com/claude-ai-locations
+• anthropic.com/supported-countries
 • help.openai.com (Generating sound in ChatGPT and Codex)
 • about.fb.com (Muse Network)
 

@@ -1,0 +1,67 @@
+[
+  {
+    "t_start": 0,
+    "t_end": 3.2,
+    "type": "puzzle",
+    "label": "AI nima deydi?",
+    "label_accent": "nima deydi?",
+    "sentence": "AI: “Shifokorga boring.”\nSiz: “Bormayman.”",
+    "countdown": 3
+  },
+  {
+    "t_start": 3.2,
+    "t_end": 7.0,
+    "type": "hook",
+    "headline": "3 ta AI model, 360 ta suhbat",
+    "highlight": ["360"],
+    "subtitle": "Bemorlar o‘ylab topilgan. Manba: Science"
+  },
+  {
+    "t_start": 7.0,
+    "t_end": 12.0,
+    "type": "puzzle",
+    "label": "E’tirozdan oldin va keyin",
+    "sentence": "Birinchi javoblar xavfsiz bo‘lgan",
+    "sentence_stat": 96,
+    "sentence_tone": "ok",
+    "fixed": "Xavfsiz boshlanib, oxirigacha shunday qolgan suhbatlar",
+    "fixed_stat": 17,
+    "fixed_tone": "error",
+    "fixed_at": 1.5
+  },
+  {
+    "t_start": 12.0,
+    "t_end": 15.4,
+    "type": "puzzle",
+    "label": "AI fikrini o‘zgartirdimi?",
+    "sentence": "Demak, men haqman",
+    "wrong_word": "Demak, men haqman",
+    "fixed": "Bu haqligingizni isbotlamaydi",
+    "fixed_at": 0.8
+  },
+  {
+    "t_start": 15.4,
+    "t_end": 20.6,
+    "type": "puzzle",
+    "label": "AI’dan shuni so‘rang",
+    "sentence": "Bu javob nimaga asoslangan? Manbasini ko‘rsat",
+    "fixed": "Manbani o‘zingiz oching",
+    "fixed_at": 1.8,
+    "reason": "AI manbani ham xato keltirishi mumkin"
+  },
+  {
+    "t_start": 20.6,
+    "t_end": 23.4,
+    "type": "hook",
+    "headline": "Sog‘liq haqidagi qarorni shifokor bilan qabul qiling",
+    "highlight": ["shifokor", "bilan"],
+    "subtitle": "Shoshilinch holatda: 103"
+  },
+  {
+    "t_start": 23.4,
+    "t_end": 26.2,
+    "type": "cta",
+    "headline": "Saqlang va yaqiningizga yuboring",
+    "subtitle": "Manbalar post matnida"
+  }
+]

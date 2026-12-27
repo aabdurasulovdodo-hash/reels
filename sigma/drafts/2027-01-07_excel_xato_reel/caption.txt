@@ -1,0 +1,31 @@
+Bu jadvalda xato bor. Topdingizmi? 👇
+
+Ijara 900, ovqat 600, yo‘l 200 (ming so‘mda). Jami: 1500.
+
+❌ Formula: =SUM(B1:B2). Uchinchi qator, ya’ni yo‘l puli qo‘shilmay qolgan.
+✅ To‘g‘risi: =SUM(B1:B3). Jami 1700.
+
+Jadvalga yangi qator qo‘shganda formulani ham tekshiring: u yangi qatorni olmagan bo‘lishi mumkin. Excel ba’zan buni katak burchagidagi kichik uchburchak bilan bildiradi.
+
+O‘z jadvalingizni tekshirish uchun gemini.google.com saytiga kiring, promptni nusxalang va [qavs] ichini o‘zingiznikiga almashtiring:
+
+Jadvalimdagi hisob va formulalarni tekshir.
+[B1 ijara: 900
+B2 ovqat: 600
+B3 yo‘l: 200
+B4 jami: =SUM(B1:B2)]
+Har bir xato uchun yoz: qaysi katakda, nima xato, sababi, to‘g‘ri formula va yangi natija. Men bermagan raqamni qo‘shma. Biror joyi noaniq bo‘lsa, avval so‘ra. Xato topmasang, shunday deb ayt. Oddiy o‘zbek tilida tushuntir.
+
+💡 Faqat natijani emas, formulaning o‘zini ham yozing: xato ko‘pincha o‘sha yerda bo‘ladi. Ruscha Excel’da SUM o‘rnida СУММ yoziladi.
+
+🔒 Ism, karta raqami, mijozlar bazasi va ishxonaning maxfiy raqamlarini AI’ga yozmang. O‘rniga o‘ylab topilgan raqam qo‘ysangiz ham formula tekshiriladi.
+
+⚠️ AI ham xato qiladi. Yangi jamini kalkulyatorda tekshiring, formulani asl faylga keyin qo‘ying.
+
+Gemini’dan bepul foydalansa bo‘ladi, lekin limiti bor. Videodagi jadval va javob — namuna, ularni o‘zimiz tuzdik. Sizda javob boshqacha chiqishi mumkin.
+
+📌 Saqlab qo‘ying, hisobot qilganda kerak bo‘ladi
+📤 Excel bilan ishlaydigan do‘stingizga yuboring
+💬 Keyingi mavzu nima bo‘lsin? Izohda yozing
+
+#suniyintellekt #excel #gemini #prompt #aiuz

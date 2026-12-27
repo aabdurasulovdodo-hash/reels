@@ -31,7 +31,13 @@ Optional per-scene keys in script.json (defaults = current look):
           "fixed_at": seconds after the cut when the solution card appears (default 0.27);
           "countdown": N (opening scene only) -> the "?" becomes N, N-1 ... 1, one per second,
           with a soft tick each ("countdown_tick": false mutes it);
-          "label_accent": phrase of the label coloured yellow
+          "label_accent": phrase of the label coloured yellow;
+          "\\n" in "sentence": explicit line break (not together with "wrong_word")
+  table: "label", "label_accent" (as in puzzle), "rows": [[name, value], ...], "total": [name, value],
+         "countdown": N + "countdown_at": seconds after the cut when N appears (default 0).
+         Solution scene: "wrong_row" (1-based, red from the first frame), "row_ref" (cell tag on
+         that row, e.g. "B3"), "fixed_total" at "fixed_at" (default 1.0), "formula" +
+         "fixed_formula" at "formula_at" (default 2.0). Same place and size in every table scene.
 Optional cover.json keys: "icon": "doc" (default, CV sheet) | "chat" (speech bubbles) |
   "question" (text sheet with a "?" badge),
   "sub_highlight": [words coloured mint in the subtitle] (default ["bepul", "prompt"]).
@@ -40,10 +46,12 @@ Scene types: hook, chat_prompt (prompt_text), chat_answer (answer_lines), tip, c
   puzzle: "label", "sentence" [+ "wrong_word", "fixed", "reason" = the solution]. The sentence
           has the same place and size with or without the solution keys.
   myth:   "number", "myth", "truth", "source".
+  table:  a small sum with a mistake (countdown scene), then the same table with the solution.
 Scenes change with a hard cut: every scene shows its main content on its very first frame.
 Brand look (colours, Inter fonts, glow background, 2x supersampling) is reused from render.py.
 All text stays inside the Instagram safe zone x 120..960, y 236..1500.
-Music: original lo-fi pad + soft kick/hat synthesised with numpy (no samples).
+Music: original lo-fi pad + soft kick/hat synthesised with numpy (no samples), mastered to
+-14 LUFS with a static gain and a look-ahead true-peak limiter.
 """
 import argparse
 import json
@@ -457,10 +465,10 @@ class HookScene(Scene):
         paste(fr, self.sheet, dx=dx, dy=dy)
         paste(fr, self.body, 1 - (0.0 if self.wide else 0.6) * e_out(hit / 0.15), dx=dx, dy=dy)
         paste(fr, self.doc_title, dx=dx, dy=dy)
-        if hit < 0:                           # a plain line reads the text before the verdict
+        if hit < 0 and self.doc_title:        # scans the blank lines, never crosses a real text
             k = e_inout(lt / self.STAMP_AT)
             paste(fr, self.scan, dy=self.scan_y0 + (self.scan_y1 - self.scan_y0) * k)
-        else:
+        if hit >= 0:
             paste(fr, self.edge, dx=dx, dy=dy)
         ks = clamp((hit + 0.13) / 0.13)       # falls in and lands exactly at STAMP_AT
         pulse = 0.025 * math.sin((hit - 0.9) * 4) if hit > 0.9 else 0
@@ -1030,6 +1038,51 @@ class StatCard:
                   alpha, dy=dy)
 
 
+def label_tokens(d, color):
+    """Label of a puzzle / table scene; "label_accent" is yellow and never split by a wrap."""
+    ltoks = tokenize(strip_emoji(d.get("label", "")), color)
+    acc = strip_emoji(d.get("label_accent", "")).split()
+    if acc:                                    # undo the "2 soniyada" glue before matching
+        ltoks = [(x, col) for w, col in ltoks for x in w.split("\u00a0")]
+    for i in range(len(ltoks) - len(acc) + 1 if acc else 0):
+        if [w for w, _ in ltoks[i:i + len(acc)]] == acc:
+            ltoks[i:i + len(acc)] = [("\u00a0".join(acc), YELLOW)]
+            break
+    return ltoks
+
+
+def countdown_digits(count, y):
+    """Discs N ... 1 (400 px sprites, disc 300 px): yellow, the last one red."""
+    out = []
+    for n in range(count, 0, -1):
+        col = RED if n == 1 else YELLOW
+        c = Canvas(400, 400)
+        c.ellipse((50, 58, 350, 358), col, alpha=0.40, blur=20)
+        c.ellipse((50, 50, 350, 350), col)
+        f = font("extrabold", 230)
+        box = f.getbbox(str(n), anchor="la")          # optical centre of the digit
+        c.text((200 - (box[0] + box[2]) / 2 / SS_, 200 - (box[1] + box[3]) / 2 / SS_),
+               str(n), f, NAVY_TOP)
+        out.append(c.sprite((W - 400) / 2, y))
+    return out
+
+
+def countdown_bar(y):
+    tr, fl = Canvas(CW, 16), Canvas(CW, 16)
+    tr.rrect((0, 0, CW, 16), 8, WHITE, alpha=0.13)
+    fl.rrect((0, 0, CW, 16), 8, VIOLET_LIGHT)
+    return tr.sprite(SAFE_L, y), fl.sprite(SAFE_L, y)
+
+
+def draw_bar(fr, bar, left):
+    """left: share of the time that remains, 1..0."""
+    paste(fr, bar[0])
+    w = int(CW * clamp(left))
+    if w >= 16:
+        im = bar[1].img.crop((0, 0, w, 16))
+        fr.paste(im, (SAFE_L, int(bar[1].y)), im.getchannel("A"))
+
+
 class PuzzleScene(Scene):
     """Find-the-mistake card; with "fixed" the same card gets the solution under it."""
     LABEL_Y, LABEL_H = 360, 150
@@ -1046,21 +1099,17 @@ class PuzzleScene(Scene):
         self.count = 0 if self.solved else int(d.get("countdown", 0))
         lab_y, lab_h = (334, 184) if self.count else (self.LABEL_Y, self.LABEL_H)
         c = Canvas(CW, lab_h)
-        ltoks = tokenize(strip_emoji(d.get("label", "")), MINT if self.solved else WHITE)
-        acc = strip_emoji(d.get("label_accent", "")).split()
-        if acc:                                # undo the "2 soniyada" glue before matching
-            ltoks = [(x, col) for w, col in ltoks for x in w.split("\u00a0")]
-        for i in range(len(ltoks) - len(acc) + 1 if acc else 0):
-            if [w for w, _ in ltoks[i:i + len(acc)]] == acc:
-                ltoks[i:i + len(acc)] = [("\u00a0".join(acc), YELLOW)]     # never split by a wrap
-                break
+        ltoks = label_tokens(d, MINT if self.solved else WHITE)
         tb = fit_block(ltoks, "extrabold", 108, CW, lab_h, lh=1.05, max_lines=2, min_size=50)
         c.block(tb, 0, (lab_h - tb.height) / 2, align="center")
         self.label = c.sprite(SAFE_L, lab_y)
 
         sent = strip_emoji(d.get("sentence", ""))
-        stb = fit_block([(w, WHITE) for w in sent.split()], "bold", 116, inner,
-                        self.CARD_H - 50, lh=1.14, max_lines=4, min_size=48)
+        if "\n" in sent:
+            stb = self.fixed_lines(sent, inner, self.CARD_H - 50)
+        else:
+            stb = fit_block([(w, WHITE) for w in sent.split()], "bold", 116, inner,
+                            self.CARD_H - 50, lh=1.14, max_lines=4, min_size=48)
         wrong = self.find_words(stb, d["wrong_word"]) if self.solved and d.get("wrong_word") else []
         self.sent_stat = self.fix_stat = None
         self.fix_at = float(d.get("fixed_at", 0.27))
@@ -1110,22 +1159,21 @@ class PuzzleScene(Scene):
             c.ellipse((50, 50, 250, 250), VIOLET)
             c.text((150, 152), "?", font("extrabold", 136), WHITE, anchor="mm")
             self.q = c.sprite((W - 300) / 2, 920)
-            self.digits = []
-            for n in range(self.count, 0, -1):
-                col = RED if n == 1 else YELLOW
-                c = Canvas(400, 400)
-                c.ellipse((50, 58, 350, 358), col, alpha=0.40, blur=20)
-                c.ellipse((50, 50, 350, 350), col)
-                f = font("extrabold", 230)
-                box = f.getbbox(str(n), anchor="la")          # optical centre of the digit
-                c.text((200 - (box[0] + box[2]) / 2 / SS_, 200 - (box[1] + box[3]) / 2 / SS_),
-                       str(n), f, NAVY_TOP)
-                self.digits.append(c.sprite((W - 400) / 2, 888))
-            bar_y = 1306 if self.count else 1270
-            tr, fl = Canvas(CW, 16), Canvas(CW, 16)
-            tr.rrect((0, 0, CW, 16), 8, WHITE, alpha=0.13)
-            fl.rrect((0, 0, CW, 16), 8, VIOLET_LIGHT)
-            self.bar = tr.sprite(SAFE_L, bar_y), fl.sprite(SAFE_L, bar_y)
+            self.digits = countdown_digits(self.count, 888)
+            self.bar = countdown_bar(1306 if self.count else 1270)
+
+    @staticmethod
+    def fixed_lines(text, maxw, maxh):
+        """Block with the line breaks of the script (a dialogue): shrinks, never re-wraps."""
+        lines = [" ".join(ln.split()) for ln in text.split("\n") if ln.strip()]
+        size = 116
+        while size > 36 and (max(text_w(font("bold", size), ln) for ln in lines) > maxw
+                             or size * 1.14 * len(lines) > maxh):
+            size -= 2
+        tb = TextBlock([(ln, WHITE) for ln in lines], "bold", size, maxw, lh=1.14, min_size=size)
+        tb.lines = [[(ln, WHITE)] for ln in lines]
+        tb.height = tb.line_h * (len(lines) - 1) + sum(tb.font.getmetrics()) / SS_
+        return tb
 
     @staticmethod
     def find_words(tb, phrase):
@@ -1174,11 +1222,7 @@ class PuzzleScene(Scene):
                 paste(fr, self.digits[i], scale=1 + 0.16 * (1 - e_out((lt - i) / 0.4)))
             else:
                 paste(fr, self.q, scale=1 + 0.07 * math.sin(lt * 2 * math.pi / 0.9))
-            paste(fr, self.bar[0])
-            w = int(CW * clamp(1 - lt / (self.te - self.ts)))
-            if w >= 16:
-                im = self.bar[1].img.crop((0, 0, w, 16))
-                fr.paste(im, (SAFE_L, int(self.bar[1].y)), im.getchannel("A"))
+            draw_bar(fr, self.bar, 1 - lt / (self.te - self.ts))
             return
         k = e_out((lt + 0.03) / 0.25)      # already striking on the first frame
         if self.card_wrong:
@@ -1194,6 +1238,171 @@ class PuzzleScene(Scene):
             paste(fr, self.fix, kf, dy=(1 - kf) * 30)
         kr = e_out((lt - self.fix_at - 0.43) / 0.25)
         paste(fr, self.reason, kr, dy=(1 - kr) * 20)
+
+
+class TableScene(Scene):
+    """Small sum with a mistake; the solution scene draws the very same table and changes it."""
+    LABEL_Y, LABEL_H = 334, 184
+    TOP, MAX_H, ROW_H, TOTAL_EXTRA = 550, 515, 125, 15     # rows shrink when there are more than 3
+    PAD = 44
+    DIGIT_Y, BAR_Y = 1060, 1450               # disc = y 1110..1410
+    FORM_Y, FORM_H = 1105, 340
+    MOVE = 0.2                                # the old total makes room for the new one
+
+    def __init__(self, d, idx, ctx):
+        super().__init__(d, idx, ctx)
+        rows, total = d["rows"], d["total"]
+        self.wrong = int(d.get("wrong_row", 0))
+        self.solved = self.wrong > 0 or bool(d.get("fixed_total"))
+        self.count = 0 if self.solved else int(d.get("countdown", 0))
+        self.count_at = float(d.get("countdown_at", 0))
+        self.fix_at = float(d.get("fixed_at", 1.0))
+        self.form_at = float(d.get("formula_at", 2.0))
+
+        # one label size for all table scenes, so the cut does not make the text jump
+        size = min(self.fit_label(x).size for x in ctx["tables"])
+        tb = self.fit_label(d, size)
+        c = Canvas(CW, self.LABEL_H)
+        c.block(tb, 0, (self.LABEL_H - tb.height) / 2, align="center")
+        self.label = c.sprite(SAFE_L, self.LABEL_Y)
+
+        n = len(rows)
+        rh = min(self.ROW_H, (self.MAX_H - self.TOTAL_EXTRA) / (n + 1))
+        k = max(0.6, rh / self.ROW_H)
+        th = rh + self.TOTAL_EXTRA
+        h = n * rh + th
+        m = 40
+        c = Canvas(CW + 2 * m, h + 2 * m)
+        c.rrect((m, m + 12, m + CW, m + h + 12), 40, (0, 0, 0), alpha=0.45, blur=16)
+        c.rrect((m, m, m + CW, m + h), 40, CARD_FILL)
+        inner = CW - 2 * self.PAD
+        x0, x1 = m + self.PAD, m + CW - self.PAD
+        vf = font("semibold", 70 * k)
+        self.tag = None
+        for i, (name, value) in enumerate(rows):
+            y, bad = m + i * rh, i + 1 == self.wrong
+            if bad:
+                self.fill_row(c, m, y, rh, h, first=i == 0)
+            ntb = fit_block([(w, RED_LIGHT if bad else WHITE) for w in strip_emoji(name).split()],
+                            "semibold", 64 * k, inner * 0.55, rh - 10, max_lines=1, min_size=30)
+            c.text((x0, y + rh / 2), " ".join(w for w, _ in ntb.lines[0]), ntb.font,
+                   RED_LIGHT if bad else WHITE, anchor="lm")
+            vw = self.number(c, x1, y + rh / 2, str(value), vf, RED_LIGHT if bad else WHITE)
+            if bad and d.get("row_ref"):
+                t = Canvas(200, 60)
+                tw = tag_pill(t, 0, 0, strip_emoji(d["row_ref"]), RED, h=56, size=34)
+                t.im, t.w = t.im.crop((0, 0, p(tw), t.im.size[1])), int(round(tw))
+                self.tag = t.sprite(SAFE_L - m + x1 - vw - 28 - tw, self.TOP + i * rh + (rh - 56) / 2)
+            if i:
+                c.rrect((m, y - 1, m + CW, y + 1), 0, CARD_LINE)
+        y = m + n * rh
+        c.rrect((m, y - 3, m + CW, y + 3), 0, VIOLET_LIGHT)
+        c.text((x0, y + th / 2), strip_emoji(total[0]), font("extrabold", 68 * k), WHITE, anchor="lm")
+        c.rrect((m, m, m + CW, m + h), 40, outline=CARD_LINE, width=2)
+        self.table = c.sprite(SAFE_L - m, self.TOP - m)
+
+        # the total is a separate sprite: it moves left when the right one arrives
+        ty, tf = self.TOP + n * rh, font("extrabold", 72 * k)
+        self.total, tw = self.number_sprite(total[1], tf, WHITE, ty, th)
+        self.total_red = self.fixed = self.strike = None
+        if d.get("fixed_total"):
+            self.total_red, _ = self.number_sprite(total[1], tf, RED_LIGHT, ty, th)
+            self.fixed, fw = self.number_sprite(d["fixed_total"], tf, MINT, ty, th)
+            self.shift = fw + 44
+            c = Canvas(tw + 24, 8)
+            c.rrect((0, 0, tw + 24, 8), 4, RED)
+            self.strike = c.sprite(SAFE_R - self.PAD - tw - 12, ty + th / 2 - 4)
+        self.form = self.form_card(d) if d.get("fixed_formula") else None
+        if self.count:
+            self.digits = countdown_digits(self.count, self.DIGIT_Y)
+            self.bar = countdown_bar(self.BAR_Y)
+
+    def fit_label(self, d, size=108):
+        color = MINT if d.get("wrong_row") or d.get("fixed_total") else WHITE
+        return fit_block(label_tokens(d, color), "extrabold", size, CW, self.LABEL_H, lh=1.05,
+                         max_lines=2, min_size=50)
+
+    @staticmethod
+    def fill_row(c, m, y, rh, h, first):
+        """Red row clipped to the card (only the first row touches rounded corners)."""
+        def fn(dr):
+            dr.rounded_rectangle([p(v) for v in (m, y, m + CW, y + rh)], radius=p(40) if first else 0,
+                                 fill=255, corners=(True, True, False, False))
+        c.shape(fn, RED, 0.24)
+
+    @staticmethod
+    def number(c, right, cy, s, f, color):
+        """Right-aligned number with equal-width digits; returns its width. The first digit keeps
+        its own width: a narrow 1 in a full cell would read as "1 500"."""
+        cell = max(text_w(f, ch) for ch in "0123456789")
+        ws = [cell if i and ch.isdigit() else text_w(f, ch) for i, ch in enumerate(s)]
+        x = right - sum(ws)
+        for ch, w in zip(s, ws):
+            c.text((x + w / 2, cy), ch, f, color, anchor="mm")
+            x += w
+        return sum(ws)
+
+    def number_sprite(self, value, f, color, y, h):
+        c = Canvas(CW - 2 * self.PAD, h)
+        w = self.number(c, c.w, h / 2, str(value), f, color)
+        return c.sprite(SAFE_L + self.PAD, y), w
+
+    def form_card(self, d):
+        """Wrong formula struck through, the right one under it with the missing cell marked."""
+        m, h = 40, self.FORM_H
+        old, new, ref = d.get("formula", ""), d["fixed_formula"], d.get("row_ref", "")
+        size = 88
+        while size > 40 and max(text_w(font("bold", size), x) for x in (old, new)) > CW - 2 * self.PAD - 30:
+            size -= 2
+        f = font("bold", size)
+        c = Canvas(CW + 2 * m, h + 2 * m)
+        c.rrect((m, m + 12, m + CW, m + h + 12), 40, (0, 0, 0), alpha=0.45, blur=16)
+        c.rrect((m, m, m + CW, m + h), 40, CARD_FILL, outline=MINT, width=4)
+        cx, y1, y2 = m + CW / 2, m + h * 0.29, m + h * 0.70
+        if old:
+            w = text_w(f, old)
+            c.text((cx, y1), old, f, RED_LIGHT, anchor="mm")
+            c.rrect((cx - w / 2 - 14, y1 - 3.5, cx + w / 2 + 14, y1 + 3.5), 3.5, RED)
+        else:
+            y2 = m + h / 2
+        i = new.rfind(ref) if ref else -1
+        parts = [(new, False)] if i < 0 else [(new[:i], False), (ref, True), (new[i + len(ref):], False)]
+        gap = 12                               # padding of the marker around the cell name
+        x = cx - sum(text_w(f, s) + 2 * gap * mark for s, mark in parts) / 2
+        for s, mark in parts:
+            w = text_w(f, s)
+            if mark:
+                c.rrect((x, y2 - size * 0.56, x + w + 2 * gap, y2 + size * 0.56), 16, MINT)
+                x += gap
+            c.text((x, y2), s, f, NAVY_TOP if mark else MINT, anchor="lm")
+            x += w + gap * mark
+        return c.sprite(SAFE_L - m, self.FORM_Y - m)
+
+    def draw(self, fr, t, enter):
+        lt = t - self.ts
+        paste(fr, self.label)
+        paste(fr, self.table)
+        if self.tag:
+            paste(fr, self.tag, scale=1 + 0.25 * (1 - e_out(lt / 0.3)))
+        hit = lt - self.fix_at + 1e-6
+        if self.fixed is None or hit < 0:
+            paste(fr, self.total)
+        else:                                  # strike first, then step aside for the right total
+            dx = -self.shift * e_inout((hit - 0.05) / self.MOVE)
+            paste(fr, self.total_red, dx=dx)
+            w = max(1, int(self.strike.img.size[0] * e_out((hit + 0.03) / 0.12)))
+            im = self.strike.img.crop((0, 0, w, self.strike.img.size[1]))
+            paste(fr, Sprite(im, self.strike.x, self.strike.y), dx=dx)
+            paste(fr, self.fixed, clamp((hit - 0.05 - self.MOVE * 0.5) / 0.1))
+        if self.count:
+            ct = lt - self.count_at + 1e-6
+            if ct >= 0:
+                i = int(clamp(math.floor(ct), 0, self.count - 1))
+                paste(fr, self.digits[i], scale=1 + 0.16 * (1 - e_out((ct - i) / 0.4)))
+            draw_bar(fr, self.bar, 1 - ct / (self.te - self.ts - self.count_at))
+        if self.form:
+            k = e_out((lt - self.form_at + 0.03) / 0.2) if lt >= self.form_at - 1e-6 else 0
+            paste(fr, self.form, k, dy=(1 - k) * 30)
 
 
 class MythScene(Scene):
@@ -1252,7 +1461,7 @@ class MythScene(Scene):
 
 SCENE_TYPES = {"hook": HookScene, "chat_prompt": ChatPromptScene,
                "chat_answer": ChatAnswerScene, "tip": TipScene, "cta": CtaScene,
-               "puzzle": PuzzleScene, "myth": MythScene}
+               "puzzle": PuzzleScene, "myth": MythScene, "table": TableScene}
 
 SS_ = rd.SS
 
@@ -1269,7 +1478,8 @@ class Reel:
         self.bg = make_background()
         self.chrome = make_chrome(dars)
         self.ptrack, self.pfill = make_progress()
-        ctx = {"tips": [i for i, s in enumerate(script) if s.get("type") == "tip"]}
+        ctx = {"tips": [i for i, s in enumerate(script) if s.get("type") == "tip"],
+               "tables": [s for s in script if s.get("type") == "table"]}
         self.scenes = [SCENE_TYPES.get(s.get("type"), Generic)(s, i, ctx)
                        for i, s in enumerate(script)]
         for i, sc in enumerate(self.scenes):
@@ -1415,6 +1625,50 @@ def measure_lufs(path):
     return float(m[-1]) if m else None
 
 
+def measure_loudness(path):
+    """(integrated LUFS, true peak dBTP) of a finished file."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128=peak=true",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    i = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    pk = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r.stderr)
+    return (float(i[-1]) if i else None), (float(pk[-1]) if pk else None)
+
+
+def limit_peaks(x, ceiling, block=64, reach=40):
+    """Look-ahead true-peak limiter: 4x oversampled peaks, gain dips ~60 ms wide each side (smooth,
+    so kicks are lowered rather than distorted); no delay, nothing else is touched."""
+    n = len(x)
+    spec = np.fft.rfft(x, axis=0)
+    pad = np.zeros((2 * n + 1, x.shape[1]), complex)
+    pad[:len(spec)] = spec
+    peak = np.abs(np.fft.irfft(pad, n=4 * n, axis=0) * 4).max(axis=1)
+    nb = n // block + 1
+    peak = np.pad(peak, (0, nb * block * 4 - len(peak))).reshape(nb, -1).max(axis=1)
+    gain = np.minimum(1.0, ceiling / np.maximum(peak, 1e-9))
+    win = np.lib.stride_tricks.sliding_window_view
+    low = win(np.pad(gain, reach + 1, constant_values=1.0), 2 * reach + 3).min(axis=1)
+    ker = np.hanning(2 * reach + 3)[1:-1]
+    smooth = np.convolve(np.pad(low, reach, mode="edge"), ker / ker.sum(), mode="valid")
+    g = np.interp(np.arange(n), (np.arange(nb) + 0.5) * block, smooth)
+    return x * g[:, None], float(20 * np.log10(g.min()))
+
+
+def master(path, x, target=-14.0, ceiling_db=-2.0):
+    """Static gain + limiter to the target; the ceiling leaves 1 dB for AAC overshoot."""
+    gain = 0.0
+    write_wav(path, x)
+    lufs, y, dip = measure_lufs(path), x, 0.0
+    for _ in range(4):
+        if lufs is None or abs(target - lufs) < 0.1:
+            break
+        gain += target - lufs
+        y, dip = limit_peaks(x * 10 ** (gain / 20), 10 ** (ceiling_db / 20))
+        write_wav(path, y)
+        lufs = measure_lufs(path)
+    print(f"master: gain {gain:+.1f} dB, deepest limiting {dip:.1f} dB", flush=True)
+    return lufs
+
+
 def add_ticks(x, times, sr=44100, amp=0.16):
     """Soft wood-block tick at every given second, mixed over the finished bed."""
     tk = np.arange(int(0.09 * sr)) / sr
@@ -1442,8 +1696,8 @@ def make_music(path, dur, target=-18.0, ticks=()):
             x *= 0.89 / peak
         write_wav(path, x)
     if ticks:
-        write_wav(path, add_ticks(x, ticks))
-    return measure_lufs(path)
+        x = add_ticks(x, ticks)
+    return master(path, x)
 
 
 # ---------------------------------------------------------------- cover
@@ -1558,7 +1812,8 @@ def render_video(draft, dars, out_name="reel.mp4"):
     with tempfile.TemporaryDirectory(dir=draft) as tmp:
         wav = os.path.join(tmp, "music.wav")
         tmp_out = os.path.join(tmp, "out.mp4")       # swapped in only when finished
-        ticks = [sc.ts + i for sc in reel.scenes if isinstance(sc, PuzzleScene)
+        ticks = [sc.ts + getattr(sc, "count_at", 0.0) + i for sc in reel.scenes
+                 if isinstance(sc, (PuzzleScene, TableScene))
                  and sc.d.get("countdown_tick", True) for i in range(sc.count)]
         lufs = make_music(wav, T, ticks=ticks)
         print(f"music: {lufs} LUFS", flush=True)
@@ -1580,6 +1835,8 @@ def render_video(draft, dars, out_name="reel.mp4"):
         if proc.wait() != 0:
             raise SystemExit("ffmpeg failed")
         os.replace(tmp_out, out)
+    lufs, peak = measure_loudness(out)
+    print(f"final audio: {lufs} LUFS, true peak {peak} dBTP", flush=True)
     return out
 
 
