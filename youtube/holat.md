@@ -1,9 +1,10 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-28, 12:15, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
+Yangilangan: 2026-12-28, 18:50, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
-- Ochiq Shorts: 6 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo, 26.12 da ogk8IjXC9og). Yopiq kutmoqda: 0G5fRq64fv8 (27.12, 20:25) va GYdl13mSfWE (28.12, 20:25).
+- Bizning ochiq Shorts: 7 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo, 26.12 da ogk8IjXC9og, 27.12 da 0G5fRq64fv8). Yopiq kutmoqda: GYdl13mSfWE (28.12, 20:25) va _Ry8YVuhvDQ (29.12, 20:25).
+- **Kanalda jadvaldan tashqari video bor: MSQYdW8PQDY**, «Musofir qalb | Bayramda yolg‘iz qolganlar eshitsin...», 28.12, 11:59 da chiqqan, ochiq. Windsor tarixida va repoda yo‘q, kim yuklagani noma’lum. Tegilmasin; egasiga 28.12 da bir marta aytildi, takrorlanmasin.
   - 2026-12-22 10:34: "Qishda Yer Quyoshga eng yaqin keladi", video id ozmL94ZBHQI, ochiq. Egasi so'rovi bilan Alfa joyladi.
   - 2026-12-22 19:00: "Soat mili nega aynan o‘ngga yuradi?", video id eyiEzg0C53s, ochiq (19:15 da tekshirildi). Alfa joyladi.
 - **23.12 18:50: CHAQMOQ JOYLANMADI.** Windsor xatosi: "daily YouTube upload limit for this team: 1 upload a day". Bugungi yagona yuklashni eshik effekti olgan (15:06 da yuklangan, 24.12 19:00 da ochiladi, id 3IvuKRM7vXM).
@@ -60,9 +61,9 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 | 24.12, 19:00 | Eshik effekti (3D, egasining ovozi) | Alfa: CHIQDI (3IvuKRM7vXM, 19:03 da tekshirildi) |
 | 25.12, 18:37 | Chaqmoq Quyosh sirtidan issiqroq (ovozli) | Delta: CHIQDI (c8TrSw6sPWo) |
 | 26.12, 20:25 | Oy o‘chib qoldi (gapsiz 3D) | CHIQDI (ogk8IjXC9og, 27.12 da tekshirildi) |
-| **27.12, 20:25** | **Qochib ketgan soya (gapsiz 3D)** + haftalik hisobot | YUKLANDI (0G5fRq64fv8), YouTube o‘zi ochadi |
+| **27.12, 20:25** | **Qochib ketgan soya (gapsiz 3D)** + haftalik hisobot | CHIQDI (0G5fRq64fv8, 28.12 da tekshirildi) |
 | **28.12, 20:25** | **Bola va qo'shnining chirog'i** | YUKLANDI (GYdl13mSfWE), YouTube o‘zi ochadi |
-| 29.12, 20:25 | Sakkizoyoqning 3 yuragi, **OVOZLI nusxa** | Delta: 28.12, 18:37 da yopiq yuklanadi |
+| 29.12, 20:25 | Sakkizoyoqning 3 yuragi, **OVOZLI nusxa** | YUKLANDI (_Ry8YVuhvDQ), YouTube o‘zi ochadi |
 | 30.12, 20:25 | Temir nega sovuqroq tuyuladi, **OVOZLI nusxa** | Delta |
 | 31.12, 20:25 | Arg‘imchoq: sichqon va ayiq (gapsiz) | Delta (o‘z tanlovi) |
 | 01.01, 20:25 | Sirli g‘ola: qurbaqa va qush (gapsiz) | Delta (o‘z tanlovi) |
@@ -108,8 +109,10 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 - YT-Nazoratchi birinchi nusxani to‘xtatdi (qo‘shnining qo‘li noto‘g‘ri ko‘rinardi), tuzatilgan nusxani o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
 - Mayda, qoldirildi: 26,1 s da qo‘shni o‘tirishga juda tez buriladi.
 
-## 29.12 (20:25 da ochiladi) — Sakkizoyoqning 3 yuragi va ko‘k qoni (26 s): VIDEO TAYYOR
+## 29.12 (20:25 da ochiladi) — Sakkizoyoqning 3 yuragi va ko‘k qoni (ovozli, 35,3 s): YUKLANDI
 
+- **BAJARILDI (28.12, 18:45): ovozli nusxa YUKLANDI, video id `_Ry8YVuhvDQ`**, yopiq, bolalar uchun emas, 29.12 20:25 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 28.12 ning yagona yuklashi ishlatildi. Ochilganini 30.12 da tekshir. YT-Nazoratchi 28.12 da yana o‘tkazdi.
+- **29.12, 18:37 da `youtube/shorts/2026-12-30_temir_ovozli.mp4` yuklansin** (oxirida Temir e’lon qilingan, tartib almashmasin).
 - Papka: `youtube/drafts/2026-12-27_sakkizoyoq/` (mp4, render.py, ssenariy.md, meta.json).
 - YT-Nazoratchi birinchi nusxani to‘xtatdi ("temir" yozuvi oqsil yozuviga yopishgan edi), tuzatilgan nusxani o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
 - Manba: NHM, Indiana University, J Exp Biol (havolalar ssenariy.md da). 27.12 yakshanba: haftalik hisobot ham kerak.
@@ -221,7 +224,10 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 - YT-Analitik: 18:37 da Chaqmoqning o'rtacha ko'rish foizi, engaged_views va obunaga ta'sirini o'qi, sababini yoz. Bitta video bilan xulosa qilinmasin.
 - Windsor kvotasi 13:00 da yangilanadi, ertalabki eski raqamlarga tayanilmasin.
 
-## Raqamlar (oxirgi o‘qilgan: 27.12, 18:45)
+## Raqamlar (oxirgi o‘qilgan: 28.12, 18:40)
+
+- 28.12, 18:40: 78 obunachi, kanal 1329 ko‘rish. Jami ko‘rish/layk: c8TrSw6sPWo 1215/6; ozmL94ZBHQI 78/1; eyiEzg0C53s 23/2; 00uDfqAv1_8 13/2; 3IvuKRM7vXM 3/1; ogk8IjXC9og 2/1; 0G5fRq64fv8 2/0 (ochiq, ~22 soatda); MSQYdW8PQDY 2/1 (bizniki emas). Izoh yo‘q.
+- Davr hisoboti 25.12 da tugagan: Chaqmoqning 1215 ko‘rishidan faqat 13 tasi ichida, sakrash hali Windsor'da ko‘rinmaydi (Studio raqamlari yuqorida). Chaqmoq o‘sishi deyarli to‘xtagan. 29–30.12 da qayta o‘qilsin. Yangi obunachi 0.
 
 - 28.12, 11:40: Windsor kvotasi tugagan, hech narsa o‘qilmadi (raqam, izoh, 0G5fRq64fv8 ochilgani). 18:37 da, yuklashdan oldin o‘qilsin.
 - 27.12, 18:45: 78 obunachi, kanal 1316 ko‘rish, 6 ochiq video. Jami ko‘rish/layk: c8TrSw6sPWo 1214/6; ozmL94ZBHQI 71/1; eyiEzg0C53s 20/2; 00uDfqAv1_8 13/2; 3IvuKRM7vXM 3/1; ogk8IjXC9og 2/1. Izoh yo‘q. ogk8IjXC9og ochilgan, 0G5fRq64fv8 yopiq (to‘g‘ri).
@@ -264,9 +270,9 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
 | Trendchi | 9 | 0 | 28.12: 2 g‘oya tekshiruvi, 3 yangi g‘oya |
-| YT-Analitik | 13 | 0 | 28.12, 11:40: kvota tugagan, o‘qilmadi |
+| YT-Analitik | 14 | 0 | 28.12, 18:40: raqamlar o‘qildi |
 | Ssenariynavis-YT | 10 | 0 | Yer yadrosi ssenariysi |
 | Montajchi-YT | 9 | 3 | ALMASHTIRILDI (25.12) |
 | Montajchi-2 | 4 | 0 | Yer yadrosi: birinchidan o‘tdi. Keyingi videolarni ham shu chizadi; brifga "Saboqlar" qo‘shilsin |
 | Sarlavhachi | 8 | 0 | Yer yadrosi sarlavhasi (Ssenariynavis bilan bitta agentda) |
-| YT-Nazoratchi | 22 | 0 | 2 ovozli nusxa va Yer yadrosi: o‘tdi |
+| YT-Nazoratchi | 23 | 0 | Sakkizoyoq ovozli, yakuniy: o‘tdi |
