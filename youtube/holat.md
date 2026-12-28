@@ -1,6 +1,6 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-27, 18:50, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
+Yangilangan: 2026-12-28, 12:15, Delta (11:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
 - Ochiq Shorts: 6 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo, 26.12 da ogk8IjXC9og). Yopiq kutmoqda: 0G5fRq64fv8 (27.12, 20:25) va GYdl13mSfWE (28.12, 20:25).
@@ -25,6 +25,8 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 |---|---|---|---|---|
 | 29.12, 20:25 | sakkizoyoq_ovozli.mp4.part1-3 | youtube/shorts/2026-12-29_sakkizoyoq_ovozli.mp4 | 29728519 | 01cbf3cadbdf3234e996a48f34b7d9aa8bcf8f51fd5f632c5ef124c26529213d |
 | 30.12, 20:25 | temir_ovozli.mp4.part1-3 | youtube/shorts/2026-12-30_temir_ovozli.mp4 | 26525652 | 7223790b6737c00c3ab793f229296f8fff656d34af7d183034bc85041b3cb8ce |
+
+**BAJARILDI (28.12, 11:45): ikkalasi ulandi, hajmi va sha256 mos, bo‘laklar o‘chirildi. YT-Nazoratchi ikkalasini o‘tkazdi (kadrlar ko‘rildi, ovoz faqat o‘lchandi: -13,3 va -12,9 LUFS).** 28.12, 18:37 da `youtube/shorts/2026-12-29_sakkizoyoq_ovozli.mp4` yuklansin. Eslatma: Temirda va Sakkizoyoq oxirida deraza ortida bezaksiz qarag‘aylar bor, bayram belgisi emas; egasi ko‘rib tasdiqlagan, o‘zgartirilmadi.
 
 1. Hajmi va sha256 mos kelsa, natijani push qiling, bo‘laklarni o‘chiring. Mos kelmasa, o‘sha videoning ovozsiz nusxasi o‘z vaqtida chiqsin va bu yerga yozing.
 2. Yuklash tartibi o‘zgarmaydi: 28.12, 18:37 da Sakkizoyoq, 29.12, 18:37 da Temir, `private`, `publish_at` 20:25 (+05:00). Sarlavha, tavsif va teglar shu videolarning meta.json faylidan, bolalar uchun emas.
@@ -66,7 +68,8 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 | 01.01, 20:25 | Sirli g‘ola: qurbaqa va qush (gapsiz) | Delta (o‘z tanlovi) |
 | 02.01, 20:25 | Kvadrantidlar: uchar yulduz aslida nima (fakt), TAYYOR | Delta (o‘z tanlovi) |
 | 03.01, 20:25 | Bulut 500 tonna (fakt), TAYYOR | Delta (o‘z tanlovi) |
-| 04.01, 20:25 | Gapsiz g‘oya yoki "Shamol va Quyosh": hali CHIZILMAGAN | Delta (reja) |
+| 04.01, 20:25 | Yer yadrosi Quyosh sirtidek issiq (fakt), TAYYOR | Delta (o‘z tanlovi) |
+| 05.01, 20:25 | Gapsiz g‘oya: hali CHIZILMAGAN | Delta (reja) |
 
 23.12 da Delta qatorlarni bir kunga surdi (egasi tasdiqlagan jadval cheklov sababli bajarilmadi).
 
@@ -141,6 +144,13 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 - Manba: USGS (1 km³ to‘p-to‘p bulutda ~500 000 kg tomchi, havosiz). Scientific American o‘z misolida ~1000 t deydi: "taxminan" doim aytilsin. "100 ta fil" o‘z hisobimiz (1 fil = 5 t). Izohda "har qanday bulut" deyilmasin.
 - Mayda, qoldirildi: bulutning chap cheti x≈70; bulut 1 km kubni to‘ldirmaydi (sxema); 10,2–12,2 s da tasvir deyarli qimirlamaydi.
 
+## 04.01 (20:25 da ochiladi) — Yer yadrosi Quyosh sirtidek issiq (22,5 s, fakt): VIDEO TAYYOR
+
+- Papka: `youtube/drafts/2027-01-04_yer_yadrosi/` (mp4, render.py, ssenariy.md, meta.json). YT-Nazoratchi 28.12 da birinchi nusxani o‘tkazdi, jiddiy kamchilik yo‘q. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi. Eskirmaydi.
+- Tanlov sababi: Chaqmoqqa eng yaqin taqqoslash. Gapsiz g‘oyalarning o‘xshashlik tekshiruvi tugamadi (quyida).
+- Manba: ESRF (6000 ± 500 °C, tajribadan hisoblangan), National Geographic, USGS, UCAR (Quyosh sirti ~5500 °C). 5100 km o‘z hisobimiz (2900 + 2200). Izohda "Quyoshdan issiqroq", "o‘lchangan" yoki "butun yadro 6000 °C" deyilmasin.
+- Mayda, qoldirildi: 19,5-19,7 s da odam yozuv ortidan o‘tadi; 13,7-14,1 s da ustun ±500 belgisidan oldin chiqadi.
+
 ## Belgili nusxalar nazorati (24.12)
 
 - YT-Nazoratchi chiroq va sakkizoyoqning belgili nusxalarini O‘TKAZDI (faqat mayda kamchiliklar).
@@ -167,7 +177,14 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 - 27.12 da Trendchi qo‘shdi (fakt, manbalari ochilgan):
   - Jirafaning bo‘ynida ham 7 ta suyak, odamdagidek (pbs.org, Giraffe Anatomy 101): "hamma sutemizuvchilarda" deyilmasin (yalqovlarda boshqacha)
   - Akulalar avlodi daraxtlardan qadimiyroq (Smithsonian, 2022-07-29; sanalar LiveScience: ~400 va ~385–390 mln yil): "bugungi akulalar" ham, "450 mln" ham deyilmasin
-- Reja: 28.12, 11:37 ishida 04.01 uchun gapsiz g‘oya (Kal momaqaymoq yoki Krot darvozasi, avval o‘xshash asarlar tekshirilsin) yoki "Shamol va Quyosh"
+- 28.12 da Trendchi tekshirdi:
+  - Kal momaqaymoq: O‘ZGARTIRIB MUMKIN (ishonch o‘rtacha). Avval YouTube u5lsbso4Y0s ("The Dandelion That Sneezed Sheep!") va dfsOL7i9F-k mazmuni aniqlansin (bu muhitdan ochilmadi); kal gulga jun berish bo‘lsa, chizilmasin. Gul boshidanoq kal, sug‘ur, qishki uyqu, xayrlashuv yo‘q; oxirida qo‘y junli gullarni qo‘zichoq deb o‘ylaydi.
+  - Krot darvozasi: KUTADI, Fs7Tr0Wj4mo mazmuni yana aniqlanmadi.
+- 28.12 da Trendchi qo‘shdi:
+  - Bombardir qo‘ng‘izi (MIT News, National Geographic): "deyarli qaynoq, 100 °C atrofida"; "hamma qo‘ng‘iz", "olov", odamga ta'siri deyilmasin
+  - Ko‘k kit tili filcha og‘ir "bo‘lishi mumkin" (National Geographic)
+  - Gapsiz: Shudringli tor (yolg‘iz o‘rgimchakning to‘ridagi shudringdan qurg‘oq tongda hamma ichadi, 15–20 s); o‘xshash asarlarga chuqurroq tekshirilsin, to‘rda hech kim ilinib qolmasin
+- Reja: 29.12, 11:37 ishida 05.01 uchun gapsiz g‘oya (Shudringli tor yoki "Shamol va Quyosh")
 - Bolalar: Sayyoralarni sanaymiz; Qaysi hayvonning izi
 - Chiqarildi: Yoriq ko‘za (muallifi noaniq, erkin foydalanish tasdiqlanmadi)
 
@@ -206,6 +223,7 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 
 ## Raqamlar (oxirgi o‘qilgan: 27.12, 18:45)
 
+- 28.12, 11:40: Windsor kvotasi tugagan, hech narsa o‘qilmadi (raqam, izoh, 0G5fRq64fv8 ochilgani). 18:37 da, yuklashdan oldin o‘qilsin.
 - 27.12, 18:45: 78 obunachi, kanal 1316 ko‘rish, 6 ochiq video. Jami ko‘rish/layk: c8TrSw6sPWo 1214/6; ozmL94ZBHQI 71/1; eyiEzg0C53s 20/2; 00uDfqAv1_8 13/2; 3IvuKRM7vXM 3/1; ogk8IjXC9og 2/1. Izoh yo‘q. ogk8IjXC9og ochilgan, 0G5fRq64fv8 yopiq (to‘g‘ri).
 - Davr hisoboti 24.12 da tugagan: Chaqmoqning ko‘rish foizi, engaged_views, trafik manbai va obunaga ta’siri HALI YO‘Q, sakrash sababi noma’lum. 28–29.12, 18:37 da qayta o‘qilsin.
 - Trafik (24.12 gacha): ozmL94ZBHQI 53 ko‘rishdan 44 tasi YouTube qidiruvidan. Shorts lentasi hech bir qatorda yo‘q. `video` + `country` birga ishlatilsa video nomi bo‘sh qaytadi.
@@ -245,10 +263,10 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
-| Trendchi | 8 | 0 | 27.12: Krot darvozasi tekshiruvi va 3 fakt |
-| YT-Analitik | 12 | 0 | 27.12, 18:45: haftalik raqamlar o‘qildi |
-| Ssenariynavis-YT | 9 | 0 | Bulut ssenariysi |
+| Trendchi | 9 | 0 | 28.12: 2 g‘oya tekshiruvi, 3 yangi g‘oya |
+| YT-Analitik | 13 | 0 | 28.12, 11:40: kvota tugagan, o‘qilmadi |
+| Ssenariynavis-YT | 10 | 0 | Yer yadrosi ssenariysi |
 | Montajchi-YT | 9 | 3 | ALMASHTIRILDI (25.12) |
-| Montajchi-2 | 3 | 0 | Bulut: birinchidan o‘tdi. Keyingi videolarni ham shu chizadi; brifga "Saboqlar" qo‘shilsin |
-| Sarlavhachi | 7 | 0 | Bulut sarlavhasi (Ssenariynavis bilan bitta agentda) |
-| YT-Nazoratchi | 19 | 0 | Chiroq (yuklashdan oldin): o‘tdi |
+| Montajchi-2 | 4 | 0 | Yer yadrosi: birinchidan o‘tdi. Keyingi videolarni ham shu chizadi; brifga "Saboqlar" qo‘shilsin |
+| Sarlavhachi | 8 | 0 | Yer yadrosi sarlavhasi (Ssenariynavis bilan bitta agentda) |
+| YT-Nazoratchi | 22 | 0 | 2 ovozli nusxa va Yer yadrosi: o‘tdi |
