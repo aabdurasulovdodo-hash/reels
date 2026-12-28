@@ -15,6 +15,7 @@ Sabab: odamlar uzun matnni o'qimayapti. Kuchli kanallar qisqa, rasmli, bitta fik
 10. **Vaqt:** kechki va tungi vaqt (21:00–23:30) eng ko'p ko'riladi; ish vaqti (09–18) eng kam.
 11. **Interaktiv:** haftasiga 2–3 so'rovnoma/viktorina; reaksiyalarni so'rash; izohlarda savol.
 
+12. **Yangi yil mavzusi yo'q** (egasi, 28.12.2026: "yangi yil bizni bayram emas aslida"): tabrik, archa, qorbobo, bayram kartasi, bezak g'oyalari va #yangiyil qilinmaydi. Ob-havo, dam olish kunlari, xavfsizlik kabi foydali xabar mumkin, lekin "bayram" deb emas, sana bilan yoziladi. Boshqalarni tanqid ham qilinmaydi.
 ## Misollar (bugungi uzun postlarning qisqa varianti)
 
 ### 1. Yangiliklar (1177 → ~430 belgi)
