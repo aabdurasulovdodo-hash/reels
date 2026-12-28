@@ -111,7 +111,7 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 
 ## 29.12 (20:25 da ochiladi) — Sakkizoyoqning 3 yuragi va ko‘k qoni (ovozli, 35,3 s): YUKLANDI
 
-- **BAJARILDI (28.12, 18:45): ovozli nusxa YUKLANDI, video id `_Ry8YVuhvDQ`**, yopiq, bolalar uchun emas, 29.12 20:25 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 28.12 ning yagona yuklashi ishlatildi. Ochilganini 30.12 da tekshir. YT-Nazoratchi 28.12 da yana o‘tkazdi.
+- **BAJARILDI (28.12, 18:39): ovozli nusxa YUKLANDI, video id `_Ry8YVuhvDQ`**, yopiq, bolalar uchun emas, 29.12 20:25 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 28.12 ning yagona yuklashi ishlatildi. Ochilganini 30.12 da tekshir. YT-Nazoratchi 28.12 da yana o‘tkazdi.
 - **29.12, 18:37 da `youtube/shorts/2026-12-30_temir_ovozli.mp4` yuklansin** (oxirida Temir e’lon qilingan, tartib almashmasin).
 - Papka: `youtube/drafts/2026-12-27_sakkizoyoq/` (mp4, render.py, ssenariy.md, meta.json).
 - YT-Nazoratchi birinchi nusxani to‘xtatdi ("temir" yozuvi oqsil yozuviga yopishgan edi), tuzatilgan nusxani o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
