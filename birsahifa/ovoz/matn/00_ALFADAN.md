@@ -1,3 +1,12 @@
+# 2026-12-28, 14:45: "DUNYO OG'RIB TURAR" 1-YANVAR (egasi videoni ko'rib tasdiqladi: "shu zo'r")
+
+- **1-yanvar, juma, 20:25:** `drafts/2027-01-01_dunyo_ogrib/` (video 51,9 s, cover.jpg, caption.txt; video sha256 boshi b6d38ac9fa1ab584). Hammasi tayyor, qayta yasalmaydi, matn o'zgartirilmaydi.
+- **Ovoz qoidasidan istisno, faqat shu video uchun:** ovoz egasiniki emas, qo'shiqni egasi o'zi Gemini'da yaratgan va shu variantni tanlagan. Joylaganda `is_ai_generated: true`.
+- Yangi yil mavzusi yo'q qoidasi kuchda: tabrik qo'shilmaydi.
+- Oldingi videolardan biri surilsa, bu ham bir kun suriladi va egasiga aytiladi. Kuniga bitta post.
+- Izohlarda siyosiy bahsga kirilmaydi, tomon olinmaydi.
+
+---
 # 2026-12-28, 11:00: DASTURXON 30-DEKABRDA, YANGI YIL MAVZUSI YO'Q (egasining qarori, pastdagi sanalardan ustun)
 
 Egasi: "Bir kechalik dasturxon odamlar ko'proq kiradigan vaqtga, 31 ga emas, ertaroq" va "yangi yil bizni bayram emas aslida". Kun va soatni tanlashni Alfaga topshirdi.
