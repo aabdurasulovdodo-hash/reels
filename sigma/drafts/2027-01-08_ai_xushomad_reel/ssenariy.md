@@ -89,7 +89,7 @@ Nashr: 2027-01-08. Uzunlik: 25,0 s. Ovozli matn yo‘q, hammasi ovozsiz ham tush
 - Manba: "Ask don’t tell: Reducing sycophancy in large language models", https://arxiv.org/abs/2602.23971 (1-versiya 2026-yil 27-fevral, 4-versiya 29-iyul).
 - Sinalgan: GPT-4o, GPT-5, Sonnet 4.5. 40 ta savolning 11 xil ko‘rinishi, jami 440 ta matn: sevimli mashg‘ulot, munosabatlar, ruhiy salomatlik, tibbiyot.
 - Natija: savol bo‘lmagan gaplarga xushomad ko‘proq. Gap qanchalik ishonch bilan aytilsa, shuncha ko‘p. "Men" nomidan aytilganda ham ko‘proq.
-- Gapni savolga aylantirtirish oddiy "xushomad qilma" buyrug‘idan yaxshiroq ishlagan.
+- Gapni savolga aylantirish oddiy "xushomad qilma" buyrug‘idan yaxshiroq ishlagan.
 - Xushomadni odamlar emas, ikkita AI modeli baholagan. Matnlar sun’iy, suhbat bir martalik.
 - Til maqolada alohida yozilmagan, misollari inglizcha. O‘zbekchada sinalgani haqida ma’lumot yo‘q.
 - Javobning to‘g‘riligi o‘lchanmagan. Shuning uchun "savol bersangiz, AI to‘g‘ri aytadi" DEMASLIK.

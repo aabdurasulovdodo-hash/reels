@@ -1,0 +1,20 @@
+Guruchning kilosi qaysida arzon: kichigidami yoki kattasidami? 👇
+
+Kichigi: 2 kg, 30 000 so‘m
+Kattasi: 5 kg, 80 000 so‘m
+
+Narxni kiloga bo‘lsak, kichigida 15 000, kattasida 16 000 so‘m chiqadi. Demak, katta qadoq doim ham arzon emas.
+
+Do‘konda hisoblashga erinsangiz, ikkala narx yorlig‘ini suratga olib, AI chatga shuni yozing:
+
+Rasmda [guruch]ning ikkita narxi bor. Avval har birining og‘irligi va narxini yoz. Keyin [1 kg] narxini hisobla va qaysi biri arzonligini ayt. Raqam xira bo‘lsa, taxmin qilma, mendan so‘ra.
+
+⚠️ AI suratdagi raqamni xato o‘qishi mumkin. Yozganini yorliq bilan solishtiring, hisobni kalkulyatorda tekshiring. Sifati va yaroqlilik muddatiga ham qarang.
+
+Rasm qabul qiladigan AI chat kerak, masalan, Gemini. Bepul foydalanishda limiti bor. Videodagi narxlar va AI javobi shunchaki misol.
+
+💬 Endi siz toping: 6 ta tuxum 9 000 so‘m, 10 tasi 14 000 so‘m. Donasi qaysida arzon? Izohda yozing
+📌 Do‘konga borishdan oldin saqlab qo‘ying
+📤 Do‘stingizga yuboring, u ham topa olarmikan?
+
+#suniyintellekt #jumboq #prompt #aiuz
