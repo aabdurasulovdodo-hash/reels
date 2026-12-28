@@ -1,0 +1,24 @@
+Bu otning nechta oyog‘i bor? 👇
+
+Beshta. 2025-yilgi tadqiqotda esa 5 ta AI modeli bunday rasmlarda ko‘pincha adashgan. Natijalar:
+• oddiy rasmlarda: 100% to‘g‘ri
+• oyoqlari soni o‘zgartirilgan hayvonlarda: atigi 2% ga yaqini to‘g‘ri
+• oyoq sanashdagi xatolarning 94% ga yaqini: AI odatdagi sonni aytgan
+
+AI’ga rasmdagi narsani sanatsangiz, bular yordam berishi mumkin:
+1. Fonni olib tashlang, kerakli narsani kattalashtiring.
+2. Rasm bilan birga shuni yozing:
+
+Rasmda nechta [oyoq] bor? Taxmin qilma. Bittalab sana. Har birining joyini ayt.
+
+3. O‘zingiz ham sanang. Eng muhimi shu.
+
+Tadqiqotda fonni olib tashlash barcha topshiriqlardagi o‘rtacha aniqlikni 17% dan 38% ga oshirgan. Shunga o‘xshash promptlar unda ozgina yordam bergan. Kattalashtirish va aynan shu prompt esa bizning maslahatimiz. Yangi modellar yaxshiroq sanashi mumkin. Videodagi chat shunchaki misol.
+
+Manba: “Vision Language Models are Biased”, arxiv.org/abs/2505.23941
+
+💬 Video oxiridagi xo‘rozning nechta oyog‘i bor? Izohda yozing
+📌 Saqlab qo‘ying
+📤 Do‘stingizga yuboring, u ham sanab ko‘rsin
+
+#suniyintellekt #jumboq #prompt #aiuz
