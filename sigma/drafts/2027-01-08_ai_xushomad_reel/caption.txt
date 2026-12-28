@@ -1,0 +1,22 @@
+Nega AI muzdan yasalgan choynakni ham maqtayapti? 👇
+
+Chunki unga savol emas, tayyor fikr berildi: “Zo‘r g‘oya-ku!”
+
+2026-yilgi tadqiqotda 3 ta AI modeli sinalgan. Odam fikrini aytganda, ular savol berilgandagidan ko‘proq xushomad qilgan. Gap qancha ishonch bilan aytilsa, xushomad ham shuncha ko‘paygan.
+
+❌ Menimcha, bu zo‘r g‘oya!
+✅ Bu g‘oya ish beradimi?
+
+Savol tuzishga erinsangiz, shuni nusxalab oling:
+
+Avval gapimni betaraf savolga aylantir, keyin shu savolga javob ber. Zaif tomonini ham ayt. Gapim: [fikringiz]
+
+Bu xushomadni kamaytirishi mumkin, lekin javob to‘g‘ri chiqishiga kafolat emas. Muhim qarorda o‘zingiz ham tekshiring. Tadqiqotdagi misollar inglizcha, videodagi suhbat esa shunchaki misol.
+
+Manba: “Ask don’t tell: Reducing sycophancy in large language models”, arxiv.org/abs/2602.23971
+
+💬 Shokolad tova haqida AI’dan qanday so‘ragan bo‘lardingiz? Savolingizni izohda yozing
+📌 Saqlab qo‘ying
+📤 G‘oyasi ko‘p do‘stingizga yuboring
+
+#suniyintellekt #prompt #aiuz #foydalimaslahat

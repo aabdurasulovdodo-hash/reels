@@ -1,6 +1,6 @@
-# Reel #13: Bu otning nechta oyog‘i bor?
+# Reel #11: Bu otning nechta oyog‘i bor?
 
-Nashr: 2027-01-02. Uzunlik: 25,0 s. Ovozli matn yo‘q, hammasi ovozsiz ham tushunarli.
+Nashr: 2026-12-31. Uzunlik: 25,0 s. Ovozli matn yo‘q, hammasi ovozsiz ham tushunarli.
 
 **Hisoblash qoidasi:** har bir raqam, yorliq, muhr va doimiy @har_kuni_ai_uz ham 1 so‘z. "Bir vaqtda" – ekranda birga turgan eng ko‘p so‘z.
 

@@ -2,7 +2,7 @@
 """Reel "Bu otning nechta oyog'i bor?": character animation drawn entirely in code.
 
 Usage:
-  python3 sigma/ot_reel.py [draft_dir] [--dars 13]     full render -> reel.mp4 + cover.jpg
+  python3 sigma/ot_reel.py [draft_dir] [--dars 11]     full render -> reel.mp4 + cover.jpg
   python3 sigma/ot_reel.py --cover-only
   python3 sigma/ot_reel.py --stills 0,3.5,6.2 --out DIR   full-size PNG frames
   python3 sigma/ot_reel.py --sheet 0,25,0.5 --out DIR     contact sheet (from,to,step)
@@ -34,8 +34,8 @@ from reel import (CW, DARK, FPS, H, HANDLE, MINT, MUTED, NAVY_TOP, RED, SAFE_L, 
 DUR = 25.0
 SR = 48000
 DRAFT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "drafts",
-                     "2027-01-02_besh_oyoqli_ot_reel")
-DARS = 13                                 # lesson number in the pill (--dars)
+                     "2026-12-31_besh_oyoqli_ot_reel")
+DARS = 11                                 # lesson number in the pill (--dars)
 TAU = 2 * math.pi
 
 
