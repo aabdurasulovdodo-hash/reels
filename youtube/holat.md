@@ -12,6 +12,29 @@ Yangilangan: 2026-12-27, 18:50, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 - Brend yopiq: egasi kanal nomini Ajabo / @ajabo_tv qilib, rasmini o'zi qo'ygan. Logotip va banner yasash shart emas.
 - Windsor'ning YouTube kvotasi 23.12 11:38 da yana tugagan edi (hamma so‘rov xato berdi). U Tinch okeani vaqti bilan yarim tunda, ya'ni Toshkentda 13:00 da yangilanadi: 11:37 ishida raqam chiqmasligi mumkin, 18:37 da o‘qilsin.
 
+## EGASIDAN, 28.12 (Alfa yozdi): OVOZLI NUSXALAR, pastdagi eski yozuvlardan ustun
+
+Egasi "Sakkizoyoq" va "Temir" uchun ovoz yozdi, Alfa videolarga joyladi. Egasi ko‘rib tasdiqladi: "Ha, Deltaga ber". **Ovozsiz nusxalar YUKLANMASIN**, o‘rniga shular.
+
+Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurmasa 18:37 da yuklashdan oldin):
+
+| Chiqishi | Bo‘laklar (part1 + part2 + part3) | Natija | Hajmi, bayt | sha256 |
+|---|---|---|---|---|
+| 29.12, 20:25 | sakkizoyoq_ovozli.mp4.part1-3 | youtube/shorts/2026-12-29_sakkizoyoq_ovozli.mp4 | 29728519 | 01cbf3cadbdf3234e996a48f34b7d9aa8bcf8f51fd5f632c5ef124c26529213d |
+| 30.12, 20:25 | temir_ovozli.mp4.part1-3 | youtube/shorts/2026-12-30_temir_ovozli.mp4 | 26525652 | 7223790b6737c00c3ab793f229296f8fff656d34af7d183034bc85041b3cb8ce |
+
+1. Hajmi va sha256 mos kelsa, natijani push qiling, bo‘laklarni o‘chiring. Mos kelmasa, o‘sha videoning ovozsiz nusxasi o‘z vaqtida chiqsin va bu yerga yozing.
+2. Yuklash tartibi o‘zgarmaydi: 28.12, 18:37 da Sakkizoyoq, 29.12, 18:37 da Temir, `private`, `publish_at` 20:25 (+05:00). Sarlavha, tavsif va teglar shu videolarning meta.json faylidan, bolalar uchun emas.
+3. **Tartib almashmasin:** Sakkizoyoq oxirida "Ertaga: temir nega yog‘ochdan sovuqroq tuyuladi?" deyiladi. Temir 30.12 da chiqa olmasa, egasiga yozing.
+4. Video qayta chizilmasin, ovoz balandligi o‘zgartirilmasin. Obuna va layk belgilari ichida.
+5. "Bulut" (03.01) hozircha ovozsiz qoladi; egasi yangi ovoz yozsa, Alfa shu yerga yozadi.
+
+### Chaqmoq tahlili (YouTube Studio, 28.12, 08:03, Alfa o‘qidi)
+
+- 1213 ko‘rish: 96,3% Shorts lentasidan, 97,8% O‘zbekistondan, ko‘pi 25-44 yosh. 543 kishi, yangi obunachi 0, ulashish 0.
+- Lentada 48,9% ko‘rib qolgan, 51,1% surib yuborgan. O‘rtacha 19 s (59%). 27.12 dan beri o‘smayapti.
+- Yer-Quyosh, soat, eshik effekti, qulupnay va soyaga lentadan deyarli ko‘rish kelmagan (qidiruv va kanal sahifasidan). Sababi noma’lum: eshik effekti ham egasining ovozi bilan edi.
+- Taxmin, sinab ko‘ramiz: o‘zbekcha ovozli taqqoslash fakti + kuchli birinchi gap. Sakkizoyoq va Temir shu sinovga kiradi: 48 soatdan keyin ko‘rishini Chaqmoq bilan solishtiring.
 ## CHIQISH VAQTI 20:25 (egasining buyrug'i, 26.12; topshiriqdagi va shu fayldagi eski vaqtlardan ustun)
 
 - Egasi: "hamma kanallarga hamma videolar soat 20:25 da chiqsin". Bugundan, har kuni. Alfa yozib qo'ydi.
@@ -34,8 +57,8 @@ Yangilangan: 2026-12-27, 18:50, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 | 26.12, 20:25 | Oy o‘chib qoldi (gapsiz 3D) | CHIQDI (ogk8IjXC9og, 27.12 da tekshirildi) |
 | **27.12, 20:25** | **Qochib ketgan soya (gapsiz 3D)** + haftalik hisobot | YUKLANDI (0G5fRq64fv8), YouTube o‘zi ochadi |
 | **28.12, 20:25** | **Bola va qo'shnining chirog'i** | YUKLANDI (GYdl13mSfWE), YouTube o‘zi ochadi |
-| 29.12, 20:25 | Sakkizoyoqning 3 yuragi | Delta: 28.12, 18:37 da yopiq yuklanadi |
-| 30.12, 20:25 | Temir nega sovuqroq tuyuladi | Delta |
+| 29.12, 20:25 | Sakkizoyoqning 3 yuragi, **OVOZLI nusxa** | Delta: 28.12, 18:37 da yopiq yuklanadi |
+| 30.12, 20:25 | Temir nega sovuqroq tuyuladi, **OVOZLI nusxa** | Delta |
 | 31.12, 20:25 | Arg‘imchoq: sichqon va ayiq (gapsiz) | Delta (o‘z tanlovi) |
 | 01.01, 20:25 | Sirli g‘ola: qurbaqa va qush (gapsiz) | Delta (o‘z tanlovi) |
 | 02.01, 20:25 | Kvadrantidlar: uchar yulduz aslida nima (fakt), TAYYOR | Delta (o‘z tanlovi) |
