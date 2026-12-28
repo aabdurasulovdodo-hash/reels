@@ -1,3 +1,9 @@
+# 2026-12-28, 06:40: OBUNAGA CHAQIRIQ (egasi tasdiqladi)
+
+- MANZIL 4-qism caption.txt ning 2-qatoriga "Oxiri ertaga, 20:25 da. O'tkazib yubormaslik uchun obuna bo'ling" qo'shildi. Shu matn bilan joyla, o'zgartirma. Videoga tegilmaydi.
+- 29.12 da yozib qo'y: 28.12 dagi yangi obunachilar soni (oldingi kunlar: 2, 3, 7). Chaqiriq foyda berdimi, shundan bilamiz.
+
+---
 # 2026-12-26, 15:30: POST VAQTI 20:25 (egasining buyrug'i, hamma fayldagi eski vaqtlardan ustun)
 
 Egasi: "hamma kanallarga hamma videolar soat 20:25 da chiqsin". Bugundan, har kuni.
