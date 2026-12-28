@@ -1,3 +1,21 @@
+# 2026-12-28, 11:00: DASTURXON 30-DEKABRDA, YANGI YIL MAVZUSI YO'Q (egasining qarori, pastdagi sanalardan ustun)
+
+Egasi: "Bir kechalik dasturxon odamlar ko'proq kiradigan vaqtga, 31 ga emas, ertaroq" va "yangi yil bizni bayram emas aslida". Kun va soatni tanlashni Alfaga topshirdi.
+
+| Kun, 20:25 | Video |
+|---|---|
+| 28-dekabr | Manzil 4 |
+| 29-dekabr | Manzil 5 |
+| **30-dekabr** | **Bir kechalik dasturxon** (`drafts/2026-12-30_dasturxon/`, ALFADAN.md bo'yicha) |
+| **31-dekabr** | **Yo'ldaman** (`drafts/2026-12-30_yoldaman/`, faqat kuni bittaga surildi, qolgan shartlari o'sha) |
+
+1. 06 matni uchun ovoz KUTILMAYDI: egasi yozgan, video tayyor.
+2. **Yangi yil mavzusi umuman yo'q:** tabrik, archa, qorbobo, "Yangi yil" so'zi va #yangiyil videoda, muqovada, matnda, izoh javobida ishlatilmaydi. Egasi: bu bizning bayramimiz emas. Boshqa odamlarni tanqid ham qilinmaydi, shunchaki tilga olinmaydi.
+3. G'oyalar navbatidagi "Yangi yilni ikki marta kutadigan ona" o'chirilsin, o'rniga sanaga bog'lanmagan mavzu olinsin.
+4. 03_oyiga_atigi matnidan "Yangi yil oldidan" olib tashlandi, yangi matn shu papkada.
+5. Manzil 5 kechiksa: avval Manzil tugaydi, qolganlari bittadan suriladi va egasiga aytiladi.
+
+---
 # 2026-12-28, 06:40: OBUNAGA CHAQIRIQ (egasi tasdiqladi)
 
 - MANZIL 4-qism caption.txt ning 2-qatoriga "Oxiri ertaga, 20:25 da. O'tkazib yubormaslik uchun obuna bo'ling" qo'shildi. Shu matn bilan joyla, o'zgartirma. Videoga tegilmaydi.
