@@ -8,6 +8,11 @@ Oxirgi yangilanish: 2026-12-28 10:35 (Toshkent)
 - 20:05 ishida avval hammasini tayyorla (push, GitHub Pages, muqova, matn, tekshiruv), keyin Toshkent vaqti bilan 20:25 ni kut va postni 20:25 da joyla, oldin emas. Tayyor bo'lmasa, tayyor bo'lishi bilan joyla va egasiga ayt.
 - 26-dek "Begona ovoz" 20:25 da chiqdi. Bu bo'lim doimiy, o'chirilmasin.
 
+## YANGI YIL MAVZUSI YO'Q (egasining gapi, 28-dek; pastdagi jadvaldan ustun)
+- Egasi: "yangi yil bizni bayram emas aslida". Alfa yozib qo'ydi.
+- **#10 "yangi_yil_rejasi" va #11 "yangi_yil_tabrigi" JOYLANMAYDI.** O'chirilmasin, faqat chetga olinsin. O'rniga navbat ikki kunga oldinga suriladi: 30-dek "Konspektni yoping" (sessiya_7_kun), 31-dek "Bu otning nechta oyog'i bor?", 1-yan "AI shifokor" va hokazo. Raqam va sana ko'rinadigan joylarni `--dars N` bilan to'g'rila, har biri yana nazoratdan o'tsin. Oxirida ochilgan ikki kunga yangi mavzu tayyorla.
+- 28-dek "Luna va Tikan" va 29-dek "Do'stimdan kelgan fayl" o'zgarmaydi.
+- Bundan keyin tabrik, archa, qorbobo, "Yangi yil" so'zi va #yangiyil videoda, muqovada va matnda ishlatilmaydi. "Biznes 10 prompt" karuselidagi "Yangi yil aksiyasi" slaydi ishlatilsa, "Bayram aksiyasi" qilib o'zgartirilsin. Boshqalarni tanqid ham qilinmaydi.
 ## EGASIDAN TOPSHIRIQ (25-dek, ochiq): "Luna va Tikan" 1-video
 - Egasi 25-dekabrda videoni ko'rib, "Ha, Sigma'ga ber" dedi (Alfa yozib qo'ydi). Tafsilot: `sigma/EGASIDAN_luna_tikan.md`. Muqova va matn: `sigma/drafts/luna_tikan_1_reel/`.
 - QAROR (26-dek): 28-dek 19:47. Video yig'ildi, sha256 mos: sigma/reels/2026-12-28_luna_tikan.mp4; muqova tayyor; caption tuzatildi. Nashrda is_ai_generated=true (Luna ovozi AI). "Mijoz qimmat dedi" 4-yanvarga (#15) surildi. Joylangach havolani egasiga yozish, keyin shu bo'limni o'chirish.
