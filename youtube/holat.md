@@ -12,6 +12,9 @@ Yangilangan: 2026-12-27, 18:50, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiq
 - Brend yopiq: egasi kanal nomini Ajabo / @ajabo_tv qilib, rasmini o'zi qo'ygan. Logotip va banner yasash shart emas.
 - Windsor'ning YouTube kvotasi 23.12 11:38 da yana tugagan edi (hamma so‘rov xato berdi). U Tinch okeani vaqti bilan yarim tunda, ya'ni Toshkentda 13:00 da yangilanadi: 11:37 ishida raqam chiqmasligi mumkin, 18:37 da o‘qilsin.
 
+## YANGI YIL MAVZUSI YO'Q (egasining gapi, 28.12)
+
+Egasi: "yangi yil bizni bayram emas aslida". Tabrik, archa, qorbobo, "Yangi yil" so'zi va tegi video, sarlavha, tavsifda ishlatilmaydi. Jadval o'zgarmaydi; 31.12 va 01.01 videolarida shunaqa narsa bo'lsa, yuklashdan oldin olib tashlansin.
 ## EGASIDAN, 28.12 (Alfa yozdi): OVOZLI NUSXALAR, pastdagi eski yozuvlardan ustun
 
 Egasi "Sakkizoyoq" va "Temir" uchun ovoz yozdi, Alfa videolarga joyladi. Egasi ko‘rib tasdiqladi: "Ha, Deltaga ber". **Ovozsiz nusxalar YUKLANMASIN**, o‘rniga shular.
