@@ -60,3 +60,21 @@ Torlar va yurak urishi vaqtlari: `drafts/2026-12-27_manzil_3/script.json`, `"sir
 | Eshik taqillashi (bo‘g‘iq, ikki marta) | 35,2; 36,1 |
 | 2-zarba («Hech kim ochmadi» dan keyin) | ko‘tarilish 38,31-38,58; jimlik 38,60-38,76; zarba 38,76: cho‘qqi -9,7 dB, 68% 120-400 Hz |
 Zarbalar so‘zni yopmaydi. O‘lchandi, eshitilmadi.
+
+## 5-qism (28.12, 47,13 s)
+| O‘lchov | Qiymat |
+|---|---|
+| Umumiy | -16,0 LUFS, true peak -3,4 dB |
+| Ovoz fondan baland, 29 ta gapning eng kami | 17,3 dB (talab 14) |
+| Har 0,2 s oynada | eng kami 15,0; o‘rtachasi 23,1 dB |
+| Fon spektri | 20-120 Hz -5,1; 120-400 Hz -2,6; 400-1500 Hz -8,4; 1,5 kHz dan yuqori -37,9 dB |
+| 1,5 kHz dan yuqori, eng baland 0,2 s | -53,5 dB (ovoz -21,8 dB) |
+
+| Effekt | Vaqti, s |
+|---|---|
+| Eshik taqillashi (bo‘g‘iq) | 0,10; 1,30 |
+| Yurak urishi va torlar | 0,1-6,1 (78→85 zarba/daqiqa); torlar yana kalit kirganidan «hovliga olib chiqdik» gacha (7,0-13,4); 25,7-31,1 juda past |
+| Yagona zarba («Kalitim mashinada qoldi» dan keyin) | ko‘tarilish 6,03-6,26; jimlik 6,28-6,43; zarba 6,43: cho‘qqi -10,3 dB (ovozniki -3,7), 66% 120-400 Hz |
+| Deyarli jimlik (fon -61…-67 dB) | 14,0-21,0 («Qor yog‘yapti» dan «Sovuq» gacha) |
+| Pianino, siyrak, 12 nota | «Sovuq» dan keyin, 21,5 s dan oxirigacha |
+Zarba so‘zni yopmaydi. O‘lchandi, eshitilmadi.

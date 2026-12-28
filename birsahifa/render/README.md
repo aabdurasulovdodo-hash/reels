@@ -62,3 +62,8 @@ Files: `sdf.cpp` (3-D renderer, auto-compiled with g++ into /tmp), `engine.py` (
 * H: the driver's house. `frame`: yard (whole house, lit window, no smoke; tracks lights = headlights, hush = darker) | flue (chimney mouth from above, `what` brush | rag | shut, `day`: 1 = the usta's memory, track put 0..1 = rag pushed in) | stove (fire behind the iron door) | door (`knock` [times], track put 1 = fist at the door, 0 = gone).
 * T pedal + `"gas": 1` = right pedal. K + `"caller": "tez"` = call to 103.
 * Caption y: rear / yard 1380, flue 1400-1450, stove 1450.
+
+## Added 2026-12-28, 5th part of MANZIL (`sets7.py`)
+* H frames: turnkey (tracks put = key goes in, open = it turns) | opendoor, window (track open) | grip (small hand on the father's finger, track put) | face (outside; `who` haydovchi | usta, `doc` 1 = medic's shoulder; tracks turn, gx, gy, bow, brow, sad, smile, talk, shut, amb) | kid | family. T frame dash = the driver's key under the drawing.
+* H yard: `"opened": 1` = door and windows open, `"view": "up"` = chimney and snow; tracks amb (ambulance light), dawn (morning, smoke from the chimney). H stove: track fire 1..0.
+* Women and children: keep smile <= .25 (above that teeth show). `chars.BROW` = brow thickness.

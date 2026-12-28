@@ -13,9 +13,10 @@ def _bricks():
 def brick(sc_=.42): _bricks(); return mat('#8a4a38', 7, .9, .02, a=1.6, b=.02, tex='gisht', tm=5, uv=(sc_, sc_, .5, .5), wrap=1)
 FIST = dict(f=[(1.45, 1.70, 1.0), (1.45, 1.72, 1.0), (1.45, 1.72, 1.0), (1.45, 1.70, 1.0)], th=(.35, 1.1, .9), sp=.0)
 SNOWH = [Particles(170, (-9, -1, 1), (9, 13, 17), (.5, -1.5, .3), .032, 51, wob=.5), Particles(60, (-3, -4, -2), (3, 4, 3), (.4, -1.2, .2), .016, 52, wob=.4)]
+def extra7(s, x, what, *a): return x   # part 5 options of the yard, see sets7.py
 class SetH:
     """tracks: push, lights (headlights on the house 0..1), hush (0..1 darker), open (door 0..1), warm. flue: `what` brush | rag | shut, `day`: 1 = the usta's memory; door: `knock` [times]; yard: `smoke` 1"""
-    TR = dict(push=0., lights=0., hush=0., open=0., warm=1., put=1.)
+    TR = dict(push=0., lights=0., hush=0., open=0., warm=1., put=1., fire=1., dawn=0., amb=0.)
     def __init__(s, shot): s.shot = shot; s.tr = tracks(shot, s.TR); s.ph = shot.get('phase', 0.); _bricks()
     def frame(s, t, dur, i=0): s.p = t / max(dur, .1); s.v = lambda n: s.tr(n, t); s.T = t + s.ph; return getattr(s, 'f_' + s.shot.get('frame', 'yard'))(t, i)
     def jig(s, a=1.): return V(.05 * noise1(s.T * .5, 3), .04 * noise1(s.T * .7, 2), 0) * a
@@ -26,8 +27,8 @@ class SetH:
         f[:] = lin('#0b1430').astype(F32) * (.55 + .5 * y / hor) + lin('#46568c').astype(F32) * .22 * np.exp(-((y - hor) / .22) ** 2); return f
     def f_yard(s, t, i):
         """the whole house: one lit window, no smoke from the chimney"""
-        pu = s.v('push') + .5 * s.p; j = s.jig(); cam = Cam(V(-2.6 + .5 * s.p, 2.5, 27.0 - 4.0 * pu) + j, V(.25, 3.7 - .25 * pu, 0) + j * .6, 34); f = s.sky(.62); h = 1 - .55 * s.v('hush'); L = s.v('lights'); fl = 1 + .04 * noise1(s.T * 6, 4)
-        sc = Scene(); sc.ambient(tuple(np.array((.050, .066, .13)) * h), tuple(np.array((.035, .04, .06)) * h)); sc.light((-9, 15, 9), '#8fa9f0', .50 * h, ks=6, ref=17); sc.light((1.65, 2.2, 2.4), '#ffb050', 1.0 * fl * h, ref=2.6, shadow=0)
+        pu = s.v('push') + .5 * s.p; j = s.jig(); cam = Cam(V(-2.6 + .5 * s.p, 2.5, 27.0 - 4.0 * pu) + j, V(.25, 3.7 - .25 * pu, 0) + j * .6, 34); cam = extra7(s, cam, 'cam', j); f = s.sky(.62); f = extra7(s, f, 'sky'); h = 1 - .55 * s.v('hush'); L = s.v('lights'); fl = 1 + .04 * noise1(s.T * 6, 4)
+        sc = Scene(); sc.ambient(tuple(np.array((.050, .066, .13)) * h), tuple(np.array((.035, .04, .06)) * h)); sc.light((-9, 15, 9), '#8fa9f0', .50 * h, ks=6, ref=17); sc.light((1.65, 2.2, 2.4), '#ffb050', 1.0 * fl * h, ref=2.6, shadow=0); extra7(s, sc, 'light')
         if L > .01: sc.light((-7 + 9 * s.p, 2.6, 21), '#ffe2b0', .85 * L, ks=8, ref=17)
         sc.group(); sc.box((0, -.5, 4), (30, .5, 26), .05, SNOW)
         for k_, (x, z, r) in enumerate(((-4.2, 1.6, 1.5), (3.9, 1.3, 1.2), (4.6, 5.5, 1.3), (-4.4, 7.5, 1.4))): sc.group(); sc.ell((x, -.05, z), (r * 1.6, .55, r), SNOW)
@@ -36,12 +37,12 @@ class SetH:
         for q in (-1, 1): sc.group(); sc.box((0, 4.72, -2.6 + q * 1.62), (4.45, .10, 2.05), .05, mat('#3b2a24', 0, .8), rot=Rx(q * .60)); sc.group(); sc.box((0, 4.90, -2.6 + q * 1.62), (4.50, .15, 2.08), .14, SNOW, rot=Rx(q * .60))
         for q in (-1, 1): sc.group(); sc.add(5, T(q * 3.92, 4.55, -2.6), (.10, 1.1, 2.6, .04, .05), PLAST, 0, 0, br=3.2)
         sc.group(); sc.box((1.75, 5.75, -2.0), (.42, 1.15, .42), .03, brick(.7)); sc.group(); sc.box((1.75, 6.92, -2.0), (.52, .10, .52), .03, brick(.7)); sc.group(); sc.box((1.75, 7.06, -2.0), (.50, .09, .50), .08, SNOW)
-        sc.group(); sc.box((-.55, 1.42, .03), (.80, 1.42, .06), .03, FRAME_); sc.group(); sc.box((-.55, 1.36, .09), (.66, 1.30, .05), .03, WOOD); sc.group(); sc.ball((-.08, 1.35, .20), .07, BRASS); sc.group(); sc.box((-.55, .07, .55), (1.0, .10, .50), .04, SNOW)
+        sc.group(); sc.box((-.55, 1.42, .03), (.80, 1.42, .06), .03, FRAME_); extra7(s, sc, 'door') if s.shot.get('opened') else (sc.group(), sc.box((-.55, 1.36, .09), (.66, 1.30, .05), .03, WOOD), sc.group(), sc.ball((-.08, 1.35, .20), .07, BRASS)); sc.group(); sc.box((-.55, .07, .55), (1.0, .10, .50), .04, SNOW)
         gl = mat('#ffc163', 6, .5, emi=1.9 * fl, tex=None); sc.group(); sc.box((1.75, 2.05, .02), (.84, .92, .06), .03, FRAME_); sc.group(); sc.box((1.75, 2.05, .07), (.70, .78, .03), .01, mat('#ffbe5e', 0, .5, emi=2.0 * fl)); sc.group(); sc.box((1.75, 2.05, .12), (.035, .78, .03), .01, FRAME_); sc.box((1.75, 2.25, .12), (.70, .03, .03), .01, FRAME_); sc.group(); sc.box((1.75, 1.10, .16), (.92, .06, .16), .05, SNOW)
         sc.group(); sc.box((-2.55, 2.05, .02), (.78, .92, .06), .03, FRAME_); sc.group(); sc.box((-2.55, 2.05, .07), (.64, .78, .03), .01, mat('#0d1426', 0, .6, .03)); sc.group(); sc.box((-2.55, 2.05, .12), (.035, .78, .03), .01, FRAME_)
         for q in range(9):   # fence on both sides
             for w in (-1, 1): x = w * (4.6 + .62 * q); sc.group(); sc.box((x, .75, .2), (.22, .85, .05), .04, WOOD); sc.group(); sc.ell((x, 1.62, .2), (.23, .08, .10), SNOW)
-        o, d = live(sc, cam); over(f, o)
+        o, d = live(sc, cam); over(f, o); extra7(s, f, 'post', cam)
         x, y, z = cam.proj((1.75, 2.05, .2)); glow_disc(f, x, y, 330, np.array([1., .62, .25]) * .16 * h)
         if L > .01: x, y, z = cam.proj((-.5, 1.2, 1)); glow_disc(f, x, y, 800, np.array([1., .85, .6]) * .07 * L)
         for a_, sp in ((SNOWH[0], .9), (SNOWH[1], .6)): a_.draw(f, cam, s.T, np.array([.70, .78, .95]) * sp * (h * .7 + .3), 14, .05)
@@ -75,12 +76,12 @@ class SetH:
         return s.out(f, i, exposure=1.1 if day else 1.35, sat=.80 if day else 1.05)
     def f_stove(s, t, i):
         """a tiled stove, fire behind the iron door"""
-        pu = s.v('push') + .5 * s.p; j = s.jig(.5); cam = Cam(V(1.5 - .5 * s.p, 2.1, 8.2 - 1.0 * pu) + j, V(.1, 1.75, 0) + j * .6, 34); f = np.zeros((H, W, 3), F32); f[:] = lin('#07080d').astype(F32); fi = .80 + .22 * noise1(s.T * 7, 2) + .12 * noise1(s.T * 15, 5)
+        pu = s.v('push') + .5 * s.p; j = s.jig(.5); cam = Cam(V(1.5 - .5 * s.p, 2.1, 8.2 - 1.0 * pu) + j, V(.1, 1.75, 0) + j * .6, 34); f = np.zeros((H, W, 3), F32); f[:] = lin('#07080d').astype(F32); fi = (.80 + .22 * noise1(s.T * 7, 2) + .12 * noise1(s.T * 15, 5)) * s.v('fire')
         sc = Scene(); sc.ambient((.035, .042, .075), (.030, .022, .018)); sc.light((-4, 5, 4), '#7f9ff0', .50, ks=6, ref=6); sc.light((.0, 1.25, 1.9), '#ff7a24', .34 * fi, ref=2.0, shadow=0); sc.light((.2, .4, 3.4), '#ff8a30', .26 * fi, ref=2.4, shadow=0)
         sc.group(); sc.box((0, -.3, 2), (9, .3, 8), .02, mat('#5a3a26', 8, .55, .06, a=.7, b=.012, c=0)); sc.group(); sc.box((0, 4, -2.2), (9, 6, .3), .02, mat('#8d8478', 7, .95, .01, a=.5, b=.02)); w = mat('#d6cdbf', 7, .8, .03, a=.8, b=.018)
         sc.group(); sc.box((0, 1.75, -.6), (1.75, 1.85, 1.2), .08, w); sc.group(); sc.box((0, .16, -.5), (1.95, .20, 1.45), .05, brick(.6)); sc.group(); sc.box((0, 3.66, -.6), (1.92, .12, 1.36), .05, w); sc.group(); sc.box((.55, 5.6, -1.0), (.62, 2.0, .62), .05, w)
         fire = mat('#ff7a1e', 0, .5, emi=1.5 * fi); sc.group(); sc.box((0, 1.25, .60), (.80, .66, .06), .06, IRON); sc.group(); sc.box((0, 1.25, .66), (.62, .48, .05), .05, IRON)
-        for q in range(4): sc.group(); sc.box((-.36 + .24 * q, 1.32, .705), (.055, .24, .02), .015, vary(fire, emi=(1.3 + .5 * noise1(s.T * 9 + q * 3, q)) * 1.0))
+        for q in range(4): sc.group(); sc.box((-.36 + .24 * q, 1.32, .705), (.055, .24, .02), .015, vary(fire, emi=(1.3 + .5 * noise1(s.T * 9 + q * 3, q)) * s.v('fire')))
         sc.group(); sc.box((0, .60, .66), (.40, .10, .03), .02, vary(fire, emi=.7 * fi)); sc.group(); sc.cone((.50, 1.02, .74), (.50, 1.36, .82), .035, .035, STEEL); sc.group(); sc.box((-.72, 1.55, .68), (.06, .10, .05), .02, IRON); sc.box((-.72, .95, .68), (.06, .10, .05), .02, IRON)
         o, d = live(sc, cam); over(f, o); x, y, z = cam.proj((0, 1.3, .8)); glow_disc(f, x, y, 520, np.array([1., .42, .12]) * .10 * fi); return s.out(f, i, exposure=1.45, tint=(1.02, 1., .98))
     def f_door(s, t, i):

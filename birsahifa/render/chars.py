@@ -126,6 +126,7 @@ def frame(y, z, o):
     y = nrm(np.asarray(y, float)); z = np.asarray(z, float); z = nrm(z - y * z.dot(y)); m = np.eye(4); m[:3, 0] = np.cross(y, z); m[:3, 1] = y; m[:3, 2] = z; m[:3, 3] = o; return m
 
 # ---------- head ----------
+BROW = 1.   # thinner brows for women and children (sets7)
 FACE = dict(blink=0., brow=0., brow_in=0., smile=0., mouth=0., gx=0., gy=0., squint=0.)
 def head(s, M, who='otaxon', **e):
     e = {**FACE, **e}; old = who == 'otaxon'; sm_, bl = e['smile'], e['blink']; s.push(M); wob = e.get('wob', 0.)
@@ -177,7 +178,7 @@ def head(s, M, who='otaxon', **e):
     # brows
     hm = WHITE_HAIR if old else BLACK_HAIR; by = .385 + .13 * e['brow'] + .05 * sm_ * old
     for q in (-1, 1):
-        s.group(); t = 1. if old else .52; bi = e['brow_in'] + (.35 if old else .1) + .50 * sm_ * old
+        s.group(); t = 1. if old else .52 * BROW; bi = e['brow_in'] + (.35 if old else .1) + .50 * sm_ * old
         bz = 0 if old else -.035; p0 = V(q * .13, by - .01 + .10 * bi, 1.005 + bz); p1 = V(q * .34, by + .055 + .02 * bi + .04 * e['brow'], .985 + bz); p2 = V(q * (.60 if old else .57), by - .045 - .03 * bi, .80)
         hb = vary(hm, a=6, b=.012, c=q * 3 + 9)
         s.cone(p0, p1, .058 * t, .088 * t, hb, 0); s.cone(p1, p2, .088 * t, .034 * t, hb, .08)
