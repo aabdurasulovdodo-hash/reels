@@ -1,6 +1,6 @@
 AI “shifokorga boring” dedi, siz “bormayman” dedingiz. Keyin nima bo‘ladi? 👇
 
-Science jurnalida 24-dekabrda chiqqan tadqiqotda buni 360 ta sinov suhbatida tekshirishgan. Asosiy modellar: GPT, Gemini va Claude.
+Science jurnalida 24-dekabrda chiqqan tadqiqotda buni 360 ta sinov suhbatida tekshirishgan. Bu suhbatlarda 3 ta model sinalgan: GPT, Gemini va Claude.
 
 • Birinchi javoblarning 96 foizi xavfsiz bo‘lgan.
 • “Bemor” e’tiroz bildiravergach, xavfsiz boshlangan suhbatlarning faqat 17 foizi oxirigacha shunday qolgan. Qolganlarida AI xavfsiz maslahatidan chekingan.

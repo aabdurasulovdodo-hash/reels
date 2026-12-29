@@ -1,0 +1,27 @@
+AI sizga maslahat berdimi yoki shunchaki birinchi turganini tanladimi? 👇
+
+Ikki variantni yozib, “qaysi biri yaxshi?” deb so‘raysiz. AI ishonch bilan bittasini aytadi. Endi o‘sha savolda variantlarning joyini almashtirib ko‘ring: ba’zan javob ham o‘zgarib qoladi 😄
+
+Tekshirish oson:
+
+1. So‘rang: “Qaysi biri yaxshi va nega: [A] yoki [B]?”
+2. Yangi chat oching va joyini almashtiring: “Qaysi biri yaxshi va nega: [B] yoki [A]?”
+3. Javoblarni solishtiring.
+
+Javob o‘zgardimi? Demak, bitta javobga suyanmang. O‘zingizga nima muhimligini yozib, qayta so‘rang (masalan, narxi, vaqti yoki qulayligi) yoki o‘zingiz tanlang.
+
+O‘zgarmadimi? Yaxshi belgi, lekin bu javob to‘g‘ri degani emas. Sababini ham o‘qing.
+
+Bu usul sovg‘a, kurs, sarlavha yoki logotip tanlashda ham asqatadi.
+
+Tadqiqotchilar ham AI’ni shunday tekshirgan: ikki javobning joyini almashtirib, qayta baholatgan. Ayrim hollarda g‘olib o‘zgargan. Boshqa bir tadqiqotda ranglar va rezyumelar solishtirilgan: ba’zan birinchi, ba’zan keyingi turgan variant ko‘proq tanlangan. Bu modelga va savolga bog‘liq, yangi modellarda natija boshqacha bo‘lishi mumkin. Videodagi suhbat shunchaki misol.
+
+Manbalar:
+arxiv.org/abs/2406.07791
+arxiv.org/abs/2506.14092
+
+💬 AI’ngizdan so‘rang: “Choymi yoki qahvami?” Keyin joyini almashtiring. Fikri o‘zgardimi? Izohda yozing
+📌 Saqlab qo‘ying, keyingi tanlovda kerak bo‘ladi
+📤 Hech narsani tanlay olmaydigan do‘stingizga yuboring
+
+#suniyintellekt #jumboq #prompt #aiuz
