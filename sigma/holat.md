@@ -1,6 +1,6 @@
 # Sigma — holat (@har_kuni_ai_uz, Windsor id 17841451185889537)
 
-Oxirgi yangilanish: 2026-12-29 15:30 (Toshkent)
+Oxirgi yangilanish: 2026-12-29 20:30 (Toshkent)
 
 ## POST VAQTI 20:25 (egasining buyrug'i, 26-dek; eski 19:47 dan ustun)
 - Egasi: "hamma kanallarga hamma videolar soat 20:25 da chiqsin". Bugundan, har kuni. Alfa yozib qo'ydi.
@@ -25,8 +25,8 @@ Oxirgi yangilanish: 2026-12-29 15:30 (Toshkent)
 - Egasi 26-dekabrda videoni ko'rib, Sigmaga berishni aytdi (Alfa yozib qo'ydi). Tafsilot: `sigma/EGASIDAN_taklifnoma.md`. Video bo'laklari va matn: `sigma/drafts/taklifnoma_reel/`.
 - QAROR (26-dek): 29-dek 20:25. Video yig'ildi, sha256 mos: sigma/reels/2026-12-29_taklifnoma.mp4; muqova tayyor; caption faktlari tekshirildi va tuzatildi. Nashrda is_ai_generated=true. AI-detektorlar 4-yanvarga (#15) surildi. Joylangach havolani egasiga yozish, keyin shu bo'limni o'chirish.
 ## Hisoblagich
-- Nashr qilingan postlar: 8
-- Obunachilar: 20 (2026-12-29 10:06, Windsor)
+- Nashr qilingan postlar: 9 (dars raqami #10: #9 “Do‘stimdan kelgan fayl” joylanmagan)
+- Obunachilar: 20 (2026-12-29 20:06, Windsor)
 
 ## Nashr qilinganlar
 | # | Sana | Format | Mavzu | Havola | Reach | Saqlash | Ulashish |
@@ -38,13 +38,13 @@ Oxirgi yangilanish: 2026-12-29 15:30 (Toshkent)
 | 5 | 2026-12-25 (19:57 Toshkent) | Reel 27,8 s | Google AI Plus 1 yil bepul, 31-dekabrgacha | https://www.instagram.com/reel/DhYCvLahEWr/ (media_id 17987473992133978) | 98 (28-dek 20:07; 103 ko‘rish, o‘rtacha 3,33 s, skip 70,4%, 2 layk, 1 izoh + javobimiz) | 0 | 0 |
 | 6 | 2026-12-26 (20:25 Toshkent) | Reel 41,8 s | Begona ovoz (AI ovoz firibgarligi, egasining videosi) | https://www.instagram.com/reel/Dhaq1BXqUo3/ (media_id 17962190814273053) | **1** (28-dek 20:07, ~48 soat, yakuniy deb olamiz; 1 ko‘rish, 1 layk) | 0 | 0 |
 | 7 | 2026-12-27 (20:26 Toshkent) | Reel 26,2 s | 3 ta AI yangiligi: qaysi biri bizda bepul? | https://www.instagram.com/reel/DhdPsNjz8t8/ (media_id 18118557941162358) | 91 (28-dek 20:07, ~24 soat; 99 ko‘rish, o‘rtacha 2,32 s, skip 84,4%, 1 layk) | 0 | 0 |
-| 8 | 2026-12-28 (20:26 Toshkent) | Reel 44 s | Luna va Tikan 1: bepul video AI va 24 GB (egasining videosi, AI yorlig‘i bilan) | https://www.instagram.com/reel/Dhf0bIEKZ2w/ (media_id 18137287075741541) | **123** (29-dek 10:06, ~14 soat; 140 ko‘rish, o‘rtacha 12,20 s, skip 45,5%, 2 layk, 1 izoh + javobimiz) | 0 | **1** |
+| 8 | 2026-12-28 (20:26 Toshkent) | Reel 44 s | Luna va Tikan 1: bepul video AI va 24 GB (egasining videosi, AI yorlig‘i bilan) | https://www.instagram.com/reel/Dhf0bIEKZ2w/ (media_id 18137287075741541) | **124** (29-dek 20:06, ~24 soat; 141 ko‘rish, o‘rtacha 12,13 s, skip 45,2%, 2 layk, 1 izoh + javobimiz) | 0 | **1** |
+| 10 | 2026-12-29 (20:25 Toshkent) | Reel 26,5 s | Konspektni yoping: AI sizdan so‘rasin (5 ta prompt) | https://www.instagram.com/reel/DhiZPTzNonR/ (media_id 18173350294471652) | 30-dek 10:05 da o‘lchash | – | – |
 
 ## Tayyor qoralamalar (hammasi nazoratdan o‘tgan; sigma/drafts/ ichida)
 | Kun | # | Mavzu | Papka |
 |---|---|---|---|
 | — | — | JOYLANMAYDI (egasining gapi, 29-dek): "Do‘stimdan kelgan fayl". O‘rniga Luna va Tikan 2 (30-dek, egasi tasdiqlasa) | taklifnoma_reel |
-| **29-dek Se 20:25** | 10 | Reel "Konspektni yoping: AI sizdan so‘rasin" (26,5 s). Zaxira karusel: 2026-12-30_sessiya_7_kun. Nashr: sigma/reels/2026-12-30_sessiya_7_kun.mp4 | 2026-12-30_sessiya_7_kun_reel |
 | 31-dek Pa (Luna 2 tayyor bo‘lmasa 30-dek) | 11 | Reel "Bu otning nechta oyog‘i bor?" animatsiya (25 s). Renderer: sigma/ot_reel.py --dars 11 (avval `pip install skia-python --break-system-packages`). Nashr: sigma/reels/2026-12-31_besh_oyoqli_ot.mp4 | 2026-12-31_besh_oyoqli_ot_reel |
 | 1-yan Ju | 12 | Reel "AI: Shifokorga boring. Siz: Bormayman" (26,2 s). 31-dek kechgacha Science manbasini yana ko‘rish; caption’dagi "Asosiy modellar"ni videodagi "3 ta AI model" bilan solishtirish. Nashr: sigma/reels/2027-01-01_ai_shifokor.mp4 | 2027-01-01_ai_shifokor_reel |
 | 2-yan Sha | 13 | Reel "Mijoz qimmat dedi" (31 s). Zaxira karusel: 2026-12-28_biznes_10_prompt (unda "Yangi yil aksiyasi"ni "Bayram aksiyasi" qilish). Nashr: sigma/reels/2027-01-02_biznes_prompt.mp4 | 2027-01-02_biznes_prompt_reel |
@@ -57,7 +57,7 @@ Oxirgi yangilanish: 2026-12-29 15:30 (Toshkent)
 | 9-yan Sha | 20 | Reel YANGI "Kilosi qaysida arzon?" (Og‘maxon, narx jumbog‘i). 25 s, nazoratdan keyin tuzatildi. Renderer: sigma/arzon_reel.py --dars 20. Nashr: sigma/reels/2027-01-09_qaysi_arzon.mp4 | 2027-01-09_qaysi_arzon_reel |
 | 10-yan Ya | 21 | Reel YANGI animatsiya "Moykaga piyodami yoki mashinada?" (To‘ti-bot). 25 s, TAYYOR, nazorat PASS. Renderer: sigma/moyka_reel.py. Nashr kuni opper.ai/blog/carwash sahifasini qayta ko‘rish. Nashr: sigma/reels/2027-01-10_moyka.mp4 | 2027-01-10_moyka_50_metr_reel |
 | 11-yan Du | 22 | Reel YANGI animatsiya "Bot nimaga qarab tanlayapti?" (To‘ti-bot, ikki chelak: joyini almashtirib qayta so‘rash). SSENARIY VA CAPTION TAYYOR (nazorat PASS), VIDEO HALI YO‘Q | 2027-01-11_joyini_almashtiring_reel |
-- sigma/reels/ da tayyor turganlari #9, #10, #11; #12+ videolarini nashr kuni (yoki bir kun oldin) qoralama papkasidan `sigma/reels/` ga nusxalash.
+- sigma/reels/ da tayyor turgani #11; #12+ videolarini nashr kuni (yoki bir kun oldin) qoralama papkasidan `sigma/reels/` ga nusxalash.
 - Raqam nashr tartibi bo‘yicha beriladi. Tartib o‘zgarsa `--dars N` bilan qayta render qilish.
 
 ## Reja navbati (Du/Cho/Ju karusel, Se/Pa/Sha Reel, Ya yangiliklar)
@@ -68,7 +68,7 @@ Oxirgi yangilanish: 2026-12-29 15:30 (Toshkent)
   - Eski: Nano Banana 3 (8-dek, bepul foydalanuvchilarga ham, 18+; rasmiy) — alohida "sinab ko‘ring" posti uchun yaxshi nomzod. Lyria 4 (15-dek), Helium (18-dek): rasmiy manba ochilmagan, yozmaslik.
 - #11 tayyor. Nano Banana 3 rasm mavzusi rad etildi: natijani ko‘rsata olmaymiz, 18+, o‘zbekcha matn sifati tekshirilmagan.
 - NAVBATDAGI MAVZULAR (Trend-strateg, 26-dek): 20-yanvardan keyingi imtihonlar uchun orqaga sanab reja (talimxabarlari.uz/85534, nashrdan oldin qayta tekshirish).
-- KEYINGI ISH: 29-dek 20:25 — #10 (sigma/reels/2026-12-30_sessiya_7_kun.mp4, muqova va caption 2026-12-30_sessiya_7_kun_reel papkasida). 30-dek 10:05 — #10 ni o‘lchash; Animator #22 ni render qiladi. 30-dek 15:05 gacha Luna 2 videosi + egasi tasdig‘i bormi, ko‘rish; bo‘lmasa 20:25 da #11 (ot animatsiyasi). #11 ~100+ va skip ~60% dan past bo‘lsa, #19–#22 animatsiyalarni matnli Reel’lardan (#12–#18) oldinga surish (--dars bilan qayta raqamlash, #14 qarz posti 3-yanvardan oldinga o‘tmasin). Ovozli xabar mavzusi — faqat egasi telefonda sinab "ishladi" desa.
+- KEYINGI ISH: 30-dek 10:05 — #10 ni o‘lchash; Animator #22 ni render qiladi. 30-dek 15:05 gacha Luna 2 videosi + egasi tasdig‘i bormi, ko‘rish; bo‘lmasa 20:25 da #11 (ot animatsiyasi). #11 ~100+ va skip ~60% dan past bo‘lsa, #19–#22 animatsiyalarni matnli Reel’lardan (#12–#18) oldinga surish (--dars bilan qayta raqamlash, #14 qarz posti 3-yanvardan oldinga o‘tmasin). Ovozli xabar mavzusi — faqat egasi telefonda sinab "ishladi" desa.
 - "Rasmni gapirtirish" TO‘XTATILDI: HeyGen bepul — oyiga 3 video, suv belgisi, o‘z ovozini yuklash bepulda yo‘q; D-ID sinovida to‘liq ekranli suv belgisi; Gemini video pullik. Halol "bepul" va’da qilib bo‘lmaydi.
 
 ## Saboqlar
@@ -191,15 +191,17 @@ Oxirgi yangilanish: 2026-12-29 15:30 (Toshkent)
 - #21 manbasi (opper.ai) 29-dek qayta ochildi, raqamlar o‘sha. #22 manbalari: https://arxiv.org/abs/2506.14092 (v4 annotatsiyasi ochildi), https://arxiv.org/html/2406.07791v9 (Trend-strateg ochdi, Faktchiga ochilmadi). "AI doim birinchisini tanlaydi" DEMASLIK.
 - #12: Science maqolasi va EurekAlert OCHILMADI; raqamlar (360 suhbat, 17%) TechCrunch https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/ va The Next Web orqali mos. Caption’da "Asosiy modellar" gapi "3 ta model sinalgan" ga tuzatildi.
 
+- 2026-12-29 20:05: #10 Reel 1-urinishda 20:25 da chiqdi. #8 Luna ~24 soatda 124 (10 soatda deyarli o‘smadi: Reel’lar hamon ~100–125 da to‘xtayapti), saqlash hamma postda 0. Javobsiz izoh yo‘q. Luna 2 videosi hali omborda yo‘q (faqat ssenariy.md). #10 matnli Reel: uni #8 bilan skip/o‘rtacha ko‘rish bo‘yicha solishtirish. Tajriba manbasi (Roediger va Karpicke, 2006) bu ishda qayta ochilmadi.
+
 ## Yordamchi agentlar (jamoa)
 | Agent | Rol | Bajarilgan | Xatolar | Holat |
 |-------|-----|-----------|---------|-------|
-| Analitik | Windsor raqamlari | 25 (12-29 15:05: raqamlar; 12-29 10:05: raqamlar, #8 natijasi; 12-28 20:05: raqamlar, #6 48 soat, #7 24 soat; 12-28 15:05: raqamlar, o‘zgarish yo‘q; 12-28 10:05: raqamlar, #7 sinovi; 12-27 20:05: raqamlar; 12-27 15:05: raqamlar; 12-27 10:05: raqamlar, #6 reach 1 ni topdi; 12-26 20:05 raqamlar; 12-26 10:47: raqamlar; 12-25 19:47; 12-25 15:47: raqamlar; 12-25 10:47: #4 va #2 solishtiruvi) | 0 | faol |
-| Izohchi | Izohlarga javob | 25 (12-29 15:05: javobsiz izoh 0; 12-29 10:05: #8 ga 1 ta javob; 12-28 20:05: javobsiz izoh 0; 12-28 15:05: javobsiz izoh 0; 12-28 10:05: javobsiz izoh 0, kesh 14 soatlik; 12-27 20:05: javobsiz izoh 0; 12-27 15:05: javobsiz izoh 0; 12-27 10:05: javobsiz izoh 0; 12-26 20:05 javobsiz izoh yo‘q; 12-26 10:47: 1-izohga javob; 12-25 19:47; 12-25 15:47: izoh 0, Analitik bilan birga; 12-25 10:47: izoh 0; 0 ta izoh; Analitik bilan birga) | 0 | faol |
+| Analitik | Windsor raqamlari | 26 (12-29 20:05: raqamlar, #8 24 soat; 12-29 15:05: raqamlar; 12-29 10:05: raqamlar, #8 natijasi; 12-28 20:05: raqamlar, #6 48 soat, #7 24 soat; 12-28 15:05: raqamlar, o‘zgarish yo‘q; 12-28 10:05: raqamlar, #7 sinovi; 12-27 20:05: raqamlar; 12-27 15:05: raqamlar; 12-27 10:05: raqamlar, #6 reach 1 ni topdi; 12-26 20:05 raqamlar; 12-26 10:47: raqamlar; 12-25 19:47; 12-25 15:47: raqamlar; 12-25 10:47: #4 va #2 solishtiruvi) | 0 | faol |
+| Izohchi | Izohlarga javob | 26 (12-29 20:05: javobsiz izoh 0, Analitik bilan birga; 12-29 15:05: javobsiz izoh 0; 12-29 10:05: #8 ga 1 ta javob; 12-28 20:05: javobsiz izoh 0; 12-28 15:05: javobsiz izoh 0; 12-28 10:05: javobsiz izoh 0, kesh 14 soatlik; 12-27 20:05: javobsiz izoh 0; 12-27 15:05: javobsiz izoh 0; 12-27 10:05: javobsiz izoh 0; 12-26 20:05 javobsiz izoh yo‘q; 12-26 10:47: 1-izohga javob; 12-25 19:47; 12-25 15:47: izoh 0, Analitik bilan birga; 12-25 10:47: izoh 0; 0 ta izoh; Analitik bilan birga) | 0 | faol |
 | Tadqiqotchi | Faktlarni tekshirish | 17 (12-29 10:05: #21 manbalari; 12-28 15:05: #19 manbasi, Kopirayter bilan; 12-28 10:05: #13 manbalari; 12-27 15:05: #19 manbalari; 12-27 10:05: #7 manbalari, Muse aniqlashtirildi; 12-26 10:47: #7 manbalari; 12-25 10:47: hafta yangiliklari; 12-24 15:47: #11 mavzusi; 12-23 19:47: #10 sessiya mavzusi; 12-23: afsonalar + yangiliklar; 12-22: 2 ta mavzuni tekshirdi, sinovsizini to‘xtatdi; rezyume faktlari, Ladders statistikasi ishonchsiz deb belgiladi) | 0 | faol |
 | Kopirayter | Slayd matni, caption, Reel ssenariy | 23 (12-29 15:05: #22 matni, Trend-strateg bilan; 12-29 10:05: #21 ssenariy va caption, 7 ta tuzatish; 12-28 15:05: #19 va #20 ssenariysi; 12-28 10:05: ot Reel ssenariysi; 12-27 15:05: #19 ssenariy va caption; 12-27 10:05: #18 va #14 ssenariysi; 12-26 10:47: #16 ssenariy; 12-25 15:47: #10, #12 Reel ssenariysi; 12-25 10:47: #7, #8 Reel ssenariysi; 12-24 15:47: #11 va #5 Reel; 12-23: #4 yangi kirish, #6 afsonalar) | 1 ("Uyga vazifani"); 12-21 xatosiz, faqat uslub tuzatishlari | faol |
 | Dizayner | render.py, slaydlar | 12 (12-28 10:05: #9 muqovasi) | 0 | faol |
-| Nazoratchi | Sifat nazorati | 40 (12-29 15:05: #10, #11, #20, #21 PASS, #22 matni; 12-29 10:05: #9, #10 PASS; #20 da qo‘l xatosini, #21 da o‘xshashlik va noaniq gapni topdi; 12-28 20:05: #8 Luna yakuniy PASS; 12-28 15:05: #8–#18 PASS, #19; 12-28 10:05: #8, #9, #13 PASS; 12-27 20:05: #7 yakuniy PASS; 12-27 15:05: #7, #17, #19 PASS; 12-27 10:05: #7, Luna, #18, #14 PASS; 12-26 20:05 #6 yakuniy PASS; 12-26 10:47: #6, #7, #13, #15, #16, Luna; 12-25 19:47; 12-25 15:47: #10, #12 PASS, kirish matnini kuchaytirdi; 12-25 10:47: #5, #6, #7, #8 PASS; 12-24 19:47: #4 yakuniy PASS; 12-24 15:47: #4, #5, #11 PASS; 12-23 19:47: #3 yakuniy PASS; 12-23: #3 karusel, #4 va #6 Reel; 12-22 19:47: rezyume Reel PASS; 12-22: isbotsiz "1 daqiqada" da’vosini topdi) | 1 (12-21 da shu da’voni o‘tkazib yuborgan) | faol |
+| Nazoratchi | Sifat nazorati | 41 (12-29 20:05: #10 yakuniy PASS; 12-29 15:05: #10, #11, #20, #21 PASS, #22 matni; 12-29 10:05: #9, #10 PASS; #20 da qo‘l xatosini, #21 da o‘xshashlik va noaniq gapni topdi; 12-28 20:05: #8 Luna yakuniy PASS; 12-28 15:05: #8–#18 PASS, #19; 12-28 10:05: #8, #9, #13 PASS; 12-27 20:05: #7 yakuniy PASS; 12-27 15:05: #7, #17, #19 PASS; 12-27 10:05: #7, Luna, #18, #14 PASS; 12-26 20:05 #6 yakuniy PASS; 12-26 10:47: #6, #7, #13, #15, #16, Luna; 12-25 19:47; 12-25 15:47: #10, #12 PASS, kirish matnini kuchaytirdi; 12-25 10:47: #5, #6, #7, #8 PASS; 12-24 19:47: #4 yakuniy PASS; 12-24 15:47: #4, #5, #11 PASS; 12-23 19:47: #3 yakuniy PASS; 12-23: #3 karusel, #4 va #6 Reel; 12-22 19:47: rezyume Reel PASS; 12-22: isbotsiz "1 daqiqada" da’vosini topdi) | 1 (12-21 da shu da’voni o‘tkazib yuborgan) | faol |
 | Hisobotchi | Haftalik hisobot (yangi, 12-20) | 3 (12-27 20:05: 2-hafta hisoboti yakunlandi; 12-27 15:05: 2-hafta hisoboti qoralamasi) | 1 (keraksiz Artifact chaqiruvi, rad etildi) | faol |
 | Montajchi | Reel video/ovoz (sigma/reel.py) — yangi, 12-21 | 25 (12-28 15:05: #10–#18 raqami, 9 ta qayta render; 12-27 15:05: 7 videoning ovozi, #17 va #19 render; 12-27 10:05: table sahnasi, #18 va #14 render, ovoz -14 LUFS; 12-26 20:05 taklifnoma yig‘ish, #17 render; 12-26 10:47: Luna, #7, #15, #16, prompt_live; 12-25 19:47; 12-25 15:47: #10, #12 Reel; 12-25 10:47: #7, #8; 12-24 15:47: #11 va #5 Reel; 12-23: #4 va #6; rezyume Reel, rang, 0-kadr tuzatildi, ingliz tili Reel) | 0 | faol |
 | Faktchi | Muddatli takliflar va aksiyalarni alohida tekshirish — yangi, 12-24 | 10 (12-29 15:05: #12, #21, #22 manbalari; 12-27 20:05: #7 qayta tekshiruv, GO; 12-26 20:05 taklifnoma faktlari; 12-26 10:47: Wan, afsonalar; 12-25 19:47; 12-25 15:47: #5 va #7, ko‘p sahifa ochilmadi; 12-25 10:47: #5, Gazeta havolasi topildi; Google AI Plus, 19:47 da yana) | 0 | faol |
