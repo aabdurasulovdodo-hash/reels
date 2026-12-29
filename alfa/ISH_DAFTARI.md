@@ -40,3 +40,25 @@ Egasi bilan Alfa nima gaplashdi, nima qilindi, nima qaror bo'ldi: hammasi shu ye
 - MANZIL 3 chiqdi.
 
 Shu ikki kunning fayllari: `telefon_28-dekabr` papkasida.
+
+## 29-dekabr (Alfa, 16:35): yangi chat shu yerdan davom etadi
+
+**Tayyor, egasiga yuborilgan, joylanmagan:**
+- Choynak: «O'zing-chi, o'zing?» (57 s). 2-yanvar 20:25 taklif qilingan, egasi hali "joyla" demagan. AI qo'shiq: AI belgisi yoqiladi.
+- «Eslardagi soyalar» (eski nomi Esalardagi) 1 va 2-qism. 3-5 qilinadi. Reja: 4-8-yanvar 20:25, egasi ko'rgandan keyin.
+- «Uch yuz mehmon»: matn egasida, ovozi kutilyapti. Uslub: qog'oz qirqma (Alfa tanladi).
+
+**Navbat (egasi 14:17 da "ha" degan, bittalab):** Luna va Tikan 2 (render ketyapti) → YouTube 5 ta videoga klon ovoz (Argimchoq 30-dek 15:00 gacha) → Eslardagi soyalar 3-5.
+
+**Egasining qarorlari:**
+- 1-yanvar: Dunyo og'rib turar (rep 2).
+- Eski «Do'stimdan kelgan fayl» joylanmaydi, o'rniga Luna va Tikan 2.
+- YouTube endi ovozsiz bo'lmasin: egasining klon ovozi.
+- Klon ovozga "sun'iy intellektda yaratilgan" degan yozuv qo'shilmaydi, lekin Instagram'ning AI belgisi yoqiladi.
+- Klon uchun sahifada faqat chatterbox (erkin ruxsat); OmniVoice daromadli ishga mumkin emas. Egasining hikoyalarini o'zi o'qiydi.
+- Uslub, rang kabi mayda tanlovni egasidan so'ramaymiz, Alfa hal qiladi.
+- Mavzu tanlash tartibi: birsahifa/ovoz/matn/QOIDA.md. 3D ro'yxati: alfa/REJISSYOR_QOIDASI.md.
+- Agentlarni bittalab ishlatish: 29-dek kunduzi uchtasi birdan ishlab, limit tugadi.
+
+**Ofis:** claude.ai artifact «Bizning ofis» (26-dek), Jamoa paneli alohida.
+**Og'ir ish fayllari** (3D manbalar, ovoz modeli) 29-dekabrdagi asosiy chat muhitida, omborda yo'q.
