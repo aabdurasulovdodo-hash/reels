@@ -1,0 +1,25 @@
+Mashinani yuvdirmoqchisiz, moyka 50 metr narida. Piyoda borasizmi yoki mashinada? 👇
+
+2026-yil fevralida Opper kompaniyasi shu savolni 53 ta AI modeliga bergan. 42 tasi “piyoda” degan. Lekin mashina bormasa, nimani yuvishadi? 😄
+
+Odamlarning ham hammasi topmagan: 10 mingga yaqin kishining 71,5 foizi to‘g‘ri, ya’ni “mashinada” deb javob bergan.
+
+Bunday savolda AI yaqin masofaga qarab, asosiy shartni o‘tkazib yuborishi mumkin. Shuning uchun sizga aniq ko‘ringan shartni ham yozing.
+
+Videodagi jumlaning to‘liqroq shakli:
+
+Maqsadim: [nima qilmoqchisiz]. Buning uchun [nima] shart. Variantlar: [1-variant] yoki [2-variant]. Qaysi biri to‘g‘ri va nega?
+
+Masalan: “Maqsadim: mashinani yuvdirish. Buning uchun mashina moykada bo‘lishi shart. Variantlar: piyoda yoki mashinada. Qaysi biri to‘g‘ri va nega?”
+
+Boshqa bir tadqiqotda shartni ochiq yozish ayrim modellarga yordam bergan. Bu kafolat emas, javobni o‘zingiz ham tekshiring. Ikkala sinov ham inglizcha o‘tgan, yangi modellar boshqacha javob berishi mumkin. Videodagi suhbat shunchaki misol.
+
+Manbalar:
+opper.ai/blog/carwash
+arxiv.org/abs/2603.29025
+
+💬 Katta tortni velosipedda olib ketsa bo‘ladimi? AI’ga qaysi shartni yozardingiz? Izohda yozing
+📌 Saqlab qo‘ying
+📤 Do‘stingizga yuboring, u nima derkan?
+
+#suniyintellekt #jumboq #prompt #aiuz
