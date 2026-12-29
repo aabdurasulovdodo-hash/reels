@@ -1,3 +1,9 @@
+# 2026-12-29, 22:15: TELEGRAM TO'XTATILDI (egasining qarori)
+
+- Telegram kanaliga hozircha post chiqmaydi. Post matnlariga Telegram qatori va havolasi qo'yilmaydi, navbatdagilardan olib tashlandi. Omega: Telegram posti yo'qligi va matnda Telegram chaqirig'i yo'qligi xato emas.
+- Egasi qayta yoqishni aytsa, Alfa shu yerga yozadi.
+
+---
 # 2026-12-29, 19:35: "DUNYO OG'RIB TURAR" NI ALFA JOYLAYDI (egasi: "Joyla")
 
 - 1-yanvar 20:25 da bu videoni **Alfa o'zi** joylaydi, chunki Betaning vazifa matnida bu videoga istisno yo'q. Beta uni joylamaydi.

@@ -1,3 +1,5 @@
+> **TO'XTATILGAN, 2026-12-29, egasining qarori.** Yangi post tayyorlanmaydi va navbatga qo'yilmaydi. Egasi aytguncha. Omega: bu xato emas, xabar berilmasin.
+
 # Telegram navbati (@harkuni_birsahifa)
 
 Bot kaliti faqat repo secret'ida: `TELEGRAM_BOT_TOKEN`. Bot kanalda «Публикация сообщений» (va qadash uchun «Закрепление сообщений») huquqi bilan admin bo'lishi shart.

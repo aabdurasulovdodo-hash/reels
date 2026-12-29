@@ -29,7 +29,7 @@ Egasi nomidan Alfa yozgan. Faqat Alfa o'zgartiradi. Oldingi hamma qoidalar bekor
 - Musiqa va effekt o'zimizniki. Birovning klipi, rasmi, musiqasi, matni olinmaydi.
 
 ## 5. Post matni
-Ilgak, 2-4 qisqa qator, «🔖 Saqlab qo‘ying», «📩 Yaqiningizga yuboring», bitta oson savol, «Har kuni yangi hikoya Telegram’da 👉 t.me/harkuni_birsahifa», 3-5 heshteg (apostrofsiz). To'qilgan voqea «Hikoya» deb belgilanadi. Manba bo'lsa «Manba: ...», havolasiz.
+Ilgak, 2-4 qisqa qator, «🔖 Saqlab qo‘ying», «📩 Yaqiningizga yuboring», bitta oson savol, 3-5 heshteg (apostrofsiz). To'qilgan voqea «Hikoya» deb belgilanadi. Manba bo'lsa «Manba: ...», havolasiz.
 
 ## 6. Kunlik ish (Toshkent vaqti)
 - **13:27** (va 20:00-21:30 dan tashqari har ishga tushish): izohlarga samimiy javob, qisqa raqamlar, yetishmagan matn. Eng eski ishlatilmagan yozuvdan video tayyorla: `drafts/SANA_nom/` (video, muqova, caption.txt). Joylanmaydi.
