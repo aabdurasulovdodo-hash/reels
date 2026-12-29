@@ -1,3 +1,10 @@
+# 2026-12-29, 19:35: "DUNYO OG'RIB TURAR" NI ALFA JOYLAYDI (egasi: "Joyla")
+
+- 1-yanvar 20:25 da bu videoni **Alfa o'zi** joylaydi, chunki Betaning vazifa matnida bu videoga istisno yo'q. Beta uni joylamaydi.
+- Beta 1-yanvarda boshqa feed post ham joylamaydi: kuniga bitta post.
+- 30-dekabr (Dasturxon) va 31-dekabr (Yo'ldaman) o'zgarmaydi. Ular surilsa, holat.md ga yozib qo'y, Alfa shunga qaraydi.
+
+---
 # 2026-12-28, 14:45: "DUNYO OG'RIB TURAR" 1-YANVAR (egasi videoni ko'rib tasdiqladi: "shu zo'r")
 
 - **1-yanvar, juma, 20:25:** `drafts/2027-01-01_dunyo_ogrib/` (video 51,9 s, cover.jpg, caption.txt; video sha256 boshi b6d38ac9fa1ab584). Hammasi tayyor, qayta yasalmaydi, matn o'zgartirilmaydi.
