@@ -1,9 +1,9 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-28, 18:50, Delta (18:37 ishi; jadval Alfaniki, egasi tasdiqlagan).
+Yangilangan: 2026-12-29, 18:50, Delta (18:37 ishi; 29.12, 11:37 ishidan repoda iz yo‘q; jadval Alfaniki, egasi tasdiqlagan).
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
-- Bizning ochiq Shorts: 7 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo, 26.12 da ogk8IjXC9og, 27.12 da 0G5fRq64fv8). Yopiq kutmoqda: GYdl13mSfWE (28.12, 20:25) va _Ry8YVuhvDQ (29.12, 20:25).
+- Bizning ochiq Shorts: 8 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo, 26.12 da ogk8IjXC9og, 27.12 da 0G5fRq64fv8, 28.12 da GYdl13mSfWE). Yopiq kutmoqda: _Ry8YVuhvDQ (29.12, 20:25) va nQxtlkl52Ck (30.12, 20:25).
 - **Kanalda jadvaldan tashqari video bor: MSQYdW8PQDY**, «Musofir qalb | Bayramda yolg‘iz qolganlar eshitsin...», 28.12, 11:59 da chiqqan, ochiq. Windsor tarixida va repoda yo‘q, kim yuklagani noma’lum. Tegilmasin; egasiga 28.12 da bir marta aytildi, takrorlanmasin.
   - 2026-12-22 10:34: "Qishda Yer Quyoshga eng yaqin keladi", video id ozmL94ZBHQI, ochiq. Egasi so'rovi bilan Alfa joyladi.
   - 2026-12-22 19:00: "Soat mili nega aynan o‘ngga yuradi?", video id eyiEzg0C53s, ochiq (19:15 da tekshirildi). Alfa joyladi.
@@ -62,15 +62,15 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 | 25.12, 18:37 | Chaqmoq Quyosh sirtidan issiqroq (ovozli) | Delta: CHIQDI (c8TrSw6sPWo) |
 | 26.12, 20:25 | Oy o‘chib qoldi (gapsiz 3D) | CHIQDI (ogk8IjXC9og, 27.12 da tekshirildi) |
 | **27.12, 20:25** | **Qochib ketgan soya (gapsiz 3D)** + haftalik hisobot | CHIQDI (0G5fRq64fv8, 28.12 da tekshirildi) |
-| **28.12, 20:25** | **Bola va qo'shnining chirog'i** | YUKLANDI (GYdl13mSfWE), YouTube o‘zi ochadi |
+| **28.12, 20:25** | **Bola va qo'shnining chirog'i** | CHIQDI (GYdl13mSfWE, 29.12 da tekshirildi) |
 | 29.12, 20:25 | Sakkizoyoqning 3 yuragi, **OVOZLI nusxa** | YUKLANDI (_Ry8YVuhvDQ), YouTube o‘zi ochadi |
-| 30.12, 20:25 | Temir nega sovuqroq tuyuladi, **OVOZLI nusxa** | Delta |
+| 30.12, 20:25 | Temir nega sovuqroq tuyuladi, **OVOZLI nusxa** | YUKLANDI (nQxtlkl52Ck), YouTube o‘zi ochadi |
 | 31.12, 20:25 | Arg‘imchoq: sichqon va ayiq (gapsiz) | Delta (o‘z tanlovi) |
 | 01.01, 20:25 | Sirli g‘ola: qurbaqa va qush (gapsiz) | Delta (o‘z tanlovi) |
 | 02.01, 20:25 | Kvadrantidlar: uchar yulduz aslida nima (fakt), TAYYOR | Delta (o‘z tanlovi) |
 | 03.01, 20:25 | Bulut 500 tonna (fakt), TAYYOR | Delta (o‘z tanlovi) |
 | 04.01, 20:25 | Yer yadrosi Quyosh sirtidek issiq (fakt), TAYYOR | Delta (o‘z tanlovi) |
-| 05.01, 20:25 | Gapsiz g‘oya: hali CHIZILMAGAN | Delta (reja) |
+| 05.01, 20:25 | Gapsiz: Shamol va Quyosh, oxiri o‘zgartirilgan. Hali CHIZILMAGAN | Delta (reja) |
 
 23.12 da Delta qatorlarni bir kunga surdi (egasi tasdiqlagan jadval cheklov sababli bajarilmadi).
 
@@ -112,12 +112,14 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 ## 29.12 (20:25 da ochiladi) — Sakkizoyoqning 3 yuragi va ko‘k qoni (ovozli, 35,3 s): YUKLANDI
 
 - **BAJARILDI (28.12, 18:39): ovozli nusxa YUKLANDI, video id `_Ry8YVuhvDQ`**, yopiq, bolalar uchun emas, 29.12 20:25 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 28.12 ning yagona yuklashi ishlatildi. Ochilganini 30.12 da tekshir. YT-Nazoratchi 28.12 da yana o‘tkazdi.
-- **29.12, 18:37 da `youtube/shorts/2026-12-30_temir_ovozli.mp4` yuklansin** (oxirida Temir e’lon qilingan, tartib almashmasin).
 - Papka: `youtube/drafts/2026-12-27_sakkizoyoq/` (mp4, render.py, ssenariy.md, meta.json).
 - YT-Nazoratchi birinchi nusxani to‘xtatdi ("temir" yozuvi oqsil yozuviga yopishgan edi), tuzatilgan nusxani o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), quloq bilan eshitilmadi.
 - Manba: NHM, Indiana University, J Exp Biol (havolalar ssenariy.md da). 27.12 yakshanba: haftalik hisobot ham kerak.
 
-## 30.12 (20:25 da ochiladi) — Temir nega yog‘ochdan sovuqroq tuyuladi (26 s): VIDEO TAYYOR
+## 30.12 (20:25 da ochiladi) — Temir nega yog‘ochdan sovuqroq tuyuladi (ovozli, 30,4 s): YUKLANDI
+
+- **BAJARILDI (29.12, 18:46): ovozli nusxa YUKLANDI, video id `nQxtlkl52Ck`**, yopiq, bolalar uchun emas, 30.12 20:25 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 29.12 ning yagona yuklashi ishlatildi. Ochilganini 31.12 da tekshir. YT-Nazoratchi 29.12 da yana o‘tkazdi (aytilgan so‘zlar eshitilmadi).
+- **Keyingisi: 30.12, 18:37 da `youtube/shorts/2026-12-31_argimchoq.mp4` yuklansin**, bolalar uchun, publish_at 31.12 20:25. Fayl 29.12 da shorts/ ga ko‘chirildi.
 
 - Papka: `youtube/drafts/2026-12-27_temir/` (mp4, render.py + sahna.py + nur.c (gcc kerak), ssenariy.md, meta.json). Obuna/layk belgilari ichida.
 - YT-Nazoratchi 24.12 da birinchi nusxani o‘tkazdi (4 mayda kamchilik). Hammasi tuzatilib qayta chizildi; yangi nusxani Delta 10 ta kadr bo‘yicha ko‘rdi. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi.
@@ -187,7 +189,11 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
   - Bombardir qo‘ng‘izi (MIT News, National Geographic): "deyarli qaynoq, 100 °C atrofida"; "hamma qo‘ng‘iz", "olov", odamga ta'siri deyilmasin
   - Ko‘k kit tili filcha og‘ir "bo‘lishi mumkin" (National Geographic)
   - Gapsiz: Shudringli tor (yolg‘iz o‘rgimchakning to‘ridagi shudringdan qurg‘oq tongda hamma ichadi, 15–20 s); o‘xshash asarlarga chuqurroq tekshirilsin, to‘rda hech kim ilinib qolmasin
-- Reja: 29.12, 11:37 ishida 05.01 uchun gapsiz g‘oya (Shudringli tor yoki "Shamol va Quyosh")
+- 29.12 da Trendchi tekshirdi:
+  - Shudringli tor: CHIQARILDI, mazmuni deyarli bir xil hikoya bor (onestoryeveryday.com, "The Spider Who Wove the Dawn").
+  - **Shamol va Quyosh: 05.01 uchun TANLANDI**, faqat oxiri o‘zgartirilib (ishonch o‘rtacha). ~18 s, gapsiz, qizil yopinchiqli qo‘zichoq: 0–2 kuchli shamol; 2–6 qo‘zichoq yopinchiqqa mahkam o‘raladi; 6–9 Quyosh mayin isitadi, yopinchiq yechiladi; 9–12 Quyosh oshirib yuboradi, qo‘zichoq va gul so‘liydi; 12–15 Shamol yengil puflab yordam beradi, uchalasi kuladi; 15–18 Shamol sal oshiradi, qo‘zichoq yana o‘ranadi, birinchi kadrga ulanadi. Erkak kishi, uch opa-singil, cho‘pon qiz, qalpoq, sayr dasturxoni ishlatilmasin.
+  - Yangi gapsiz g‘oyalar (chizishdan oldin o‘xshashlik chuqurroq tekshirilsin): Pingvinlar navbati (chetdagi o‘rtaga o‘tadi, keyin joyini boshqasiga beradi; antarctica.gov.au); Teskari kungaboqar (nihol uchun soya qiladi; UC Davis); Gul-ko‘rpa (gul arini kechasi yopadi; Oregon State; "hamma ari" deyilmasin).
+- Reja: 30.12, 11:37 ishida 05.01 uchun Shamol va Quyosh chizilsin
 - Bolalar: Sayyoralarni sanaymiz; Qaysi hayvonning izi
 - Chiqarildi: Yoriq ko‘za (muallifi noaniq, erkin foydalanish tasdiqlanmadi)
 
@@ -224,7 +230,11 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 - YT-Analitik: 18:37 da Chaqmoqning o'rtacha ko'rish foizi, engaged_views va obunaga ta'sirini o'qi, sababini yoz. Bitta video bilan xulosa qilinmasin.
 - Windsor kvotasi 13:00 da yangilanadi, ertalabki eski raqamlarga tayanilmasin.
 
-## Raqamlar (oxirgi o‘qilgan: 28.12, 18:40)
+## Raqamlar (oxirgi o‘qilgan: 29.12, 18:40)
+
+- 29.12, 18:40: 78 obunachi, kanal 1352 ko‘rish (+23), 9 ochiq video. Jami ko‘rish/layk: c8TrSw6sPWo 1219/6; ozmL94ZBHQI 83/1; eyiEzg0C53s 23/2; MSQYdW8PQDY 14/1 (bizniki emas); 00uDfqAv1_8 13/2; 3IvuKRM7vXM 3/1; GYdl13mSfWE 3/0 (~22 soatda); ogk8IjXC9og 2/1; 0G5fRq64fv8 2/0. Izoh yo‘q.
+- Davr hisoboti 26.12 da tugagan. Chaqmoq 26.12 da: 1201 ko‘rish, 555 engaged, 59,19%, ulashish 0, obuna 0; 1171 tasi Shorts lentasidan. Boshqa hech bir videoda lentadan ko‘rish yo‘q (26.12 gacha). Sababi hali taxmin.
+- Sakkizoyoqni Chaqmoq bilan solishtirish: 48 soati 31.12, 20:25 da to‘ladi, 01.01 da o‘qilsin.
 
 - 28.12, 18:40: 78 obunachi, kanal 1329 ko‘rish. Jami ko‘rish/layk: c8TrSw6sPWo 1215/6; ozmL94ZBHQI 78/1; eyiEzg0C53s 23/2; 00uDfqAv1_8 13/2; 3IvuKRM7vXM 3/1; ogk8IjXC9og 2/1; 0G5fRq64fv8 2/0 (ochiq, ~22 soatda); MSQYdW8PQDY 2/1 (bizniki emas). Izoh yo‘q.
 - Davr hisoboti 25.12 da tugagan: Chaqmoqning 1215 ko‘rishidan faqat 13 tasi ichida, sakrash hali Windsor'da ko‘rinmaydi (Studio raqamlari yuqorida). Chaqmoq o‘sishi deyarli to‘xtagan. 29–30.12 da qayta o‘qilsin. Yangi obunachi 0.
@@ -269,10 +279,10 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
-| Trendchi | 9 | 0 | 28.12: 2 g‘oya tekshiruvi, 3 yangi g‘oya |
-| YT-Analitik | 14 | 0 | 28.12, 18:40: raqamlar o‘qildi |
+| Trendchi | 10 | 0 | 29.12: 05.01 g‘oyasi tanlandi, 3 yangi g‘oya |
+| YT-Analitik | 15 | 0 | 29.12, 18:40: raqamlar o‘qildi |
 | Ssenariynavis-YT | 10 | 0 | Yer yadrosi ssenariysi |
 | Montajchi-YT | 9 | 3 | ALMASHTIRILDI (25.12) |
 | Montajchi-2 | 4 | 0 | Yer yadrosi: birinchidan o‘tdi. Keyingi videolarni ham shu chizadi; brifga "Saboqlar" qo‘shilsin |
 | Sarlavhachi | 8 | 0 | Yer yadrosi sarlavhasi (Ssenariynavis bilan bitta agentda) |
-| YT-Nazoratchi | 23 | 0 | Sakkizoyoq ovozli, yakuniy: o‘tdi |
+| YT-Nazoratchi | 24 | 0 | Temir ovozli, yakuniy: o‘tdi |
