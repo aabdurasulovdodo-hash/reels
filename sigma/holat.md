@@ -13,6 +13,10 @@ Oxirgi yangilanish: 2026-12-29 10:45 (Toshkent)
 - **"yangi_yil_rejasi" va "yangi_yil_tabrigi" JOYLANMAYDI** (qoralamalari turibdi). 28-dek 15:05 da BAJARILDI: navbat ikki kunga surildi, #10–#18 yangi raqam bilan qayta render qilindi va nazoratdan o‘tdi, ochilgan ikki kunga #19 va #20 tayinlandi.
 - 28-dek "Luna va Tikan" va 29-dek "Do'stimdan kelgan fayl" o'zgarmaydi.
 - Bundan keyin tabrik, archa, qorbobo, "Yangi yil" so'zi va #yangiyil videoda, muqovada va matnda ishlatilmaydi. "Biznes 10 prompt" karuselidagi "Yangi yil aksiyasi" slaydi ishlatilsa, "Bayram aksiyasi" qilib o'zgartirilsin. Boshqalarni tanqid ham qilinmaydi.
+## BUGUN, 29-DEK: "Do'stimdan kelgan fayl" JOYLANMAYDI (egasining gapi, 29-dek 10:26; pastdagi hamma yozuvdan ustun)
+- Egasi shu mavzuni Luna va Tikan bilan qaytadan qilishni aytdi, ovozlari ham yangi. Alfa jamoasi yasaydi: `sigma/drafts/luna_tikan_2_apk/`. Eski `2026-12-29_taklifnoma.mp4` joylanmasin, o'chirilmasin.
+- **29-dek 20:25: o'rniga #10 "Konspektni yoping: AI sizdan so'rasin"** (`sigma/reels/2026-12-30_sessiya_7_kun.mp4`). 
+- 30-dek o'rni Luna va Tikan 2 ga ajratildi. 30-dek 15:05 gacha tayyor video va egasining tasdig'i bo'lmasa, 30-dek #11 chiqsin, qolganlari bir kunga oldinga suriladi; Luna keyingi kunga o'tadi. Sanaga bog'liq #14 (3-yanvar) 1-yanvardan oldinga surilmasin.
 ## EGASIDAN TOPSHIRIQ (26-dek, ochiq): "Do'stimdan kelgan fayl"
 - Egasi 26-dekabrda videoni ko'rib, Sigmaga berishni aytdi (Alfa yozib qo'ydi). Tafsilot: `sigma/EGASIDAN_taklifnoma.md`. Video bo'laklari va matn: `sigma/drafts/taklifnoma_reel/`.
 - QAROR (26-dek): 29-dek 20:25. Video yig'ildi, sha256 mos: sigma/reels/2026-12-29_taklifnoma.mp4; muqova tayyor; caption faktlari tekshirildi va tuzatildi. Nashrda is_ai_generated=true. AI-detektorlar 4-yanvarga (#15) surildi. Joylangach havolani egasiga yozish, keyin shu bo'limni o'chirish.
