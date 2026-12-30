@@ -1,3 +1,12 @@
+# 2026-12-30, 08:15: BUGUN VA ERTAGA «LIFT», ALFA O'ZI JOYLAYDI (egasi: "liftni bugundan boshla")
+
+- **30-dek 20:25: «Lift» 1-qism. 31-dek 20:25: «Lift» 2-qism.** Ikkalasini ham Alfa o'zi joylaydi. Beta bu ikki kuni @harkuni_birsahifa ga hech narsa joylamaydi: kuniga bitta post.
+- Dasturxon (30-dek) -> 3-yanvar. Yo'ldaman (31-dek) -> 4-yanvar. Matnlarida sana bo'lsa, shunga moslansin.
+- 1-yanvar: Dunyo og'rib turar (Alfa, o'zgarmadi). 2-yanvar: «Lift» 3-qism, oxirgisi (Alfa).
+- Beta 30-dek 20:05 va 31-dek 20:05 da izohlarga javob berishi mumkin, lekin «Lift» izohlaridagi OCHISH/YOPISH ga natijani aytmaydi.
+
+---
+
 # 2026-12-29, 22:15: TELEGRAM TO'XTATILDI (egasining qarori)
 
 - Telegram kanaliga hozircha post chiqmaydi. Post matnlariga Telegram qatori va havolasi qo'yilmaydi, navbatdagilardan olib tashlandi. Omega: Telegram posti yo'qligi va matnda Telegram chaqirig'i yo'qligi xato emas.
