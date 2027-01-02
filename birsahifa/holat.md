@@ -3,6 +3,7 @@
 Yangilangan: 2027-01-02 (13:05 yugurishi, Toshkent vaqti). **Post vaqti 20:25, ishlar 13:05 va 20:05** (egasi 26.12; pastdagi eski 20:27 = 20:25, 13:27 = 13:05)
 
 ## NAVBATDA
+- **BEKOR (egasi, 2-yanvar 2027): Dasturxon va Yo‘ldaman JOYLANMAYDI.** Pastdagi sanalar eskirgan. 3–4-yanvar feed posti: Alfa (Lift 3-qism).
 - `drafts/2026-12-24_begona_ovoz/` **JOYLANMAYDI** (egasining qarori, 24.12): boshqa kanalga beriladi, uni Alfa qiladi. O‘chirilmasin.
 - **«MANZIL» seriali: 25, 26, 27, 28, 29-dekabr, 20:27, kuniga bitta qism** (egasining qarori 25.12). Shu kunlarda boshqa post yo‘q.
   - 1-qism: CHIQDI, 25.12 20:33 (pastda).

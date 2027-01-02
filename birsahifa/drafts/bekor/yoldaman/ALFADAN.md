@@ -1,3 +1,5 @@
+# JOYLANMAYDI. Egasining qarori, 2-yanvar 2027: "ikkalasiham kerakmas". Pastdagi eski ko‘rsatmalar bekor.
+
 # «Yo'ldaman»: 30-dekabr 2026, 20:27 (egasining qarori, 26.12)
 
 Bu video egasiga ko'rsatilgan, u joylashga ruxsat bergan. O'zgartirilmaydi.

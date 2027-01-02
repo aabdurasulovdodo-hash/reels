@@ -1,3 +1,5 @@
+# JOYLANMAYDI. Egasining qarori, 2-yanvar 2027: "ikkalasiham kerakmas". Pastdagi eski ko‘rsatmalar bekor.
+
 # «Bir kechalik dasturxon» (06): 30-dekabr 2026, 20:25 (egasining qarori, 28.12)
 
 Bu multfilmni Alfa yasagan, ovoz egasining o'ziniki. Egasi 28.12 da uni joylashni aytdi, kun va soatni Alfaga topshirdi. Undan keyin faqat archa va bayram chiroqlari olib tashlandi. O'zgartirilmaydi.
