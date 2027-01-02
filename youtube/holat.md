@@ -1,8 +1,29 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2027-01-02, 12:00, Delta (11:37 ishi).
+Yangilangan: 2027-01-02, 18:50, Delta (18:37 ishi).
 
-## ENG YANGI HOLAT (02.01, 12:00; pastdagi eski yozuvlardan ustun)
+## ENG YANGI HOLAT (02.01, 18:50; pastdagi hamma eski yozuvdan ustun)
+
+- **OVOZSIZ VIDEO OMMAGA OCHILMASIN.** Egasining qarori (alfa/ISH_DAFTARI.md, 29.12): "YouTube endi ovozsiz bo‘lmasin: egasining klon ovozi". Alfaning navbatida "YouTube 5 ta videoga klon ovoz" bor; qaysi beshtasi yozilmagan, taxminimiz: Arg‘imchoq, Sirli g‘ola, Kvadrantidlar, Bulut, Yer yadrosi. Ovozli nusxalari omborda YO‘Q. Ertalabki Delta bu qarorni ko‘rmagan edi.
+- **KVADRANTIDLAR: YUKLANDI, video id `-zjobqs6sIM`, YOPIQ, publish_at QO‘YILMAGAN** (o‘zi ochilmaydi). Ovozsiz nusxa. 02.01 ning yagona yuklashi ishlatildi. Faqat egasi yoki Alfa "ovozsiz bo‘lsa ham chiqsin" desa ochilsin. Ovozli nusxa kelsa, 03.01, 18:37 da yangi video qilib yuklansin. 4-yanvar tongidan keyin eskiradi, ochilmasin.
+- **Quyidagi jadvaldagi 03.01–07.01 videolari ham ovozsiz: ovoz kelguncha KUTADI.** 03.01 dan har 18:37 ishida: avval omborda ovozli nusxa bormi (shorts/, drafts/, git log) va alfa/ISH_DAFTARI.md yangilanganmi tekshirilsin. Ovozli nusxa bo‘lmasa, ommaga hech narsa chiqmaydi.
+- O‘qib yozish uchun matnlar: `youtube/drafts/OVOZ_MATNLARI.md` (Kvadrantidlar, Bulut, Yer yadrosi). Ovoz chiqarib o‘qib ko‘rilmagan. Gapsiz videolar (Arg‘imchoq, G‘ola, Shamol) uchun qaror noaniq: egasi "gapsiz" yo‘nalishni 24.12 da aytgan, "ovozsiz bo‘lmasin" 29.12 da.
+- 08.01 uchun Daraxtlar: avval ovoz matni, keyin chizish.
+- _Ry8YVuhvDQ 29.12 da, nQxtlkl52Ck 30.12 da 20:25 da ochilgan (tekshirildi).
+- Jadvaldan tashqari videolar (Windsor tarixida yo‘q, tegilmasin): xauwzy6xZeA "O‘tmish ortda qolganda… (Official Audio)" 29.12; CX0ji-i_7Cc "Omega - Shamol esar" 01.01; n-DYzEcMz2c "Ko‘zgudagi kim…" yopiq, 02.01.
+- 03.01 yakshanba: haftalik hisobot + YPP shartlari tekshirilsin.
+
+### Raqamlar, 02.01, 18:40
+
+- 79 obunachi (+1), kanal 1903 ko‘rish, 13 ochiq video, izoh yo‘q. Jami ko‘rish/layk: c8TrSw6sPWo 1237/6; xauwzy6xZeA 510/3 (bizniki emas); ozmL94ZBHQI 103/1; eyiEzg0C53s 23/2; _Ry8YVuhvDQ 15/0 (~94 soat); 00uDfqAv1_8 15/2; MSQYdW8PQDY 14/1 (bizniki emas); 3IvuKRM7vXM 9/1; GYdl13mSfWE 4/0; nQxtlkl52Ck 4/0 (~70 soat); CX0ji-i_7Cc 3/1 (bizniki emas); ogk8IjXC9og 2/1; 0G5fRq64fv8 2/0.
+- Davr hisoboti 30.12 gacha. Chaqmoq 59,4%, lentadan 1162. Sakkizoyoq 55,1%, lentadan atigi 9. Temir qatori yo‘q.
+- Sakkizoyoq ham, Temir ham Chaqmoqni takrorlamadi: "ovoz + taqqoslash fakti" o‘zi yetarli emas. Ikki video kam, xulosa yakuniy emas. 29.12 dan keyingi o‘sishning ko‘pi bizniki bo‘lmagan xauwzy6xZeA dan.
+
+### Saboq
+
+- Har ishda yuklashdan OLDIN alfa/ISH_DAFTARI.md o‘qilsin: egasining YouTube haqidagi qarorlari u yerda ham bor.
+
+## OLDINGI HOLAT (02.01, 12:00)
 
 - **30.12–01.01 da Delta ishlari bajarilmadi** (repoda va Windsor tarixida iz yo‘q; boshqa vazifalar shu kunlarda foydalanish limiti xatosini bergan, Deltaniki ham shundan bo‘lsa kerak). Arg‘imchoq (31.12) va Sirli g‘ola (01.01) Windsor orqali YUKLANMAGAN, 05.01 va 06.01 ga surildi. Kanalning o‘zi ko‘rilmadi: 18:37 da boshqa yo‘l bilan chiqmaganini tekshir.
 - **02.01, 18:37: `youtube/shorts/2027-01-02_kvadrantidlar.mp4` yuklansin** (drafts/2027-01-02_kvadrantidlar/meta.json bo‘yicha, private, publish_at 02.01 20:25). Fayl shorts/ ga qo‘yildi. Shu kunning yagona yuklashi.
@@ -75,7 +96,7 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 | 29.12, 20:25 | Sakkizoyoqning 3 yuragi, **OVOZLI nusxa** | YUKLANDI (_Ry8YVuhvDQ), YouTube o‘zi ochadi |
 | 30.12, 20:25 | Temir nega sovuqroq tuyuladi, **OVOZLI nusxa** | YUKLANDI (nQxtlkl52Ck), YouTube o‘zi ochadi |
 | 31.12 va 01.01 | CHIQMADI (ishlar bajarilmagan) | |
-| **02.01, 20:25** | **Kvadrantidlar (fakt), TAYYOR, fayl shorts/ da** | Delta, 02.01 18:37 |
+| **02.01, 20:25** | **Kvadrantidlar (fakt), TAYYOR, fayl shorts/ da** | YOPIQ yuklandi (-zjobqs6sIM), ovoz kutilyapti |
 | 03.01, 20:25 | Bulut 500 tonna (fakt), TAYYOR | Delta |
 | 04.01, 20:25 | Yer yadrosi Quyosh sirtidek issiq (fakt), TAYYOR | Delta |
 | 05.01, 20:25 | Arg‘imchoq: sichqon va ayiq (gapsiz), TAYYOR | Delta |
@@ -306,9 +327,9 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
 | Trendchi | 11 | 0 | 02.01: 3 yangi fakt g‘oyasi |
-| YT-Analitik | 15 | 0 | 29.12, 18:40: raqamlar o‘qildi |
-| Ssenariynavis-YT | 11 | 0 | Shamol va Quyosh ssenariysi |
+| YT-Analitik | 16 | 0 | 02.01, 18:40: raqamlar o‘qildi |
+| Ssenariynavis-YT | 12 | 0 | 02.01: 3 ta ovoz matni |
 | Montajchi-YT | 9 | 3 | ALMASHTIRILDI (25.12) |
 | Montajchi-2 | 5 | 1 | Shamol va Quyosh: ikkinchidan o‘tdi. Keyingi videolarni ham shu chizadi; brifga "Saboqlar" qo‘shilsin |
 | Sarlavhachi | 9 | 0 | Shamol va Quyosh sarlavhasi (Ssenariynavis bilan bitta agentda) |
-| YT-Nazoratchi | 26 | 0 | Shamol va Quyosh, tuzatilgani: o‘tdi |
+| YT-Nazoratchi | 27 | 0 | 02.01: Kvadrantidlar o‘tdi |
