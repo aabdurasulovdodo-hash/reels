@@ -173,3 +173,7 @@ Reja: `10_MANZIL_REJA.md`, matn: `10_manzil.txt`. 4-8 yanvar, har kuni 20:27 da 
 ## Boshqa
 - Ovoz kutayotgan: 03_oyiga_atigi, 04_dostimdan_fayl. (05 keldi.)
 - Tejash: QOIDA.md 7-bo'lim.
+
+## 2-yanvar 2027, 14:15 (Alfa)
+- Bugun 20:25 da «LIFT, 2-qism» ni ALFA O‘ZI joylaydi (egasi tasdiqladi). Beta bugun feed post joylamaydi va buni ham joylamaydi.
+- Lift 1-qism 30.12 da, Choynak 31.12 da chiqqan: qayta joylanmasin. Dasturxon 3-yanvar, Yo‘ldaman 4-yanvar 20:25 (o‘z qoidalari bilan).
