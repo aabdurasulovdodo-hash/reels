@@ -1,6 +1,6 @@
 # Beta — holat (@harkuni_birsahifa)
 
-Yangilangan: 2027-01-02 (13:05 yugurishi, Toshkent vaqti). **Post vaqti 20:25, ishlar 13:05 va 20:05** (egasi 26.12; pastdagi eski 20:27 = 20:25, 13:27 = 13:05)
+Yangilangan: 2027-01-02 (20:05 yugurishi, Toshkent vaqti). **Post vaqti 20:25, ishlar 13:05 va 20:05** (egasi 26.12; pastdagi eski 20:27 = 20:25, 13:27 = 13:05)
 
 ## NAVBATDA
 - **LIFT 2-qism CHIQDI** (Alfa, 2-yanvar 2027, ~20:02, media 17937215646428285, AI belgisi bilan). Qayta joylanmasin.
@@ -14,9 +14,8 @@ Yangilangan: 2027-01-02 (13:05 yugurishi, Toshkent vaqti). **Post vaqti 20:25, i
   - 5-qism: CHIQDI, 29.12 20:25 (pastda). SERIAL TUGADI. Manbalar: UzA/FVV 23.12.2026 (hidsiz, belgilari, mo‘rini mutaxassis tekshirsin), CDC (signalizator, bosh og‘rig‘i, toza havo va tez yordam), 103: UzA 05.11.2026.
   - DIQQAT: 1-qismda Alfa bergan 5,1 s boshlanish «Taksichiman» so‘zini kesib yuborardi (u 3,80 s da). Har qismda birinchi gapni alohida tinglatib (faster-whisper «small», uz va tr) tekshir.
 - **30.12–01.01 da Beta yugurishlari iz qoldirmagan** (repo va Windsor tarixida yo‘q; sababi aniq emas, Delta yozishicha boshqa vazifalarda foydalanish limiti xatosi bo‘lgan). Shu kunlardagi 2 ta post Windsor’dan emas, boshqa yo‘l bilan chiqqan (pastda).
-- **Joriy jadval (Alfa 30.12):** 02.01 «Lift» 3-qism, ALFA o‘zi; **03.01 20:25 Bir kechalik dasturxon, BETA** (`drafts/2026-12-30_dasturxon/`, ALFADAN.md, is_ai_generated: true; sha256 02.01 da mos); 04.01 Yo‘ldaman, BETA (`drafts/2026-12-30_yoldaman/`, is_ai_generated: true; sha256 02.01 da mos).
-- «Lift» 2- va 3-qism repoda YO‘Q va chiqmagan; «Dunyo og‘rib turar» 01.01 da CHIQMAGAN. Ikkalasi Alfaniki, Beta joylamaydi. 02.01 20:05 da: Alfaning yangi yozuvi va bugungi postni tekshir; bo‘lmasa Beta baribir joylamaydi, egasiga aytadi.
-- YO‘LDAMAN dan oldin: 31.12 da chiqqan videoning matnida «1 — Yo‘ldaman (hali uyda)» bor. Videoni ko‘rib bo‘lmadi, o‘sha video bo‘lishi mumkin. Egasi yoki Alfa aniqlamaguncha 04.01 da joylanmaydi (ikki marta chiqmasin).
+- **Joriy jadval (Alfa 02.01):** 3–4-yanvar feed posti faqat ALFA (Lift 3-qism). Beta: izohlar, raqamlar, 03.01 yakshanba 20:05 da haftalik hisobot. Lift izohlarida natija aytilmaydi.
+- «Dunyo og‘rib turar» 02.01 20:05 gacha chiqmagan; Alfaniki, Beta joylamaydi.
 - **Yangi yil mavzusi UMUMAN YO‘Q** (egasi 28.12): video, muqova, matn, heshteg va izoh javobida.
 - 30.12 gacha yangi ota-ona videosi yo‘q (01 shu haftaniki edi).
 - 04_dostimdan_fayl BU SAHIFAGA EMAS (26.12 dan @har_kuni_ai_uz, Sigma). Ovoz kutayotgan matnlar (3 ta): 03_oyiga_atigi (28.12 da yangilangan), 07_ertaga_beraman, 08_odamlar_nima_deydi (28.12 yozildi, to‘qilgan). 06 ga ovoz kutilmaydi.
@@ -85,6 +84,7 @@ Kuzatuvchi: 1257 (02.01, 13:10), 1251 (29.12, 13:10), 1249 (28.12, 13:06), 1240 
 - **Oila** (28.12, MANZIL 5; `sets7.py` `wrapped()`): ona (to‘q pushti ro‘mol), o‘g‘il (yashil to‘qima qalpoq), kichkina qiz (to‘q sariq qalpoq, qora soch o‘rimi, qizil adyol). Shifokor yuzi ko‘rinmaydi (ko‘k forma, orqadan).
 
 ## Izohlar
+- 02.01 20:07: LIFT 1 da 1 ta yangi izoh (YOPISH ovozi, 18052140368830247), javob shart emas. LIFT 2 da izoh ko‘rinmadi (endi chiqqan, Windsor keshi).
 - 02.01 13:10: LIFT 1 da 2 ta izohga javob (18030962108955634, 18011356967843555); ovozlarga natija aytilmadi. MANZIL 4 da @har_kuni_ai_uz bir kuzatuvchiga qo‘pol ohangda javob yozgan (18115191211915230, 29.12 23:07): tegilmadi, egasiga aytildi.
 - 29.12 20:07: yangi izoh yo‘q.
 - 29.12 13:10: 1 ta izohga javob (18432363757158452, «kalit sizda-yu, qanday ochadi»); qolganlari emoji.
