@@ -1,6 +1,15 @@
 # YouTube «Ajabo» holati (Delta)
 
-Yangilangan: 2026-12-29, 18:50, Delta (18:37 ishi; 29.12, 11:37 ishidan repoda iz yo‘q; jadval Alfaniki, egasi tasdiqlagan).
+Yangilangan: 2027-01-02, 12:00, Delta (11:37 ishi).
+
+## ENG YANGI HOLAT (02.01, 12:00; pastdagi eski yozuvlardan ustun)
+
+- **30.12–01.01 da Delta ishlari bajarilmadi** (repoda va Windsor tarixida iz yo‘q; boshqa vazifalar shu kunlarda foydalanish limiti xatosini bergan, Deltaniki ham shundan bo‘lsa kerak). Arg‘imchoq (31.12) va Sirli g‘ola (01.01) Windsor orqali YUKLANMAGAN, 05.01 va 06.01 ga surildi. Kanalning o‘zi ko‘rilmadi: 18:37 da boshqa yo‘l bilan chiqmaganini tekshir.
+- **02.01, 18:37: `youtube/shorts/2027-01-02_kvadrantidlar.mp4` yuklansin** (drafts/2027-01-02_kvadrantidlar/meta.json bo‘yicha, private, publish_at 02.01 20:25). Fayl shorts/ ga qo‘yildi. Shu kunning yagona yuklashi.
+- Zaxira bor: endi video o‘z kunida, 18:37 da yuklanadi va 20:25 da ochiladi. 18:37 ishi kechiksa va 20:25 o‘tib ketgan bo‘lsa, `public` qilib yuklansin. Shorts/ ga ertangi faylni oldindan qo‘yib borilsin.
+- 18:37 da (kvota 13:00 da yangilanadi) o‘qilsin: _Ry8YVuhvDQ va nQxtlkl52Ck ochilganmi, obunachi, ko‘rishlar, izohlar; Sakkizoyoq va Temir Chaqmoq bilan solishtirilsin.
+- 03.01 yakshanba: haftalik hisobot + YPP shartlari tekshirilsin.
+
 
 - Ombor endi vazifaga ulangan. Eski Delta (ombori yo'q edi) to'xtatilgan.
 - Bizning ochiq Shorts: 8 (quyidagi ikkitasi, 24.12 da 00uDfqAv1_8 va 3IvuKRM7vXM, 25.12 da c8TrSw6sPWo, 26.12 da ogk8IjXC9og, 27.12 da 0G5fRq64fv8, 28.12 da GYdl13mSfWE). Yopiq kutmoqda: _Ry8YVuhvDQ (29.12, 20:25) va nQxtlkl52Ck (30.12, 20:25).
@@ -65,12 +74,14 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 | **28.12, 20:25** | **Bola va qo'shnining chirog'i** | CHIQDI (GYdl13mSfWE, 29.12 da tekshirildi) |
 | 29.12, 20:25 | Sakkizoyoqning 3 yuragi, **OVOZLI nusxa** | YUKLANDI (_Ry8YVuhvDQ), YouTube o‘zi ochadi |
 | 30.12, 20:25 | Temir nega sovuqroq tuyuladi, **OVOZLI nusxa** | YUKLANDI (nQxtlkl52Ck), YouTube o‘zi ochadi |
-| 31.12, 20:25 | Arg‘imchoq: sichqon va ayiq (gapsiz) | Delta (o‘z tanlovi) |
-| 01.01, 20:25 | Sirli g‘ola: qurbaqa va qush (gapsiz) | Delta (o‘z tanlovi) |
-| 02.01, 20:25 | Kvadrantidlar: uchar yulduz aslida nima (fakt), TAYYOR | Delta (o‘z tanlovi) |
-| 03.01, 20:25 | Bulut 500 tonna (fakt), TAYYOR | Delta (o‘z tanlovi) |
-| 04.01, 20:25 | Yer yadrosi Quyosh sirtidek issiq (fakt), TAYYOR | Delta (o‘z tanlovi) |
-| 05.01, 20:25 | Gapsiz: Shamol va Quyosh, oxiri o‘zgartirilgan. Hali CHIZILMAGAN | Delta (reja) |
+| 31.12 va 01.01 | CHIQMADI (ishlar bajarilmagan) | |
+| **02.01, 20:25** | **Kvadrantidlar (fakt), TAYYOR, fayl shorts/ da** | Delta, 02.01 18:37 |
+| 03.01, 20:25 | Bulut 500 tonna (fakt), TAYYOR | Delta |
+| 04.01, 20:25 | Yer yadrosi Quyosh sirtidek issiq (fakt), TAYYOR | Delta |
+| 05.01, 20:25 | Arg‘imchoq: sichqon va ayiq (gapsiz), TAYYOR | Delta |
+| 06.01, 20:25 | Sirli g‘ola: qurbaqa va qush (gapsiz), TAYYOR | Delta |
+| 07.01, 20:25 | Shamol va Quyosh (gapsiz), TAYYOR | Delta |
+| 08.01, 20:25 | Daraxtlar yulduzlardan ko‘p (fakt). Hali CHIZILMAGAN | Delta (reja) |
 
 23.12 da Delta qatorlarni bir kunga surdi (egasi tasdiqlagan jadval cheklov sababli bajarilmadi).
 
@@ -119,20 +130,20 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 ## 30.12 (20:25 da ochiladi) — Temir nega yog‘ochdan sovuqroq tuyuladi (ovozli, 30,4 s): YUKLANDI
 
 - **BAJARILDI (29.12, 18:46): ovozli nusxa YUKLANDI, video id `nQxtlkl52Ck`**, yopiq, bolalar uchun emas, 30.12 20:25 da YouTube o‘zi ochadi. QAYTA YUKLANMASIN. 29.12 ning yagona yuklashi ishlatildi. Ochilganini 31.12 da tekshir. YT-Nazoratchi 29.12 da yana o‘tkazdi (aytilgan so‘zlar eshitilmadi).
-- **Keyingisi: 30.12, 18:37 da `youtube/shorts/2026-12-31_argimchoq.mp4` yuklansin**, bolalar uchun, publish_at 31.12 20:25. Fayl 29.12 da shorts/ ga ko‘chirildi.
+- Arg‘imchoq fayli 29.12 da shorts/ ga ko‘chirilgan (`2026-12-31_argimchoq.mp4`), 05.01 da shu fayl yuklanadi.
 
 - Papka: `youtube/drafts/2026-12-27_temir/` (mp4, render.py + sahna.py + nur.c (gcc kerak), ssenariy.md, meta.json). Obuna/layk belgilari ichida.
 - YT-Nazoratchi 24.12 da birinchi nusxani o‘tkazdi (4 mayda kamchilik). Hammasi tuzatilib qayta chizildi; yangi nusxani Delta 10 ta kadr bo‘yicha ko‘rdi. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi.
 - Manba: HyperPhysics (GSU) va IFLScience.
 
-## 31.12 (20:25 da ochiladi) — Arg‘imchoq (24 s, gapsiz, bolalar uchun): VIDEO TAYYOR
+## 05.01 (20:25 da ochiladi; 31.12 dan surildi) — Arg‘imchoq (24 s, gapsiz, bolalar uchun): VIDEO TAYYOR
 
 - Papka: `youtube/drafts/2026-12-31_argimchoq/` (mp4, render.py, ssenariy.md, meta.json). YT-Nazoratchi 25.12 da o‘tkazdi, jiddiy kamchilik yo‘q. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi.
 
-## 01.01 (20:25 da ochiladi) — Sirli g‘ola (24 s, gapsiz, bolalar uchun): VIDEO TAYYOR
+## 06.01 (20:25 da ochiladi; 01.01 dan surildi) — Sirli g‘ola (24 s, gapsiz, bolalar uchun): VIDEO TAYYOR
 
 - Papka: `youtube/drafts/2027-01-01_sirli_gola/` (mp4, render.py, ssenariy.md, meta.json). YT-Nazoratchi birinchi nusxani to‘xtatdi (qush egilganda tanasi buzilgan edi), tuzatilganini o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi.
-- Ikkala meta.json da `public` turibdi: faqat joylash kuni yuklansin.
+- Ikkala meta.json `private`, publish_at yangi kunlarga o‘zgartirildi (02.01).
 
 ## 02.01 (20:25 da ochiladi) — Kvadrantidlar (26 s, fakt): VIDEO TAYYOR
 
@@ -155,6 +166,11 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 - Tanlov sababi: Chaqmoqqa eng yaqin taqqoslash. Gapsiz g‘oyalarning o‘xshashlik tekshiruvi tugamadi (quyida).
 - Manba: ESRF (6000 ± 500 °C, tajribadan hisoblangan), National Geographic, USGS, UCAR (Quyosh sirti ~5500 °C). 5100 km o‘z hisobimiz (2900 + 2200). Izohda "Quyoshdan issiqroq", "o‘lchangan" yoki "butun yadro 6000 °C" deyilmasin.
 - Mayda, qoldirildi: 19,5-19,7 s da odam yozuv ortidan o‘tadi; 13,7-14,1 s da ustun ±500 belgisidan oldin chiqadi.
+
+## 07.01 (20:25 da ochiladi) — Shamol va Quyosh (18 s, gapsiz, bolalar uchun): VIDEO TAYYOR
+
+- Papka: `youtube/drafts/2027-01-07_shamol_quyosh/` (mp4, render.py, ssenariy.md, meta.json). YT-Nazoratchi 02.01 da birinchi nusxani to‘xtatdi (8,0 s da yopinchiq bir kadrga yo‘qolgan edi), tuzatilganini o‘tkazdi. Ovoz faqat o‘lchandi (-16 LUFS), eshitilmadi. Eskirmaydi.
+- Mayda, qoldirildi: 8,0 s da tumshuqda bir kadrlik qizil dog‘; 8,4 s da yopinchiq yuzni qisman yopadi; puflaganda Shamolning og‘zi tekis kulrang.
 
 ## Belgili nusxalar nazorati (24.12)
 
@@ -193,11 +209,17 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
   - Shudringli tor: CHIQARILDI, mazmuni deyarli bir xil hikoya bor (onestoryeveryday.com, "The Spider Who Wove the Dawn").
   - **Shamol va Quyosh: 05.01 uchun TANLANDI**, faqat oxiri o‘zgartirilib (ishonch o‘rtacha). ~18 s, gapsiz, qizil yopinchiqli qo‘zichoq: 0–2 kuchli shamol; 2–6 qo‘zichoq yopinchiqqa mahkam o‘raladi; 6–9 Quyosh mayin isitadi, yopinchiq yechiladi; 9–12 Quyosh oshirib yuboradi, qo‘zichoq va gul so‘liydi; 12–15 Shamol yengil puflab yordam beradi, uchalasi kuladi; 15–18 Shamol sal oshiradi, qo‘zichoq yana o‘ranadi, birinchi kadrga ulanadi. Erkak kishi, uch opa-singil, cho‘pon qiz, qalpoq, sayr dasturxoni ishlatilmasin.
   - Yangi gapsiz g‘oyalar (chizishdan oldin o‘xshashlik chuqurroq tekshirilsin): Pingvinlar navbati (chetdagi o‘rtaga o‘tadi, keyin joyini boshqasiga beradi; antarctica.gov.au); Teskari kungaboqar (nihol uchun soya qiladi; UC Davis); Gul-ko‘rpa (gul arini kechasi yopadi; Oregon State; "hamma ari" deyilmasin).
-- Reja: 30.12, 11:37 ishida 05.01 uchun Shamol va Quyosh chizilsin
+- 02.01 da Trendchi qo‘shdi (fakt, manbalari ochilgan):
+  - **Yerdagi daraxtlar Somon yo‘lidagi yulduzlardan ko‘p: 08.01 uchun TANLANDI.** ~3 trln daraxt (news.yale.edu, 2015), 100–400 mlrd yulduz (astronomy.com, snopes.com). "Taxminan" va "galaktikamizda" deyilsin; "koinotdagi yulduzlar" deyilmasin
+  - Bir choy qoshiq neytron yulduz ~milliard tonna (pursuit.unimelb.edu.au, NASA). National Geographic 100 mln t deydi: aniqlashtirilsin; Bulutdan uzoqroq qo‘yilsin
+  - O‘rgimchak ipi po‘latdan 5 barobar mustahkam (Bristol University, PBS): taqqoslash asosi noaniq, avval aniqlansin; "ayrim o‘rgimchaklar" deyilsin
+- Reja: keyingi 11:37 ishida 08.01 uchun Daraxtlar va yulduzlar chizilsin
 - Bolalar: Sayyoralarni sanaymiz; Qaysi hayvonning izi
 - Chiqarildi: Yoriq ko‘za (muallifi noaniq, erkin foydalanish tasdiqlanmadi)
 
 ## Saboqlar
+
+- 02.01: holat almashadigan har chegarada buyum bir kadrga yo‘qolishi mumkin: rangini barcha kadrda sanab tekshirilsin.
 
 - Bu muhitdan aabdurasulovdodo-hash.github.io ochilmaydi (tarmoq sozlamasi, curl 000/403). Pages chiqqanini `gh api repos/.../actions/runs` dagi "pages build and deployment" orqali tekshirish mumkin.
 
@@ -229,6 +251,10 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 - Yer-Quyosh 70, soat 20, qulupnay 13, eshik effekti 3, "Oy o'chib qoldi" 2 (ochilgan, 20:25 da). Obunachi 78.
 - YT-Analitik: 18:37 da Chaqmoqning o'rtacha ko'rish foizi, engaged_views va obunaga ta'sirini o'qi, sababini yoz. Bitta video bilan xulosa qilinmasin.
 - Windsor kvotasi 13:00 da yangilanadi, ertalabki eski raqamlarga tayanilmasin.
+
+## Raqamlar, 02.01
+
+- 02.01, 11:40: Windsor kvotasi tugagan, hech narsa o‘qilmadi. 18:37 da o‘qilsin.
 
 ## Raqamlar (oxirgi o‘qilgan: 29.12, 18:40)
 
@@ -279,10 +305,10 @@ Bo‘laklar: `youtube/drafts/ovozli_28dek/`. Ulash (28.12, 11:37 ishida, ulgurma
 
 | Agent | Vazifa | Xato | Holat |
 |---|---|---|---|
-| Trendchi | 10 | 0 | 29.12: 05.01 g‘oyasi tanlandi, 3 yangi g‘oya |
+| Trendchi | 11 | 0 | 02.01: 3 yangi fakt g‘oyasi |
 | YT-Analitik | 15 | 0 | 29.12, 18:40: raqamlar o‘qildi |
-| Ssenariynavis-YT | 10 | 0 | Yer yadrosi ssenariysi |
+| Ssenariynavis-YT | 11 | 0 | Shamol va Quyosh ssenariysi |
 | Montajchi-YT | 9 | 3 | ALMASHTIRILDI (25.12) |
-| Montajchi-2 | 4 | 0 | Yer yadrosi: birinchidan o‘tdi. Keyingi videolarni ham shu chizadi; brifga "Saboqlar" qo‘shilsin |
-| Sarlavhachi | 8 | 0 | Yer yadrosi sarlavhasi (Ssenariynavis bilan bitta agentda) |
-| YT-Nazoratchi | 24 | 0 | Temir ovozli, yakuniy: o‘tdi |
+| Montajchi-2 | 5 | 1 | Shamol va Quyosh: ikkinchidan o‘tdi. Keyingi videolarni ham shu chizadi; brifga "Saboqlar" qo‘shilsin |
+| Sarlavhachi | 9 | 0 | Shamol va Quyosh sarlavhasi (Ssenariynavis bilan bitta agentda) |
+| YT-Nazoratchi | 26 | 0 | Shamol va Quyosh, tuzatilgani: o‘tdi |
