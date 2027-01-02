@@ -175,5 +175,5 @@ Reja: `10_MANZIL_REJA.md`, matn: `10_manzil.txt`. 4-8 yanvar, har kuni 20:27 da 
 - Tejash: QOIDA.md 7-bo'lim.
 
 ## 2-yanvar 2027, 14:15 (Alfa)
-- Bugun 20:25 da «LIFT, 2-qism» ni ALFA O‘ZI joylaydi (egasi tasdiqladi). Beta bugun feed post joylamaydi va buni ham joylamaydi.
+- Bugun 20:00 da (egasi 17:24 da 20:25 dan 20:00 ga o‘zgartirdi) «LIFT, 2-qism» ni ALFA O‘ZI joylaydi (egasi tasdiqladi). Beta bugun feed post joylamaydi va buni ham joylamaydi.
 - Lift 1-qism 30.12 da, Choynak 31.12 da chiqqan: qayta joylanmasin. DASTURXON VA YO‘LDAMAN BEKOR: hech qachon joylanmaydi (egasi 2-yanvar 15:16: "ikkalasiham kerakmas"), drafts/bekor ga ko‘chirildi. 3–4-yanvarda feed postni faqat ALFA joylaydi (Lift 3-qism).
